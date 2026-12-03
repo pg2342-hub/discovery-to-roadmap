@@ -1,6 +1,7 @@
 [
  {
   "id": "UC01",
+  "want": "a one-page screen of each inbound CIM against our criteria and red flags",
   "name": "CIM first-pass screen",
   "desc": "One-page screen of an inbound CIM against fund criteria and standard red flags",
   "data": "CIMs in the deal inbox",
@@ -10,6 +11,7 @@
  },
  {
   "id": "UC02",
+  "want": "a first draft of the memo sections that restate diligence facts",
   "name": "Investment memo first draft",
   "desc": "First draft of the IC memo sections that restate diligence facts",
   "data": "Diligence folder, model outputs",
@@ -19,6 +21,7 @@
  },
  {
   "id": "UC03",
+  "want": "call write-ups and follow-up lists drafted from the transcript",
   "name": "Expert and diligence call notes",
   "desc": "Summaries and follow-up lists from expert network and management calls",
   "data": "Call transcripts",
@@ -28,6 +31,7 @@
  },
  {
   "id": "UC04",
+  "want": "a list of past deals like this one and what we paid",
   "name": "Precedent deal lookup",
   "desc": "Find similar past deals and their terms in the deal history",
   "data": "Deal history in the CRM",
@@ -37,6 +41,7 @@
  },
  {
   "id": "UC05",
+  "want": "a first pass at monthly KPI commentary that explains what moved",
   "name": "Portfolio KPI commentary",
   "desc": "Monthly commentary on portfolio company KPI packs",
   "data": "Monthly KPI packs",
@@ -46,6 +51,7 @@
  },
  {
   "id": "UC06",
+  "want": "draft DDQ answers pulled from our latest approved past answers",
   "name": "DDQ and LP questionnaire answers",
   "desc": "Draft answers to LP due diligence questionnaires from past answers",
   "data": "Past DDQ answer library",
@@ -55,6 +61,7 @@
  },
  {
   "id": "UC07",
+  "want": "a summary of each board deck with what changed since last quarter",
   "name": "Board deck summary",
   "desc": "Summary of a portfolio company board deck before the meeting",
   "data": "Board decks",
@@ -64,6 +71,7 @@
  },
  {
   "id": "UC08",
+  "want": "non-standard NDA clauses flagged against our playbook",
   "name": "NDA review triage",
   "desc": "Flag non-standard NDA clauses against the firm's playbook",
   "data": "Inbound NDAs, clause playbook",
@@ -73,6 +81,7 @@
  },
  {
   "id": "UC09",
+  "want": "a first draft of the quarterly letter",
   "name": "Quarterly LP letter draft",
   "desc": "First draft of the quarterly letter to investors",
   "data": "Quarter results, prior letters",
@@ -82,6 +91,7 @@
  },
  {
   "id": "UC10",
+  "want": "a two-page brief before each management meeting",
   "name": "Management meeting prep brief",
   "desc": "Two-page brief before a management or seller meeting",
   "data": "CIM, call notes, public sources",
@@ -91,6 +101,7 @@
  },
  {
   "id": "UC11",
+  "want": "historical financials moved from PDF statements into the model template",
   "name": "Financial spreading from PDFs",
   "desc": "Move historical financials from PDF statements into the model template",
   "data": "PDF financial statements",

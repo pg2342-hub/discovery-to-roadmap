@@ -9,7 +9,7 @@ Figures are what people said in interviews, not measured time. Measured numbers 
 | UC02 Investment memo first draft | 2 | 0 | 40 | not ready | Needs data work first |
 | UC11 Financial spreading from PDFs | 2 | 1 | 30 | ready | Phase 2: longer build |
 | UC06 DDQ and LP questionnaire answers | 3 | 2 | 20 | ready | Needs a review step before anything leaves |
-| UC01 CIM first-pass screen | 2 | 1 | 20 | ready | Pilot candidate |
+| UC01 CIM first-pass screen | 2 | 1 | 20 | ready | First pilot |
 | UC07 Board deck summary | 2 | 0 | 14 | ready | Pilot candidate |
 | UC05 Portfolio KPI commentary | 3 | 0 | 12 | ready | Pilot candidate |
 | UC03 Expert and diligence call notes | 2 | 1 | 6 | ready | Pilot candidate |
@@ -20,22 +20,22 @@ Figures are what people said in interviews, not measured time. Measured numbers 
 
 ## Decision log
 
-- **D1. First pilot: UC01 CIM first-pass screen.** 20 stated hours a week across 1 team(s), data is ready, output stays inside the firm, 3 week build. (N01 L7, N13 L2)
+- **D1. First pilot: UC01 CIM first-pass screen.** 20 stated hours a week across 1 team, data is ready, output stays inside the firm, 3 week build. (N01 L7, N13 L2)
 - **D2. Not first: UC02 Investment memo first draft.** More stated hours (40 a week), but: needs data work first. (N02 L6, N10 L2)
 - **D3. Not first: UC11 Financial spreading from PDFs.** More stated hours (30 a week), but: phase 2: longer build. (N02 L2, N19 L2)
+- **D4. Not first: UC06 DDQ and LP questionnaire answers.** As many stated hours (20 a week), but: needs a review step before anything leaves. (N03 L4, N11 L2, N17 L4)
 
 ## User stories for the top use cases
 
-- **UC02 Investment memo first draft.** As a associate, I want a first draft of the IC memo sections that restate diligence facts. Users: Associate. Needs: Diligence folder, model outputs.
+- **UC01 CIM first-pass screen.** As a partner, I want a one-page screen of each inbound CIM against our criteria and red flags. Users: Partner, Vice President. Needs: CIMs in the deal inbox.
+  - N01 L7: "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check."
+  - N13 L2: "CIM screening. I read every inbound CIM in my sector, about ten a week."
+- **UC02 Investment memo first draft.** As an associate, I want a first draft of the memo sections that restate diligence facts. Users: Associate. Needs: Diligence folder, model outputs.
   - N02 L6: "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder."
   - N10 L2: "The first memo draft. I restate the diligence folder into the IC template."
-- **UC11 Financial spreading from PDFs.** As a associate, I want a move historical financials from PDF statements into the model template. Users: Associate. Needs: PDF financial statements.
+- **UC11 Financial spreading from PDFs.** As an associate, I want historical financials moved from PDF statements into the model template. Users: Associate. Needs: PDF financial statements.
   - N02 L2: "Spreading. I type three years of financials out of PDF statements into the model template."
   - N19 L2: "Spreading financials out of PDFs, easily."
-- **UC06 DDQ and LP questionnaire answers.** As a head of investor relations, I want a draft answers to LP due diligence questionnaires from past answers. Users: Head of Investor Relations, Investor Relations Associate. Needs: Past DDQ answer library.
-  - N03 L4: "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
-  - N11 L2: "Finding old DDQ answers. I search three shared drives and an old answer library."
-  - N17 L4: "The DDQ library is the real problem, I said that in the workshop too."
 
 ## Constraints any build must follow
 

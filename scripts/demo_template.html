@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discovery to roadmap</title>
+<meta name="description" content="Claude turns AI discovery interviews into a scored, source-traced use-case roadmap. 20 of 20 interviews pass every check on all 3 runs with zero critical errors; a keyword tagger passes 3.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- page-specific rules go here ---- */
+.hchart{width:100%;height:auto;display:block;margin:8px 0 6px}
+.hchart .grid{stroke:var(--rule-soft);stroke-width:1}
+.hchart .ax{font:400 11px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.hchart .lb{font:400 13px var(--sans);fill:var(--ink)}
+.hchart .val{font:400 12px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.hchart .bar.pilot{fill:var(--green)}
+.hchart .bar.cand{fill:var(--green-wash);stroke:var(--green);stroke-width:1}
+.hchart .bar.other{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.klegend{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--ink-2);font-size:13px;margin:0 0 8px}
+.klegend span{display:inline-flex;align-items:center;gap:8px}
+.klegend i{width:12px;height:12px;border-radius:3px}
+.klegend .pilot{background:var(--green)}.klegend .cand{background:var(--green-wash);border:1px solid var(--green)}.klegend .other{border:1px solid var(--ink)}
+.dlog{padding-left:18px}.dlog li{margin:6px 0}
+.story{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:16px 20px;margin:12px 0}
+.story h3{margin:0 0 6px;font:300 20px/1.2 var(--serif)}
+.story p{margin:0 0 6px}.story ul{margin:0 0 6px;padding-left:18px;font-size:15px}
+.note-text{white-space:pre-wrap;font:400 12px/1.5 var(--mono);margin:8px 0 0;max-width:420px}
+details summary{cursor:pointer;color:var(--ink-2);font-size:13px;margin-top:6px}
+tr.pick td{background:var(--green-wash)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.flow div{border:1px solid var(--rule);border-radius:16px;padding:14px 16px;background:#f7f7f5;font-size:15px}
+.flow b{display:block;font:300 19px/1.2 var(--serif);margin-bottom:4px}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}}
+</style></head><body><main>
+
+<div class="head">
+<h1>Discovery to roadmap</h1>
+<p class="lead">After a round of discovery interviews at a private equity firm, Claude reads each set of notes and updates the use-case tracker: who asked for what, the hours they said it takes, needs they reported for other teams, and the rules any build must follow. Code checks every item against the notes, scores the tracker, and writes the roadmap, the decision log and the readout.</p>
+</div>
+
+{{VERDICT}}
+
+<div class="layout">
+<div class="content">
+  <h2 id="why">Why it matters</h2>
+  <p class="point">A tracker built from notes is only as good as what it attributes to people. The keyword tagger put <b>{{KW_INVENTED}} needs on people who never asked for them</b>: a partner who said the memo is an associate's job, a head of IR who declined help with the letter, a partner who took back a request mid-interview. A roadmap built on that sends the first pilot to the wrong team. Here, every need and every figure has to quote the line it came from, or it does not stand.</p>
+
+  <h2 id="how">How it works</h2>
+  <div class="flow">
+    <div><b>1. Read</b>Claude reads one interview and the tracker, and proposes needs, figures, secondhand mentions, constraints and open questions.</div>
+    <div><b>2. Check</b>Code drops anything that does not quote an answer line word for word, and clears any figure whose number is not in the words cited for it.</div>
+    <div><b>3. Score</b>Code adds stated hours by team (largest figure per team, never a sum of overlapping answers) and checks data, risk and build time.</div>
+    <div><b>4. Decide</b>Code picks the first pilot by a written rule and writes the decision log, user stories and readout. People review it.</div>
+  </div>
+
+  <h2 id="roadmap">The roadmap it produced</h2>
+  <p class="point">First pilot: <b>{{PILOT}}</b>, {{PILOT_HOURS}} stated hours a week. The rule: the most stated hours among use cases whose data is ready, whose output stays inside the firm, and that can ship in three weeks or less. Hours are what people said in interviews, not measured time; the pilot measures them.</p>
+  <div class="klegend"><span><i class="pilot"></i>First pilot</span><span><i class="cand"></i>Pilot candidate</span><span><i class="other"></i>Needs data work, a review step, or a longer build</span></div>
+  {{CHART}}
+  <div class="scroll"><table class="t"><thead><tr><th>ID</th><th>Use case</th><th>Asked for in</th><th>Secondhand</th><th>Stated hours a week</th><th>Status</th></tr></thead><tbody>{{TRACKER}}</tbody></table></div>
+
+  <h2 id="decisions">Decision log</h2>
+  <ol class="dlog">{{DECISIONS}}</ol>
+
+  <h2 id="stories">User stories, with the lines behind them</h2>
+  {{STORIES}}
+
+  <h2 id="detail">Every interview</h2>
+  {{SEG}}
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Interview</th><th>What the answer key expects</th><th>Claude, second prompt</th><th>Keyword tagger</th></tr></thead><tbody>
+  {{ROWS}}
+  </tbody></table></div>
+
+  <h2 id="first">What the first prompt missed</h2>
+  <p class="point">The first prompt passed 19 of 20 interviews with no critical errors, which already clears the gate. It missed one figure on all three runs: the head of investor relations said their team of two spends about ten hours a week each on DDQs, one line above the line where they described the need. Claude cited the need and left the hours blank. The second prompt says figures often sit on a different line and asks Claude to read every answer for them. The first prompt's runs are kept in runs/claude_v1.</p>
+  <p class="note">The first grading also showed a mistake in the answer key: it expected a headcount of one where people only said "for me". The rule says to record a headcount only when the interview states one, so the key was corrected before the second run.</p>
+
+  <h2 id="rules">Constraints and open questions</h2>
+  <details><summary>{{N_CONSTRAINTS}} constraints any build must follow</summary><ul>{{CONSTRAINTS}}</ul></details>
+  <details><summary>{{N_QUESTIONS}} open questions for the next round of interviews</summary><ul>{{QUESTIONS}}</ul></details>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#how">How it works</a><a href="#roadmap">The roadmap</a><a href="#decisions">Decision log</a><a href="#stories">User stories</a><a href="#detail">Every interview</a><a href="#first">First prompt</a><a href="#rules">Constraints and questions</a></nav>
+  <div><h3>Data</h3><p>Everything is invented: the firm, its eleven-item use-case tracker, the 20 interviews and their answer key. The interviews are written the way notes get typed during a call, with traps a real round has: needs declined, taken back, or reported for someone else, and figures given per deal instead of per week.</p></div>
+  <div><h3>Cost and speed</h3><p>Claude's three runs of the second prompt cost ${{COST}} at list price, about ${{PER}} an interview, with a median of {{MEDIAN}} seconds each.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12. Grading the recorded runs needs no key.</p><pre>pip install -r requirements.txt
+pytest -q
+golive run golive.yml \
+  --agent agent:claude_replay
+python scripts/build_roadmap.py</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/discovery-to-roadmap">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const seg=[...document.querySelectorAll('.seg button')];
+seg.forEach(b=>b.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ const t=b.dataset.t;document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t));
+}));
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x.dataset.t==='all')));
+ document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=false);
+ document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
+ const row=document.getElementById('case-'+c.dataset.case); row&&row.classList.add('lit');
+}));
+</script></body></html>

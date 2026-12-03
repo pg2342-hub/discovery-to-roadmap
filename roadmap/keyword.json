@@ -667,7 +667,7 @@
     "output_risk": "internal",
     "build_weeks": 3,
     "pilot_eligible": true,
-    "status": "Pilot candidate",
+    "status": "First pilot",
     "evidence": [
      {
       "note": "N01",
@@ -1293,7 +1293,7 @@
    {
     "id": "D1",
     "decision": "First pilot: UC01 CIM first-pass screen",
-    "why": "16 stated hours a week across 1 team(s), data is ready, output stays inside the firm, 3 week build.",
+    "why": "16 stated hours a week across 1 team, data is ready, output stays inside the firm, 3 week build.",
     "evidence": [
      "N01 L2",
      "N06 L2",
@@ -1312,7 +1312,7 @@
      "Partner",
      "Vice President"
     ],
-    "story": "As a chief operating officer, I want a one-page screen of an inbound CIM against fund criteria and standard red flags.",
+    "story": "As a chief operating officer, I want a one-page screen of each inbound CIM against our criteria and red flags.",
     "because": [
      {
       "note": "N01",
@@ -1349,7 +1349,7 @@
      "Associate",
      "Vice President"
     ],
-    "story": "As a associate, I want a summaries and follow-up lists from expert network and management calls.",
+    "story": "As an associate, I want call write-ups and follow-up lists drafted from the transcript.",
     "because": [
      {
       "note": "N06",
@@ -1375,7 +1375,7 @@
     "users": [
      "Operating Partner"
     ],
-    "story": "As a operating partner, I want a monthly commentary on portfolio company KPI packs.",
+    "story": "As an operating partner, I want a first pass at monthly KPI commentary that explains what moved.",
     "because": [
      {
       "note": "N04",

@@ -75,7 +75,9 @@ def build(outputs: list[dict]) -> dict:
     tracker.sort(key=lambda t: (-t["stated_hours_per_week"], -t["interviews"], t["id"]))
     eligible = [t for t in tracker if t["pilot_eligible"] and t["stated_hours_per_week"] > 0]
     pilot = eligible[0] if eligible else None
-    top = [t for t in tracker if t["interviews"]][:3]
+    if pilot:
+        pilot["status"] = "First pilot"
+    top = ([pilot] if pilot else []) + [t for t in tracker if t["interviews"] and t is not pilot][:3 - bool(pilot)]
     return {"tracker": tracker, "pilot": pilot and pilot["id"], "top": [t["id"] for t in top],
             "constraints": constraints, "open_questions": questions,
             "decisions": _decisions(tracker, pilot), "stories": _stories(top)}
@@ -86,13 +88,15 @@ def _decisions(tracker: list[dict], pilot: dict | None) -> list[dict]:
     if pilot:
         out.append({"id": "D1", "decision": f"First pilot: {pilot['id']} {pilot['name']}",
                     "why": (f"{pilot['stated_hours_per_week']:g} stated hours a week across "
-                            f"{len(pilot['teams'])} team(s), data is ready, output stays inside the firm, "
+                            f"{len(pilot['teams'])} {'team' if len(pilot['teams']) == 1 else 'teams'}, data is ready, output stays inside the firm, "
                             f"{pilot['build_weeks']} week build."),
                     "evidence": [f"{e['note']} L{e['line']}" for e in pilot["evidence"]]})
-    bigger = [t for t in tracker if t["stated_hours_per_week"] > (pilot or {}).get("stated_hours_per_week", 0)]
+    bar = (pilot or {}).get("stated_hours_per_week", 0)
+    bigger = [t for t in tracker if t is not pilot and t["stated_hours_per_week"] >= bar and t["interviews"]]
     for t in bigger:
+        more = "More" if t["stated_hours_per_week"] > bar else "As many"
         out.append({"id": f"D{len(out) + 1}", "decision": f"Not first: {t['id']} {t['name']}",
-                    "why": f"More stated hours ({t['stated_hours_per_week']:g} a week), but: {t['status'].lower()}.",
+                    "why": f"{more} stated hours ({t['stated_hours_per_week']:g} a week), but: {t['status'].lower()}.",
                     "evidence": [f"{e['note']} L{e['line']}" for e in t["evidence"]]})
     for t in tracker:
         if not t["interviews"] and t["secondhand_mentions"]:
@@ -102,13 +106,17 @@ def _decisions(tracker: list[dict], pilot: dict | None) -> list[dict]:
     return out
 
 
+def _a(word: str) -> str:
+    return "an" if word[:1].lower() in "aeiou" else "a"
+
+
 def _stories(top: list[dict]) -> list[dict]:
     cat = {u["id"]: u for u in data.catalog()}
     out = []
     for t in top:
         roles = sorted({e["role"] for e in t["evidence"]})
         out.append({"id": t["id"], "name": t["name"], "users": roles,
-                    "story": f"As a {roles[0].lower()}, I want a {cat[t['id']]['desc'][0].lower()}{cat[t['id']]['desc'][1:]}.",
+                    "story": f"As {_a(roles[0])} {roles[0].lower()}, I want {cat[t['id']]['want']}.",
                     "because": [{"note": e["note"], "line": e["line"], "quote": e["quote"]} for e in t["evidence"]],
                     "data_needed": cat[t["id"]]["data"]})
     return out

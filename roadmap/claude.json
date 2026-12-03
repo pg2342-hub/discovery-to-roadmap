@@ -745,7 +745,7 @@
     "output_risk": "internal",
     "build_weeks": 3,
     "pilot_eligible": true,
-    "status": "Pilot candidate",
+    "status": "First pilot",
     "evidence": [
      {
       "note": "N01",
@@ -1014,9 +1014,9 @@
   ],
   "pilot": "UC01",
   "top": [
+   "UC01",
    "UC02",
-   "UC11",
-   "UC06"
+   "UC11"
   ],
   "constraints": [
    {
@@ -1284,7 +1284,7 @@
    {
     "id": "D1",
     "decision": "First pilot: UC01 CIM first-pass screen",
-    "why": "20 stated hours a week across 1 team(s), data is ready, output stays inside the firm, 3 week build.",
+    "why": "20 stated hours a week across 1 team, data is ready, output stays inside the firm, 3 week build.",
     "evidence": [
      "N01 L7",
      "N13 L2"
@@ -1307,16 +1307,48 @@
      "N02 L2",
      "N19 L2"
     ]
+   },
+   {
+    "id": "D4",
+    "decision": "Not first: UC06 DDQ and LP questionnaire answers",
+    "why": "As many stated hours (20 a week), but: needs a review step before anything leaves.",
+    "evidence": [
+     "N03 L4",
+     "N11 L2",
+     "N17 L4"
+    ]
    }
   ],
   "stories": [
+   {
+    "id": "UC01",
+    "name": "CIM first-pass screen",
+    "users": [
+     "Partner",
+     "Vice President"
+    ],
+    "story": "As a partner, I want a one-page screen of each inbound CIM against our criteria and red flags.",
+    "because": [
+     {
+      "note": "N01",
+      "line": 7,
+      "quote": "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check."
+     },
+     {
+      "note": "N13",
+      "line": 2,
+      "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week."
+     }
+    ],
+    "data_needed": "CIMs in the deal inbox"
+   },
    {
     "id": "UC02",
     "name": "Investment memo first draft",
     "users": [
      "Associate"
     ],
-    "story": "As a associate, I want a first draft of the IC memo sections that restate diligence facts.",
+    "story": "As an associate, I want a first draft of the memo sections that restate diligence facts.",
     "because": [
      {
       "note": "N02",
@@ -1337,7 +1369,7 @@
     "users": [
      "Associate"
     ],
-    "story": "As a associate, I want a move historical financials from PDF statements into the model template.",
+    "story": "As an associate, I want historical financials moved from PDF statements into the model template.",
     "because": [
      {
       "note": "N02",
@@ -1351,33 +1383,6 @@
      }
     ],
     "data_needed": "PDF financial statements"
-   },
-   {
-    "id": "UC06",
-    "name": "DDQ and LP questionnaire answers",
-    "users": [
-     "Head of Investor Relations",
-     "Investor Relations Associate"
-    ],
-    "story": "As a head of investor relations, I want a draft answers to LP due diligence questionnaires from past answers.",
-    "because": [
-     {
-      "note": "N03",
-      "line": 4,
-      "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
-     },
-     {
-      "note": "N11",
-      "line": 2,
-      "quote": "Finding old DDQ answers. I search three shared drives and an old answer library."
-     },
-     {
-      "note": "N17",
-      "line": 4,
-      "quote": "The DDQ library is the real problem, I said that in the workshop too."
-     }
-    ],
-    "data_needed": "Past DDQ answer library"
    }
   ]
  }
