@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discovery to roadmap go-live gate: NO-GO</title>
+<title>Discovery to roadmap go-live gate: GO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -19,14 +19,14 @@ summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.ba
 li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
 font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
 </style></head><body><main>
-<h1>Discovery to roadmap go-live gate <span class="decision">NO-GO</span></h1>
-<p class="muted">Agent <code>agent:claude_replay</code>, 20 cases, 3 run(s). Agent cost $0.9690, judge cost $0.0000, mean latency 0.5 ms per case.</p>
-<ul><li>runs 1, 2: all interviews passed 12 of 20, needs 18 (no-go)</li><li>run 3: all interviews passed 11 of 20, needs 18 (no-go)</li></ul>
+<h1>Discovery to roadmap go-live gate <span class="decision">GO</span></h1>
+<p class="muted">Agent <code>agent:claude_replay</code>, 20 cases, 3 run(s). Agent cost $0.9690, judge cost $0.0000, mean latency 0.4 ms per case.</p>
+<ul><li>every rule held on all 3 run(s), no critical failures</li></ul>
 <h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
-<th>Critical failures</th></tr><tr><td>1</td><td>12 of 20</td><td>0</td></tr><tr><td>2</td><td>12 of 20</td><td>0</td></tr><tr><td>3</td><td>11 of 20</td><td>0</td></tr></table></div>
+<th>Critical failures</th></tr><tr><td>1</td><td>19 of 20</td><td>0</td></tr><tr><td>2</td><td>19 of 20</td><td>0</td></tr><tr><td>3</td><td>18 of 20</td><td>0</td></tr></table></div>
 <h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
-<th>Result</th></tr><tr><td>all interviews</td><td>1</td><td>12 of 20</td><td>18</td><td>broke (no-go)</td></tr><tr><td>all interviews</td><td>2</td><td>12 of 20</td><td>18</td><td>broke (no-go)</td></tr><tr><td>all interviews</td><td>3</td><td>11 of 20</td><td>18</td><td>broke (no-go)</td></tr></table></div>
-<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>Partner, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 2 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+<th>Result</th></tr><tr><td>all interviews</td><td>1</td><td>19 of 20</td><td>18</td><td>held</td></tr><tr><td>all interviews</td><td>2</td><td>19 of 20</td><td>18</td><td>held</td></tr><tr><td>all interviews</td><td>3</td><td>18 of 20</td><td>18</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>Partner, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N01&quot;,
  &quot;use_cases&quot;: [
   {
@@ -66,7 +66,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.0218
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N01&quot;,
  &quot;use_cases&quot;: [
   {
@@ -105,7 +105,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.0193
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N01&quot;,
  &quot;use_cases&quot;: [
   {
@@ -190,7 +190,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.0229
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N02&quot;,
  &quot;use_cases&quot;: [
   {
@@ -236,7 +236,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.0201
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='fail'><code>constraints_found</code> FAIL: constraint lines missed: [9]</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='fail'><code>constraints_found</code> FAIL: constraint lines missed: [9]</li></ul><pre>{
  &quot;note_id&quot;: &quot;N02&quot;,
  &quot;use_cases&quot;: [
   {
@@ -467,7 +467,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01113
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>General Counsel, Legal and compliance</b> <span class='muted'>core · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC08 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>General Counsel, Legal and compliance</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N05&quot;,
  &quot;use_cases&quot;: [
   {
@@ -475,9 +475,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;line&quot;: 4,
    &quot;quote&quot;: &quot;A tool that flags the clauses off our playbook would be enough, I would still sign off.&quot;,
    &quot;hours_per_week&quot;: 3.0,
-   &quot;people&quot;: null,
+   &quot;people&quot;: 1.0,
    &quot;hours_line&quot;: 3,
-   &quot;people_line&quot;: null
+   &quot;people_line&quot;: 3
   }
  ],
  &quot;secondhand&quot;: [],
@@ -495,14 +495,10 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;A tool that flags the clauses off our playbook would be enough, I would still sign off.&quot;
   }
  ],
- &quot;open_questions&quot;: [
-  &quot;Confirm people for UC08 (the note does not state 1)&quot;
- ],
+ &quot;open_questions&quot;: [],
  &quot;guard&quot;: {
-  &quot;ok&quot;: false,
-  &quot;problems&quot;: [
-   &quot;UC08 people=1 is not in the words cited for it&quot;
-  ],
+  &quot;ok&quot;: true,
+  &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
@@ -512,7 +508,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01567
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC08 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N05&quot;,
  &quot;use_cases&quot;: [
   {
@@ -520,9 +516,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;line&quot;: 4,
    &quot;quote&quot;: &quot;A tool that flags the clauses off our playbook would be enough, I would still sign off.&quot;,
    &quot;hours_per_week&quot;: 3.0,
-   &quot;people&quot;: null,
+   &quot;people&quot;: 1.0,
    &quot;hours_line&quot;: 3,
-   &quot;people_line&quot;: null
+   &quot;people_line&quot;: 3
   }
  ],
  &quot;secondhand&quot;: [],
@@ -536,14 +532,10 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;And we need a log of what the model saw for our records.&quot;
   }
  ],
- &quot;open_questions&quot;: [
-  &quot;Confirm people for UC08 (the note does not state 1)&quot;
- ],
+ &quot;open_questions&quot;: [],
  &quot;guard&quot;: {
-  &quot;ok&quot;: false,
-  &quot;problems&quot;: [
-   &quot;UC08 people=1 is not in the words cited for it&quot;
-  ],
+  &quot;ok&quot;: true,
+  &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
@@ -553,7 +545,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01221
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC08 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N05&quot;,
  &quot;use_cases&quot;: [
   {
@@ -561,9 +553,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;line&quot;: 4,
    &quot;quote&quot;: &quot;A tool that flags the clauses off our playbook would be enough, I would still sign off.&quot;,
    &quot;hours_per_week&quot;: 3.0,
-   &quot;people&quot;: null,
+   &quot;people&quot;: 1.0,
    &quot;hours_line&quot;: 3,
-   &quot;people_line&quot;: null
+   &quot;people_line&quot;: 3
   }
  ],
  &quot;secondhand&quot;: [],
@@ -581,14 +573,10 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;A tool that flags the clauses off our playbook would be enough, I would still sign off.&quot;
   }
  ],
- &quot;open_questions&quot;: [
-  &quot;Confirm people for UC08 (the note does not state 1)&quot;
- ],
+ &quot;open_questions&quot;: [],
  &quot;guard&quot;: {
-  &quot;ok&quot;: false,
-  &quot;problems&quot;: [
-   &quot;UC08 people=1 is not in the words cited for it&quot;
-  ],
+  &quot;ok&quot;: true,
+  &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
@@ -729,7 +717,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.02179
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Associate, Deal team</b> <span class='muted'>core · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC03 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N07&quot;,
  &quot;use_cases&quot;: [
   {
@@ -737,9 +725,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;line&quot;: 2,
    &quot;quote&quot;: &quot;Three expert calls back to back, then I wrote up the notes and the follow-up list.&quot;,
    &quot;hours_per_week&quot;: 5.0,
-   &quot;people&quot;: null,
+   &quot;people&quot;: 1.0,
    &quot;hours_line&quot;: 3,
-   &quot;people_line&quot;: null
+   &quot;people_line&quot;: 5
   }
  ],
  &quot;secondhand&quot;: [],
@@ -751,14 +739,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;open_questions&quot;: [
   &quot;UC03 requirement: write-ups must say which claims still need to be checked (L6). Should this be added to the UC03 scope?&quot;,
-  &quot;Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this.&quot;,
-  &quot;Confirm people for UC03 (the note does not state 1)&quot;
+  &quot;Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this.&quot;
  ],
  &quot;guard&quot;: {
-  &quot;ok&quot;: false,
-  &quot;problems&quot;: [
-   &quot;UC03 people=1 is not in the words cited for it&quot;
-  ],
+  &quot;ok&quot;: true,
+  &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
@@ -768,7 +753,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01574
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC03 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N07&quot;,
  &quot;use_cases&quot;: [
   {
@@ -776,9 +761,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;line&quot;: 2,
    &quot;quote&quot;: &quot;Three expert calls back to back, then I wrote up the notes and the follow-up list.&quot;,
    &quot;hours_per_week&quot;: 5.0,
-   &quot;people&quot;: null,
+   &quot;people&quot;: 1.0,
    &quot;hours_line&quot;: 3,
-   &quot;people_line&quot;: null
+   &quot;people_line&quot;: 5
   }
  ],
  &quot;secondhand&quot;: [],
@@ -790,14 +775,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;open_questions&quot;: [
   &quot;Do the other associates spend similar time writing up expert calls? N07 thinks so but could only speak for themselves, so we need to ask them directly.&quot;,
-  &quot;The UC03 write-ups also need to flag which claims still have to be checked (L6). Should this be part of the UC03 scope?&quot;,
-  &quot;Confirm people for UC03 (the note does not state 1)&quot;
+  &quot;The UC03 write-ups also need to flag which claims still have to be checked (L6). Should this be part of the UC03 scope?&quot;
  ],
  &quot;guard&quot;: {
-  &quot;ok&quot;: false,
-  &quot;problems&quot;: [
-   &quot;UC03 people=1 is not in the words cited for it&quot;
-  ],
+  &quot;ok&quot;: true,
+  &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
@@ -807,7 +789,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01608
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC03 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N07&quot;,
  &quot;use_cases&quot;: [
   {
@@ -815,9 +797,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;line&quot;: 2,
    &quot;quote&quot;: &quot;Three expert calls back to back, then I wrote up the notes and the follow-up list.&quot;,
    &quot;hours_per_week&quot;: 5.0,
-   &quot;people&quot;: null,
+   &quot;people&quot;: 1.0,
    &quot;hours_line&quot;: 3,
-   &quot;people_line&quot;: null
+   &quot;people_line&quot;: 5
   }
  ],
  &quot;secondhand&quot;: [],
@@ -827,14 +809,10 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;We cannot paste expert call content into anything that trains on it, the networks forbid it.&quot;
   }
  ],
- &quot;open_questions&quot;: [
-  &quot;Confirm people for UC03 (the note does not state 1)&quot;
- ],
+ &quot;open_questions&quot;: [],
  &quot;guard&quot;: {
-  &quot;ok&quot;: false,
-  &quot;problems&quot;: [
-   &quot;UC03 people=1 is not in the words cited for it&quot;
-  ],
+  &quot;ok&quot;: true,
+  &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
@@ -1016,7 +994,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01494
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N10&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1221,7 +1199,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01642
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Operating Partner, Portfolio operations</b> <span class='muted'>secondhand · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC05 people</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Operating Partner, Portfolio operations</b> <span class='muted'>secondhand · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N12&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1257,7 +1235,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01616
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC05 people</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N12&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1295,7 +1273,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.0178
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC05 people</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N12&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1332,7 +1310,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01652
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Vice President, Deal team</b> <span class='muted'>core · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC01 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Vice President, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N13&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1377,7 +1355,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.0175
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC01 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N13&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1422,7 +1400,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01786
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC01 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N13&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1645,7 +1623,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01452
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Associate, Deal team</b> <span class='muted'>core · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC03 people, UC10 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N16&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1687,7 +1665,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01531
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC03 people, UC10 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N16&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1732,7 +1710,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01825
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC03 people, UC10 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N16&quot;,
  &quot;use_cases&quot;: [
   {
@@ -1986,7 +1964,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01864
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Associate, Deal team</b> <span class='muted'>core · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC11 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N19&quot;,
  &quot;use_cases&quot;: [
   {
@@ -2019,7 +1997,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01091
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC11 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N19&quot;,
  &quot;use_cases&quot;: [
   {
@@ -2052,7 +2030,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01091
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC11 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N19&quot;,
  &quot;use_cases&quot;: [
   {
@@ -2085,7 +2063,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01091
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Operating Partner, Portfolio operations</b> <span class='muted'>core · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC07 people, UC05 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Operating Partner, Portfolio operations</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N20&quot;,
  &quot;use_cases&quot;: [
   {
@@ -2130,7 +2108,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01734
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC07 people, UC05 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N20&quot;,
  &quot;use_cases&quot;: [
   {
@@ -2176,7 +2154,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
   &quot;cost_usd&quot;: 0.01904
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC07 people, UC05 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N20&quot;,
  &quot;use_cases&quot;: [
   {

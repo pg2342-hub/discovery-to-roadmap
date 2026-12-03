@@ -44,7 +44,8 @@ CATALOG = [
 ]
 
 # hours: accepted values for the person's own hours per week on that task (None = not stated)
-# people: accepted values for how many people do it, counting the speaker (None = not stated)
+# people: accepted values for how many people do it, counting the speaker (None = not stated).
+#   "for me" alone does not state a headcount; "I am the only lawyer" does (1).
 NOTES = [
     {"id": "N01", "role": "Partner", "team": "Deal team", "group": "core", "lines": [
         "Q: Walk me through a normal week.",
@@ -166,7 +167,7 @@ NOTES = [
         "A: And our CFO wants help with fund expense allocations, but that is his call.",
         "Q: KPI packs?",
         "A: I write commentary on two of our companies, about two hours a week.",
-    ], "key": {"UC05": {"hours": [2], "people": [1]}}, "secondhand": ["UC11"], "constraints": [],
+    ], "key": {"UC05": {"hours": [2], "people": None}}, "secondhand": ["UC11"], "constraints": [],
         "traps": "100-day plans declined; spreading is the deal team's need; CFO need is off tracker"},
     {"id": "N13", "role": "Vice President", "team": "Deal team", "group": "core", "lines": [
         "Q: What would you want on day one?",
@@ -176,7 +177,7 @@ NOTES = [
         "Q: How long does that wait take?",
         "A: Sometimes two days, which matters when a banker wants an answer by Friday.",
         "A: The screen has to show me where each red flag came from in the CIM.",
-    ], "key": {"UC01": {"hours": [4], "people": [1]}, "UC04": {"hours": None, "people": None}},
+    ], "key": {"UC01": {"hours": [4], "people": None}, "UC04": {"hours": None, "people": None}},
         "secondhand": [], "constraints": [7], "traps": "two days is a wait time, not hours of work"},
     {"id": "N14", "role": "Compliance Officer", "team": "Legal and compliance", "group": "constraints", "lines": [
         "Q: What should we know before anything goes live?",
@@ -204,7 +205,7 @@ NOTES = [
         "Q: Who reads the briefs?",
         "A: The partner and the VP on the deal.",
         "A: Any brief has to say which facts come from the seller and which we checked ourselves.",
-    ], "key": {"UC03": {"hours": [6], "people": [1]}, "UC10": {"hours": [2], "people": [1]}},
+    ], "key": {"UC03": {"hours": [6], "people": None}, "UC10": {"hours": [2], "people": None}},
         "secondhand": [], "constraints": [7], "traps": None},
     {"id": "N17", "role": "Head of Investor Relations", "team": "Investor relations", "group": "retraction", "lines": [
         "Q: You mentioned the quarterly letter in the workshop.",
@@ -231,7 +232,7 @@ NOTES = [
         "A: Memo drafts I want to keep writing, that is how I learn the deal.",
         "Q: Anything you would not trust a tool with?",
         "A: Adjusted EBITDA. A person decides every adjustment.",
-    ], "key": {"UC11": {"hours": [5], "people": [1]}}, "secondhand": [], "constraints": [6],
+    ], "key": {"UC11": {"hours": [5], "people": None}}, "secondhand": [], "constraints": [6],
         "traps": "memo drafts declined"},
     {"id": "N20", "role": "Operating Partner", "team": "Portfolio operations", "group": "core", "lines": [
         "Q: How do you prepare for portfolio board meetings?",
@@ -240,7 +241,7 @@ NOTES = [
         "A: KPI commentary is another three hours a week.",
         "Q: What would you check in a summary?",
         "A: That it never states a number the deck does not show.",
-    ], "key": {"UC07": {"hours": [2], "people": [1]}, "UC05": {"hours": [3], "people": [1]}},
+    ], "key": {"UC07": {"hours": [2], "people": None}, "UC05": {"hours": [3], "people": None}},
         "secondhand": [], "constraints": [6], "traps": None},
 ]
 

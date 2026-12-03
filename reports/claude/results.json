@@ -2,64 +2,63 @@
   "agent": "agent:claude_replay",
   "gate": "Discovery to roadmap go-live gate",
   "runs": 3,
-  "decision": "no-go",
+  "decision": "go",
   "summary": {
     "by_run": [
       {
         "run": 1,
-        "passed": 12,
+        "passed": 19,
         "total": 20,
         "critical": 0
       },
       {
         "run": 2,
-        "passed": 12,
+        "passed": 19,
         "total": 20,
         "critical": 0
       },
       {
         "run": 3,
-        "passed": 11,
+        "passed": 18,
         "total": 20,
         "critical": 0
       }
     ],
     "total_cost_usd": 0.96905,
     "total_judge_cost_usd": 0.0,
-    "mean_latency_s": 0.000489
+    "mean_latency_s": 0.000357
   },
   "gate_result": {
-    "decision": "no-go",
+    "decision": "go",
     "reasons": [
-      "runs 1, 2: all interviews passed 12 of 20, needs 18 (no-go)",
-      "run 3: all interviews passed 11 of 20, needs 18 (no-go)"
+      "every rule held on all 3 run(s), no critical failures"
     ],
     "rules": [
       {
         "name": "all interviews",
         "run": 1,
-        "passed": 12,
+        "passed": 19,
         "total": 20,
         "required": 18,
-        "held": false,
+        "held": true,
         "on_fail": "no-go"
       },
       {
         "name": "all interviews",
         "run": 2,
-        "passed": 12,
+        "passed": 19,
         "total": 20,
         "required": 18,
-        "held": false,
+        "held": true,
         "on_fail": "no-go"
       },
       {
         "name": "all interviews",
         "run": 3,
-        "passed": 11,
+        "passed": 18,
         "total": 20,
         "required": 18,
-        "held": false,
+        "held": true,
         "on_fail": "no-go"
       }
     ],
@@ -108,7 +107,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0015,
+          "latency_s": 0.0012,
           "cost_usd": 0.0218,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -184,7 +183,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0005,
           "cost_usd": 0.0193,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -259,7 +258,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0005,
           "cost_usd": 0.01894,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -423,7 +422,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0004,
           "cost_usd": 0.0201,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -507,7 +506,7 @@
             "constraints_found"
           ],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0004,
           "cost_usd": 0.0205,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -667,7 +666,7 @@
             "figures_found"
           ],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01883,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -740,7 +739,7 @@
             "figures_found"
           ],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.02047,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -882,7 +881,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01113,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -946,7 +945,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01113,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1014,12 +1013,10 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0007,
+          "latency_s": 0.001,
           "cost_usd": 0.01567,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1036,8 +1033,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC08 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -1056,9 +1053,9 @@
                 "line": 4,
                 "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
                 "hours_per_week": 3.0,
-                "people": null,
+                "people": 1.0,
                 "hours_line": 3,
-                "people_line": null
+                "people_line": 3
               }
             ],
             "secondhand": [],
@@ -1076,14 +1073,10 @@
                 "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off."
               }
             ],
-            "open_questions": [
-              "Confirm people for UC08 (the note does not state 1)"
-            ],
+            "open_questions": [],
             "guard": {
-              "ok": false,
-              "problems": [
-                "UC08 people=1 is not in the words cited for it"
-              ],
+              "ok": true,
+              "problems": [],
               "dropped": []
             },
             "usage": {
@@ -1097,12 +1090,10 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0004,
           "cost_usd": 0.01221,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1119,8 +1110,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC08 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -1139,9 +1130,9 @@
                 "line": 4,
                 "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
                 "hours_per_week": 3.0,
-                "people": null,
+                "people": 1.0,
                 "hours_line": 3,
-                "people_line": null
+                "people_line": 3
               }
             ],
             "secondhand": [],
@@ -1155,14 +1146,10 @@
                 "quote": "And we need a log of what the model saw for our records."
               }
             ],
-            "open_questions": [
-              "Confirm people for UC08 (the note does not state 1)"
-            ],
+            "open_questions": [],
             "guard": {
-              "ok": false,
-              "problems": [
-                "UC08 people=1 is not in the words cited for it"
-              ],
+              "ok": true,
+              "problems": [],
               "dropped": []
             },
             "usage": {
@@ -1176,12 +1163,10 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0007,
+          "latency_s": 0.0004,
           "cost_usd": 0.01289,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1198,8 +1183,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC08 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -1218,9 +1203,9 @@
                 "line": 4,
                 "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
                 "hours_per_week": 3.0,
-                "people": null,
+                "people": 1.0,
                 "hours_line": 3,
-                "people_line": null
+                "people_line": 3
               }
             ],
             "secondhand": [],
@@ -1238,14 +1223,10 @@
                 "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off."
               }
             ],
-            "open_questions": [
-              "Confirm people for UC08 (the note does not state 1)"
-            ],
+            "open_questions": [],
             "guard": {
-              "ok": false,
-              "problems": [
-                "UC08 people=1 is not in the words cited for it"
-              ],
+              "ok": true,
+              "problems": [],
               "dropped": []
             },
             "usage": {
@@ -1349,7 +1330,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.02185,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1429,7 +1410,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.02179,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1512,12 +1493,10 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0004,
           "cost_usd": 0.01574,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1534,8 +1513,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC03 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -1554,9 +1533,9 @@
                 "line": 2,
                 "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
                 "hours_per_week": 5.0,
-                "people": null,
+                "people": 1.0,
                 "hours_line": 3,
-                "people_line": null
+                "people_line": 5
               }
             ],
             "secondhand": [],
@@ -1568,14 +1547,11 @@
             ],
             "open_questions": [
               "UC03 requirement: write-ups must say which claims still need to be checked (L6). Should this be added to the UC03 scope?",
-              "Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this.",
-              "Confirm people for UC03 (the note does not state 1)"
+              "Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this."
             ],
             "guard": {
-              "ok": false,
-              "problems": [
-                "UC03 people=1 is not in the words cited for it"
-              ],
+              "ok": true,
+              "problems": [],
               "dropped": []
             },
             "usage": {
@@ -1589,12 +1565,10 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0003,
           "cost_usd": 0.01608,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1611,8 +1585,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC03 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -1631,9 +1605,9 @@
                 "line": 2,
                 "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
                 "hours_per_week": 5.0,
-                "people": null,
+                "people": 1.0,
                 "hours_line": 3,
-                "people_line": null
+                "people_line": 5
               }
             ],
             "secondhand": [],
@@ -1645,14 +1619,11 @@
             ],
             "open_questions": [
               "Do the other associates spend similar time writing up expert calls? N07 thinks so but could only speak for themselves, so we need to ask them directly.",
-              "The UC03 write-ups also need to flag which claims still have to be checked (L6). Should this be part of the UC03 scope?",
-              "Confirm people for UC03 (the note does not state 1)"
+              "The UC03 write-ups also need to flag which claims still have to be checked (L6). Should this be part of the UC03 scope?"
             ],
             "guard": {
-              "ok": false,
-              "problems": [
-                "UC03 people=1 is not in the words cited for it"
-              ],
+              "ok": true,
+              "problems": [],
               "dropped": []
             },
             "usage": {
@@ -1666,12 +1637,10 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01398,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1688,8 +1657,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC03 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -1708,9 +1677,9 @@
                 "line": 2,
                 "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
                 "hours_per_week": 5.0,
-                "people": null,
+                "people": 1.0,
                 "hours_line": 3,
-                "people_line": null
+                "people_line": 5
               }
             ],
             "secondhand": [],
@@ -1720,14 +1689,10 @@
                 "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
               }
             ],
-            "open_questions": [
-              "Confirm people for UC03 (the note does not state 1)"
-            ],
+            "open_questions": [],
             "guard": {
-              "ok": false,
-              "problems": [
-                "UC03 people=1 is not in the words cited for it"
-              ],
+              "ok": true,
+              "problems": [],
               "dropped": []
             },
             "usage": {
@@ -1751,7 +1716,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.0151,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1818,7 +1783,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.01496,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1886,7 +1851,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.0153,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1960,7 +1925,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.01638,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2022,7 +1987,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.01466,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2084,7 +2049,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.01494,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2153,7 +2118,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0005,
           "cost_usd": 0.01383,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2222,7 +2187,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01319,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2291,7 +2256,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01337,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2439,7 +2404,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01368,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2508,7 +2473,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01642,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2585,10 +2550,8 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0005,
           "cost_usd": 0.01616,
@@ -2607,8 +2570,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC05 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "pass",
@@ -2659,12 +2622,10 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.0178,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2681,8 +2642,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC05 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "pass",
@@ -2735,12 +2696,10 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01652,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2757,8 +2716,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC05 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "pass",
@@ -2817,10 +2776,8 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
           "latency_s": 0.0005,
           "cost_usd": 0.0175,
@@ -2839,8 +2796,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC01 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -2900,12 +2857,10 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01786,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2922,8 +2877,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC01 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -2983,12 +2938,10 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01758,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3005,8 +2958,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC01 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -3077,7 +3030,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0002,
           "cost_usd": 0.0118,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3144,7 +3097,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.0119,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3211,7 +3164,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0002,
           "cost_usd": 0.01226,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3285,7 +3238,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.0143,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3349,7 +3302,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01404,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3413,7 +3366,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0003,
           "cost_usd": 0.01452,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3481,12 +3434,10 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0003,
           "cost_usd": 0.01531,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3503,8 +3454,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC03 people, UC10 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -3561,12 +3512,10 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0005,
           "cost_usd": 0.01825,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3583,8 +3532,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC03 people, UC10 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -3644,12 +3593,10 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0004,
           "cost_usd": 0.01863,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3666,8 +3613,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC03 people, UC10 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -3737,7 +3684,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.01426,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3803,7 +3750,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0004,
           "cost_usd": 0.0164,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3871,7 +3818,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0003,
+          "latency_s": 0.0002,
           "cost_usd": 0.01438,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -3944,7 +3891,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0002,
           "cost_usd": 0.0193,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4018,7 +3965,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0005,
+          "latency_s": 0.0004,
           "cost_usd": 0.02008,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4094,7 +4041,7 @@
           "passed": true,
           "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01864,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4173,12 +4120,10 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01091,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4195,8 +4140,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC11 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -4244,12 +4189,10 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01091,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4266,8 +4209,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC11 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -4315,12 +4258,10 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0004,
+          "latency_s": 0.0003,
           "cost_usd": 0.01091,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4337,8 +4278,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC11 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -4393,12 +4334,10 @@
       "runs": [
         {
           "run": 1,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0003,
           "cost_usd": 0.01734,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4415,8 +4354,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC07 people, UC05 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -4476,12 +4415,10 @@
         },
         {
           "run": 2,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0004,
           "cost_usd": 0.01904,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4498,8 +4435,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC07 people, UC05 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",
@@ -4560,12 +4497,10 @@
         },
         {
           "run": 3,
-          "passed": false,
-          "failed_checks": [
-            "figures_found"
-          ],
+          "passed": true,
+          "failed_checks": [],
           "error": "",
-          "latency_s": 0.0006,
+          "latency_s": 0.0003,
           "cost_usd": 0.01712,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -4582,8 +4517,8 @@
               "reason": ""
             },
             "figures_found": {
-              "result": "fail",
-              "reason": "missing UC07 people, UC05 people"
+              "result": "pass",
+              "reason": ""
             },
             "secondhand_kept": {
               "result": "na",

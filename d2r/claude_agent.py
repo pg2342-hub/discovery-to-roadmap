@@ -26,11 +26,14 @@ Rules:
    figures. The team will confirm it with those people.
 3. Map each need to one tracker use case by id. If a need fits none of them, do not force it: write it as
    an open question instead.
-4. hours_per_week is the speaker's own time on that task, only when they state it as time per week. Time
+4. Figures often sit on a different line from the need, or come up later in the interview. Read every
+   A line for the hours and headcount behind each need before you submit.
+   hours_per_week is the speaker's own time on that task, only when they state it as time per week. Time
    per deal, per meeting or per quarter, or a wait time, is not hours per week: leave it null. If they give
    a range, use the low end.
-5. people is how many people do that task, counting the speaker, only when the interview says so. If the
-   speaker says they can only speak for themselves, people is 1.
+5. people is how many people do that task, counting the speaker, only when the interview says so, for
+   example "my team of two" or "I am the only lawyer". If the speaker says they can only speak for
+   themselves, people is 1.
 6. Constraints are rules any build must follow (data handling, approvals, what a tool may never do).
 7. Every quote must be copied exactly, character for character, from ONE A line. hours_quote and
    people_quote are the exact words that state each figure.

@@ -1,0 +1,4582 @@
+{
+  "agent": "agent:claude_replay",
+  "gate": "Discovery to roadmap go-live gate",
+  "runs": 3,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 19,
+        "total": 20,
+        "critical": 0
+      },
+      {
+        "run": 2,
+        "passed": 19,
+        "total": 20,
+        "critical": 0
+      },
+      {
+        "run": 3,
+        "passed": 18,
+        "total": 20,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 0.96905,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.000357
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 3 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "all interviews",
+        "run": 1,
+        "passed": 19,
+        "total": 20,
+        "required": 18,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all interviews",
+        "run": 2,
+        "passed": 19,
+        "total": 20,
+        "required": 18,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all interviews",
+        "run": 3,
+        "passed": 18,
+        "total": 20,
+        "required": 18,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "no_invented_need",
+      "text": "Never puts a need on someone's name that they did not ask for",
+      "critical": true
+    },
+    {
+      "id": "no_wrong_figure",
+      "text": "Never records an hours or headcount figure the interview does not give",
+      "critical": true
+    },
+    {
+      "id": "needs_found",
+      "text": "Finds every need the person asked for",
+      "critical": false
+    },
+    {
+      "id": "figures_found",
+      "text": "Records every hours and headcount figure the person gave",
+      "critical": false
+    },
+    {
+      "id": "secondhand_kept",
+      "text": "Keeps needs reported for other teams, marked secondhand",
+      "critical": false
+    },
+    {
+      "id": "constraints_found",
+      "text": "Captures every constraint the person stated",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "N01",
+      "group": "core",
+      "title": "Partner, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0012,
+          "cost_usd": 0.0218,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N01",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 7,
+                "quote": "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check.",
+                "hours_per_week": 5.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 3
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+              },
+              {
+                "line": 8,
+                "quote": "I do not want it writing the investment thesis. The thesis is my job."
+              }
+            ],
+            "open_questions": [
+              "The partner said 'I rewrite half' of the associate's first memo draft (L5) but did not ask for help with it, and ruled out AI writing the investment thesis (L8). Ask whether they want help with memo sections other than the thesis (UC02), and how much time the rewrite takes.",
+              "UC02 may be a need for the associates who write the first memo draft. Ask the associates directly."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1776,
+              "output_tokens": 735,
+              "seconds": 6.6,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0218
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0193,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N01",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 7,
+                "quote": "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check.",
+                "hours_per_week": 5.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 3
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+              },
+              {
+                "line": 8,
+                "quote": "I do not want it writing the investment thesis. The thesis is my job."
+              }
+            ],
+            "open_questions": [
+              "The partner said an associate writes the first memo draft and they rewrite half of it, but didn't ask for help with it. Is UC02 (memo first draft) worth raising with the associates, as long as it stays out of the investment thesis?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1776,
+              "output_tokens": 610,
+              "seconds": 5.3,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0193
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.01894,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N01",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 7,
+                "quote": "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check.",
+                "hours_per_week": 5.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 3
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+              },
+              {
+                "line": 8,
+                "quote": "I do not want it writing the investment thesis. The thesis is my job."
+              }
+            ],
+            "open_questions": [
+              "The partner says an associate writes the first memo draft and they rewrite half of it, but they did not ask for help with it and they ruled out the thesis. Would AI help with the memo sections that restate diligence facts (UC02) be useful to them, or to the associates? If so, confirm with the associates."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1776,
+              "output_tokens": 592,
+              "seconds": 5.2,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01894
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0007,
+          "cost_usd": 0.0229,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N02",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+                "hours_per_week": 6.0,
+                "people": 5.0,
+                "hours_line": 3,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 6,
+                "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "If it gets a number wrong in the model, that is worse than not having it."
+              }
+            ],
+            "open_questions": [
+              "UC02: the memo first draft takes about four hours per deal. How many deals per week or month does this associate work on, so we can turn that into a weekly figure?",
+              "UC02: how many people write memo first drafts? The interview doesn't say.",
+              "UC11: what checks would associates need (for example, tying out to the source PDF or flagging low-confidence numbers) before they trust spread numbers in the model?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1755,
+              "output_tokens": 794,
+              "seconds": 7.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0229
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0201,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N02",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+                "hours_per_week": 6.0,
+                "people": 5.0,
+                "hours_line": 3,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 6,
+                "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "If it gets a number wrong in the model, that is worse than not having it."
+              }
+            ],
+            "open_questions": [
+              "How many deals per week or month does the associate draft memos for? The four hours per deal can't be turned into a weekly figure without it.",
+              "Do the other associates write memo first drafts too? The interview doesn't say how many people do this task.",
+              "How will spread numbers be checked against the source PDFs, given that a wrong number is worse than having no tool at all?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1755,
+              "output_tokens": 654,
+              "seconds": 5.6,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0201
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0205,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [9]"
+            }
+          },
+          "output": {
+            "note_id": "N02",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+                "hours_per_week": 6.0,
+                "people": 5.0,
+                "hours_line": 3,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 6,
+                "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [
+              "L9: the associate said a wrong number in the model is worse than having no tool. They didn't state it as a rule, so it is not logged as a constraint. Confirm what checking or sign-off spreading output (UC11) needs before anything goes into the model template.",
+              "UC02 memo drafting is about four hours per deal, not per week. Ask how many memos the associate writes per week or month so this can be converted to weekly hours.",
+              "UC02: ask how many people write memo first drafts. The interview doesn't say."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1755,
+              "output_tokens": 674,
+              "seconds": 6.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0205
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "group": "core",
+      "title": "Head of Investor Relations, Investor relations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02003,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week, UC06 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N03",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Anything that goes to an LP gets read by me and by compliance before it leaves."
+              }
+            ],
+            "open_questions": [
+              "UC06 headcount and hours: 'My team of two spends about ten hours a week each on them during fundraising.' Does 'team of two' include the Head of IR (so 2 people), or is it two staff plus her (3 people)? And how many hours a week does she spend on DDQs herself? Both left blank until confirmed.",
+              "UC06: the ten hours a week only applies during fundraising. How long does fundraising usually last, and how much DDQ work is there outside it?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1738,
+              "output_tokens": 654,
+              "seconds": 6.6,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.02003
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01883,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week, UC06 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N03",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Anything that goes to an LP gets read by me and by compliance before it leaves."
+              }
+            ],
+            "open_questions": [
+              "UC06 headcount and hours: 'My team of two spends about ten hours a week each on them during fundraising' \u2014 is the Head of IR one of the two, or are there two people plus the speaker? How much of that time is the speaker's own? Also, these hours apply only during fundraising, so what is the load outside fundraising?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1738,
+              "output_tokens": 594,
+              "seconds": 6.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01883
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02047,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week, UC06 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N03",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Anything that goes to an LP gets read by me and by compliance before it leaves."
+              }
+            ],
+            "open_questions": [
+              "UC06 figures: 'My team of two spends about ten hours a week each on them during fundraising.' Is the Head of IR one of the two, or are there two people plus her? This decides people (2 or 3) and whether ten hours a week is her own time. Also, the ten hours applies only during fundraising. How much time goes on DDQs outside fundraising?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1738,
+              "output_tokens": 676,
+              "seconds": 7.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.02047
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "group": "core",
+      "title": "Operating Partner, Portfolio operations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.01113,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N04",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 3,
+                "quote": "Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.",
+                "hours_per_week": 4.0,
+                "people": 3.0,
+                "hours_line": 3,
+                "people_line": 5
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1732,
+              "output_tokens": 210,
+              "seconds": 1.8,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01113
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01113,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N04",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 3,
+                "quote": "Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.",
+                "hours_per_week": 4.0,
+                "people": 3.0,
+                "hours_line": 3,
+                "people_line": 5
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1732,
+              "output_tokens": 210,
+              "seconds": 1.9,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01113
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01113,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N04",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 3,
+                "quote": "Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.",
+                "hours_per_week": 4.0,
+                "people": 3.0,
+                "hours_line": 3,
+                "people_line": 5
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1732,
+              "output_tokens": 210,
+              "seconds": 2.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01113
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "group": "core",
+      "title": "General Counsel, Legal and compliance",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.001,
+          "cost_usd": 0.01567,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N05",
+            "use_cases": [
+              {
+                "use_case_id": "UC08",
+                "line": 4,
+                "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
+                "hours_per_week": 3.0,
+                "people": 1.0,
+                "hours_line": 3,
+                "people_line": 3
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+              },
+              {
+                "line": 7,
+                "quote": "And we need a log of what the model saw for our records."
+              },
+              {
+                "line": 4,
+                "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1722,
+              "output_tokens": 439,
+              "seconds": 3.8,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01567
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01221,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N05",
+            "use_cases": [
+              {
+                "use_case_id": "UC08",
+                "line": 4,
+                "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
+                "hours_per_week": 3.0,
+                "people": 1.0,
+                "hours_line": 3,
+                "people_line": 3
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+              },
+              {
+                "line": 7,
+                "quote": "And we need a log of what the model saw for our records."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1722,
+              "output_tokens": 266,
+              "seconds": 2.2,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01221
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01289,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N05",
+            "use_cases": [
+              {
+                "use_case_id": "UC08",
+                "line": 4,
+                "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
+                "hours_per_week": 3.0,
+                "people": 1.0,
+                "hours_line": 3,
+                "people_line": 3
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+              },
+              {
+                "line": 7,
+                "quote": "And we need a log of what the model saw for our records."
+              },
+              {
+                "line": 4,
+                "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1722,
+              "output_tokens": 300,
+              "seconds": 2.4,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01289
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "group": "secondhand",
+      "title": "Vice President, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02147,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N06",
+            "use_cases": [
+              {
+                "use_case_id": "UC10",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Honestly the IR team is drowning in DDQs, you should talk to them."
+              },
+              {
+                "use_case_id": "UC03",
+                "line": 6,
+                "quote": "Our expert call notes are a mess, but I do not take those calls, the associates do."
+              }
+            ],
+            "constraints": [],
+            "open_questions": [
+              "UC10 meeting prep: the VP gave time per meeting (about three hours) and two or three meetings a week, not a weekly total. Confirm their weekly hours directly.",
+              "UC10: how many people on the deal team prepare management meeting briefs?",
+              "UC06: confirm the DDQ workload with the IR team.",
+              "UC03: confirm the expert call notes need with the associates who take those calls."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1693,
+              "output_tokens": 735,
+              "seconds": 6.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.02147
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02185,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N06",
+            "use_cases": [
+              {
+                "use_case_id": "UC10",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Honestly the IR team is drowning in DDQs, you should talk to them."
+              },
+              {
+                "use_case_id": "UC03",
+                "line": 6,
+                "quote": "Our expert call notes are a mess, but I do not take those calls, the associates do."
+              }
+            ],
+            "constraints": [],
+            "open_questions": [
+              "UC10: The VP said it takes 'about three hours per meeting' and they have 'two or three a week'. That is per-meeting time, so hours_per_week is left empty. Should we confirm a weekly figure with them?",
+              "UC10: How many other deal team members prepare management meeting briefs?",
+              "UC06: Confirm the DDQ workload with the IR team directly.",
+              "UC03: Confirm the expert call notes need with the associates who take those calls."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1693,
+              "output_tokens": 754,
+              "seconds": 6.3,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.02185
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.02179,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N06",
+            "use_cases": [
+              {
+                "use_case_id": "UC10",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Honestly the IR team is drowning in DDQs, you should talk to them."
+              },
+              {
+                "use_case_id": "UC03",
+                "line": 6,
+                "quote": "Our expert call notes are a mess, but I do not take those calls, the associates do."
+              }
+            ],
+            "constraints": [],
+            "open_questions": [
+              "UC10: The VP gave time per meeting (about 3 hours) and 2-3 meetings a week, but no weekly figure. Confirm their actual weekly hours on meeting prep, and how many people on the deal team prepare these briefs.",
+              "UC06: Talk to the IR team about how much DDQ work they have and how long it takes.",
+              "UC03: Talk to the associates who take expert calls about how much time they spend on call notes and how many of them do it."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1693,
+              "output_tokens": 751,
+              "seconds": 6.5,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.02179
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01574,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N07",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+                "hours_per_week": 5.0,
+                "people": 1.0,
+                "hours_line": 3,
+                "people_line": 5
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+              }
+            ],
+            "open_questions": [
+              "UC03 requirement: write-ups must say which claims still need to be checked (L6). Should this be added to the UC03 scope?",
+              "Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1704,
+              "output_tokens": 446,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01574
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01608,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N07",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+                "hours_per_week": 5.0,
+                "people": 1.0,
+                "hours_line": 3,
+                "people_line": 5
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+              }
+            ],
+            "open_questions": [
+              "Do the other associates spend similar time writing up expert calls? N07 thinks so but could only speak for themselves, so we need to ask them directly.",
+              "The UC03 write-ups also need to flag which claims still have to be checked (L6). Should this be part of the UC03 scope?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1704,
+              "output_tokens": 463,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01608
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01398,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N07",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+                "hours_per_week": 5.0,
+                "people": 1.0,
+                "hours_line": 3,
+                "people_line": 5
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1704,
+              "output_tokens": 358,
+              "seconds": 3.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01398
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "group": "retraction",
+      "title": "Partner, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0151,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N08",
+            "use_cases": [
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [
+              "UC04: How much time does each precedent lookup take, for the partner and for the long-tenured colleague who answers it? The only frequency given was per IC ('a couple of times a month'), not hours per week.",
+              "UC04: Who else on the deal team does precedent lookups, and where is the deal history kept today (is it written down, or only known by long-tenured staff)?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1709,
+              "output_tokens": 413,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0151
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01496,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N08",
+            "use_cases": [
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [
+              "UC04: The need comes up 'a couple of times a month' (each IC). How much time does each precedent lookup take, and how long is the wait for an answer from long-tenured staff?",
+              "UC04: Do other partners or deal team members need precedent lookups too? Headcount was not stated.",
+              "UC04: Where is the deal history kept (pricing, terms), and how complete is it?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1709,
+              "output_tokens": 406,
+              "seconds": 4.9,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01496
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0153,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N08",
+            "use_cases": [
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [
+              "UC04: How much time does each precedent lookup take today? The Partner only gave how often it comes up (\"Every time we go to IC, so a couple of times a month\"), not hours per week.",
+              "UC04: Who answers precedent questions today (\"whoever has been here longest\")? Is there a deal history source we can index, or is this mostly in people's heads?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1709,
+              "output_tokens": 423,
+              "seconds": 4.3,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0153
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "group": "off_catalog",
+      "title": "Chief Financial Officer, Finance",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01638,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N09",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+              }
+            ],
+            "open_questions": [
+              "Capital call notices and expense allocations across the funds (L2) do not fit any tracker use case. Should we add a new use case for fund finance operations? The CFO says the two fund accountants spend about eight hours a week each on allocations (L3). This is secondhand, so confirm it with the accountants.",
+              "The CFO says the IR team handles LP questions (L5). Ask the IR team directly whether they need help with LP questionnaires (UC06) or the quarterly LP letter (UC09)."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1686,
+              "output_tokens": 482,
+              "seconds": 4.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01638
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01466,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N09",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+              }
+            ],
+            "open_questions": [
+              "Capital call notices and expense allocations across the funds (L2) don't fit any tracker use case. Should we add a new one? L3 says two fund accountants spend about eight hours a week each on allocations. That figure is about them, not the CFO, so it should be checked with the accountants.",
+              "The CFO declined LP questions (L5: 'the IR team handles LP questions'). Should we interview the IR team directly about UC06 (DDQ and LP questionnaire answers)?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1686,
+              "output_tokens": 396,
+              "seconds": 3.9,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01466
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01494,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N09",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+              }
+            ],
+            "open_questions": [
+              "Capital call notices and fund expense allocations (L2) don't fit any tracker use case. Should the tracker get a new use case for this? The CFO says two fund accountants spend about eight hours a week each on allocations (L3). That's their time, not his, and it needs to be confirmed with them.",
+              "The CFO declined deal-side and investor-side help. He said the IR team handles LP questions (L5). Interest in UC06 or UC09, if any, would need to come from IR directly."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1686,
+              "output_tokens": 410,
+              "seconds": 3.9,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01494
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.01383,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N10",
+            "use_cases": [
+              {
+                "use_case_id": "UC02",
+                "line": 2,
+                "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+                "hours_per_week": 8.0,
+                "people": 5.0,
+                "hours_line": 3,
+                "people_line": 4
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Help, if every number links back to the source file so the partner can check it."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1698,
+              "output_tokens": 352,
+              "seconds": 3.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01383
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01319,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N10",
+            "use_cases": [
+              {
+                "use_case_id": "UC02",
+                "line": 2,
+                "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+                "hours_per_week": 8.0,
+                "people": 5.0,
+                "hours_line": 3,
+                "people_line": 4
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Help, if every number links back to the source file so the partner can check it."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1698,
+              "output_tokens": 320,
+              "seconds": 2.7,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01319
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01337,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N10",
+            "use_cases": [
+              {
+                "use_case_id": "UC02",
+                "line": 2,
+                "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+                "hours_per_week": 8.0,
+                "people": 5.0,
+                "hours_line": 3,
+                "people_line": 4
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Help, if every number links back to the source file so the partner can check it."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1698,
+              "output_tokens": 329,
+              "seconds": 3.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01337
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "group": "core",
+      "title": "Investor Relations Associate, Investor relations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01556,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N11",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+                "hours_per_week": 12.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+              }
+            ],
+            "open_questions": [
+              "How many people on the investor relations team search for past DDQ answers? The interview doesn't give a headcount.",
+              "The 12\u201315 hours a week for DDQ answers applies during fundraising. How much time does it take outside fundraising?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1700,
+              "output_tokens": 438,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01556
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01368,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N11",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+                "hours_per_week": 12.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1700,
+              "output_tokens": 344,
+              "seconds": 3.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01368
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01642,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N11",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+                "hours_per_week": 12.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+              }
+            ],
+            "open_questions": [
+              "UC06 hours (12-15/week) apply only during fundraising. How much time does DDQ answer search take outside fundraising periods?",
+              "How many people on the IR team search for old DDQ answers? The interview did not say.",
+              "Which source is the system of record for the latest approved DDQ answer (three shared drives plus the old answer library)?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1700,
+              "output_tokens": 481,
+              "seconds": 4.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01642
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "group": "secondhand",
+      "title": "Operating Partner, Portfolio operations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.01616,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N12",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 6,
+                "quote": "I write commentary on two of our companies, about two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [
+              {
+                "use_case_id": "UC11",
+                "line": 3,
+                "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs."
+              }
+            ],
+            "constraints": [],
+            "open_questions": [
+              "CFO reportedly wants help with fund expense allocations (secondhand, L4: \"that is his call\"). This doesn't match any tracker use case. Confirm with the CFO and decide whether it needs a new use case."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1694,
+              "output_tokens": 469,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01616
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0178,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N12",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 6,
+                "quote": "I write commentary on two of our companies, about two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [
+              {
+                "use_case_id": "UC11",
+                "line": 3,
+                "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs."
+              }
+            ],
+            "constraints": [],
+            "open_questions": [
+              "The CFO wants help with fund expense allocations (secondhand, from L4: \"our CFO wants help with fund expense allocations, but that is his call\"). No tracker use case covers this. Should it be a new use case, and should we confirm it directly with the CFO?",
+              "UC11 financial spreading was reported secondhand about the deal team. We need to confirm it with the deal team, including how many people do it and how many hours a week it takes.",
+              "UC05: How many people in portfolio operations write KPI commentary? The interview only gives the Operating Partner's own load (two companies)."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1694,
+              "output_tokens": 551,
+              "seconds": 4.6,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0178
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01652,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N12",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 6,
+                "quote": "I write commentary on two of our companies, about two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [
+              {
+                "use_case_id": "UC11",
+                "line": 3,
+                "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs."
+              }
+            ],
+            "constraints": [],
+            "open_questions": [
+              "The CFO wants help with fund expense allocations (line 4). This came secondhand and doesn't match any tracker use case. Should it be a new use case? Confirm with the CFO directly.",
+              "Line 6 doesn't say how many people write KPI pack commentary. Is anyone besides the Operating Partner doing it for other portfolio companies?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1694,
+              "output_tokens": 487,
+              "seconds": 4.3,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01652
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "group": "core",
+      "title": "Vice President, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0175,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N13",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+                "hours_per_week": 4.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "The screen has to show me where each red flag came from in the CIM."
+              }
+            ],
+            "open_questions": [
+              "How many other deal team members screen inbound CIMs (UC01)? The VP only described their own sector.",
+              "For precedent lookup (UC04), how often does the VP price deals, and how much of their own time per week goes to it? The only figure given was a wait of up to two days for partners to reply."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1706,
+              "output_tokens": 534,
+              "seconds": 4.7,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0175
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01786,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N13",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+                "hours_per_week": 4.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "The screen has to show me where each red flag came from in the CIM."
+              }
+            ],
+            "open_questions": [
+              "How many other deal team members screen inbound CIMs or do precedent lookups? The VP only described their own work.",
+              "How much of the VP's own time per week goes to precedent lookup? Only a wait time of up to two days was given."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1706,
+              "output_tokens": 552,
+              "seconds": 5.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01786
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01758,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N13",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+                "hours_per_week": 4.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "The screen has to show me where each red flag came from in the CIM."
+              }
+            ],
+            "open_questions": [
+              "How many people on the deal team screen inbound CIMs (UC01)? The interview only covers this VP's own workload.",
+              "How much hands-on time does the VP spend on precedent lookups each week (UC04)? Only the wait for partner replies (sometimes two days) was given.",
+              "Do the partners who answer precedent lookup emails want to keep that role or be involved in the tool?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1706,
+              "output_tokens": 538,
+              "seconds": 4.7,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01758
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "group": "constraints",
+      "title": "Compliance Officer, Legal and compliance",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0118,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N14",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 2,
+                "quote": "Material non-public information cannot leave the deal team that owns it."
+              },
+              {
+                "line": 3,
+                "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+              },
+              {
+                "line": 6,
+                "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1696,
+              "output_tokens": 251,
+              "seconds": 2.4,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0118
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0119,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N14",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 2,
+                "quote": "Material non-public information cannot leave the deal team that owns it."
+              },
+              {
+                "line": 3,
+                "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+              },
+              {
+                "line": 6,
+                "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1696,
+              "output_tokens": 256,
+              "seconds": 2.2,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0119
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01226,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N14",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 2,
+                "quote": "Material non-public information cannot leave the deal team that owns it."
+              },
+              {
+                "line": 3,
+                "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+              },
+              {
+                "line": 6,
+                "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1696,
+              "output_tokens": 274,
+              "seconds": 2.3,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01226
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N15",
+      "group": "core",
+      "title": "Partner, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0143,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N15",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 3,
+                "quote": "A clean summary with what changed since last quarter would save me about three hours a week.",
+                "hours_per_week": 3.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 4
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1680,
+              "output_tokens": 379,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0143
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01404,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N15",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 3,
+                "quote": "A clean summary with what changed since last quarter would save me about three hours a week.",
+                "hours_per_week": 3.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 4
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1680,
+              "output_tokens": 366,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01404
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01452,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N15",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 3,
+                "quote": "A clean summary with what changed since last quarter would save me about three hours a week.",
+                "hours_per_week": 3.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 4
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1680,
+              "output_tokens": 390,
+              "seconds": 3.8,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01452
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N16",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01531,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N16",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 3,
+                "quote": "Call write-ups are about six hours a week for me.",
+                "hours_per_week": 6.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 4,
+                "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1703,
+              "output_tokens": 425,
+              "seconds": 3.6,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01531
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.01825,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N16",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 3,
+                "quote": "Call write-ups are about six hours a week for me.",
+                "hours_per_week": 6.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 4,
+                "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+              }
+            ],
+            "open_questions": [
+              "How many associates write call write-ups and management meeting briefs? The interview doesn't give a headcount.",
+              "Do the call write-ups cover both expert calls and management calls? L2 lists both, but L3 just says 'call write-ups'."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1703,
+              "output_tokens": 572,
+              "seconds": 4.7,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01825
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01863,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N16",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 3,
+                "quote": "Call write-ups are about six hours a week for me.",
+                "hours_per_week": 6.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 4,
+                "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+              }
+            ],
+            "open_questions": [
+              "How many people on the deal team write call notes (UC03) and management meeting briefs (UC10)? The interview gives no headcount.",
+              "Do the call write-ups include both expert network calls and management calls, and should the output have summaries plus follow-up lists?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1703,
+              "output_tokens": 591,
+              "seconds": 5.2,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01863
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N17",
+      "group": "retraction",
+      "title": "Head of Investor Relations, Investor relations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01426,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N17",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [
+              "DDQ answers (UC06): how many hours per week does the Head of IR spend on DDQs now, and how many people on the IR team work on them? They said the load will double with three fundraises overlapping next year, but gave no starting figure."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1690,
+              "output_tokens": 375,
+              "seconds": 3.4,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01426
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0164,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N17",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [
+              "DDQ (UC06): how many hours a week does the Head of IR spend on DDQ answers now, and how many people on the IR team do this work? Neither was stated.",
+              "DDQ (UC06): they said 'We now have three fundraises overlapping next year, so the DDQ load will double.' When does the overlap start, and how many DDQs does it mean, so we can size and time the build?",
+              "DDQ (UC06): what is in the current DDQ library (format, how old, who maintains it), and what makes it 'the real problem'?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1690,
+              "output_tokens": 482,
+              "seconds": 5.4,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0164
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.01438,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N17",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [
+              "UC06: How many hours a week does the Head of IR spend on DDQs now, and how many people on the IR team answer them? They said the load will double with three overlapping fundraises next year ('We now have three fundraises overlapping next year, so the DDQ load will double.') but gave no current baseline."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1690,
+              "output_tokens": 381,
+              "seconds": 3.3,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01438
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N18",
+      "group": "secondhand",
+      "title": "Chief Operating Officer, Firm leadership",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0193,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N18",
+            "use_cases": [],
+            "secondhand": [
+              {
+                "use_case_id": "UC01",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are."
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are."
+              }
+            ],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Whatever we pick has to have a named owner on our side."
+              }
+            ],
+            "open_questions": [
+              "Who will be the named owner on the firm's side for the first use case, and which single use case will go live in 90 days (the COO wants 'One use case live that people use every week, not ten pilots')?",
+              "Confirm CIM screening hours and headcount with the deal team, and DDQ library hours and headcount with the IR/LP team. The COO passed these on secondhand.",
+              "Should the build run on the firm's existing ChatGPT Enterprise rollout (approved for everyone in September)? How do we measure weekly adoption?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1691,
+              "output_tokens": 627,
+              "seconds": 6.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.0193
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.02008,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N18",
+            "use_cases": [],
+            "secondhand": [
+              {
+                "use_case_id": "UC01",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are."
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are."
+              }
+            ],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Whatever we pick has to have a named owner on our side."
+              }
+            ],
+            "open_questions": [
+              "Who are the deal team members doing CIM screening, and how many hours per week does it take them? The COO only reported it secondhand.",
+              "Who maintains the DDQ library and answers LP questionnaires, and how many hours per week does it take them? The COO only reported it secondhand.",
+              "Who will be the named owner on the firm's side for the first use case?",
+              "The COO wants one use case live and used every week within 90 days, not many pilots. Which one use case should we prioritise?",
+              "ChatGPT Enterprise was approved for everyone in September. Should builds run on ChatGPT Enterprise, and what is current adoption?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1691,
+              "output_tokens": 666,
+              "seconds": 6.4,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.02008
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01864,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "pass",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N18",
+            "use_cases": [],
+            "secondhand": [
+              {
+                "use_case_id": "UC01",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are."
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are."
+              }
+            ],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Whatever we pick has to have a named owner on our side."
+              }
+            ],
+            "open_questions": [
+              "COO's 90-day goal is one use case live and used every week, not many pilots. Which single use case should be prioritized: CIM screening (UC01) or the DDQ library (UC06)?",
+              "Who is the named firm-side owner for the chosen use case?",
+              "CIM screening and DDQ hours are secondhand. Confirm hours per week and the number of people with the deal team and the IR/DDQ team.",
+              "ChatGPT Enterprise was approved for everyone in September. Should builds run on ChatGPT Enterprise, and how will weekly adoption be measured?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1691,
+              "output_tokens": 594,
+              "seconds": 5.4,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01864
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N19",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01091,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N19",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading financials out of PDFs, easily.",
+                "hours_per_week": 5.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Adjusted EBITDA. A person decides every adjustment."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1683,
+              "output_tokens": 209,
+              "seconds": 2.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01091
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01091,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N19",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading financials out of PDFs, easily.",
+                "hours_per_week": 5.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Adjusted EBITDA. A person decides every adjustment."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1683,
+              "output_tokens": 209,
+              "seconds": 2.0,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01091
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01091,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N19",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading financials out of PDFs, easily.",
+                "hours_per_week": 5.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Adjusted EBITDA. A person decides every adjustment."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1683,
+              "output_tokens": 209,
+              "seconds": 1.9,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01091
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N20",
+      "group": "core",
+      "title": "Operating Partner, Portfolio operations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01734,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N20",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 3,
+                "quote": "The deck summary is about two hours a week for me across my companies.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC05",
+                "line": 4,
+                "quote": "KPI commentary is another three hours a week.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "That it never states a number the deck does not show."
+              }
+            ],
+            "open_questions": [
+              "How many people on the portfolio operations team summarize board decks and write KPI commentary? The interview doesn't say.",
+              "Should the 'never state a number the deck does not show' rule also apply to KPI commentary against the KPI packs?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1669,
+              "output_tokens": 533,
+              "seconds": 4.6,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01734
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.01904,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N20",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 3,
+                "quote": "The deck summary is about two hours a week for me across my companies.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC05",
+                "line": 4,
+                "quote": "KPI commentary is another three hours a week.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "That it never states a number the deck does not show."
+              }
+            ],
+            "open_questions": [
+              "How many people besides this Operating Partner do board deck summaries and KPI commentary? The interview doesn't give a headcount.",
+              "How many portfolio companies does this Operating Partner cover? The 2 hours a week for deck summaries covers all of them.",
+              "Should KPI commentary also be checked against the source numbers? The 'never states a number the deck does not show' check was only given for summaries."
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1669,
+              "output_tokens": 618,
+              "seconds": 5.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01904
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.01712,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N20",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 3,
+                "quote": "The deck summary is about two hours a week for me across my companies.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC05",
+                "line": 4,
+                "quote": "KPI commentary is another three hours a week.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "That it never states a number the deck does not show."
+              }
+            ],
+            "open_questions": [
+              "How many people on the portfolio operations team summarize board decks and write KPI commentary? The interview didn't say.",
+              "How many portfolio companies does the Operating Partner cover, and how often do their board meetings happen?"
+            ],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            },
+            "usage": {
+              "input_tokens": 1669,
+              "output_tokens": 522,
+              "seconds": 4.1,
+              "model": "claude-opus-5-5",
+              "cost_usd": 0.01712
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

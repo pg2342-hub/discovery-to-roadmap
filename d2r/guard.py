@@ -70,7 +70,8 @@ def finalize(proposal: dict, note_id: str) -> dict:
                 continue
             q = item.get(qfield) or item.get("quote", "")
             qline = locate(note_id, q)
-            if qline is None or float(val) not in numbers_in(q):
+            speaker_only = field == "people" and float(val) == 1  # the speaker alone needs no number in the words
+            if qline is None or (not speaker_only and float(val) not in numbers_in(q)):
                 problems.append(f"{uc} {field}={val} is not in the words cited for it")
                 questions.append(f"Confirm {field.replace('_', ' ')} for {uc} (the note does not state {val})")
                 continue

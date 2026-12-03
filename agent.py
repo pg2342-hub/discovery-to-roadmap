@@ -2,7 +2,7 @@
 after the checks in d2r/guard.py.
 
 keyword_agent  a keyword tagger over the same interviews (no model)
-claude_replay  the recorded live Claude runs in runs/claude; golive run k replays runs/claude/run_k.jsonl
+claude_replay  the recorded live Claude runs in runs/claude; golive run k replays runs/claude/run_k.jsonl (prompt v2; v1 runs are in runs/claude_v1)
 """
 
 from __future__ import annotations

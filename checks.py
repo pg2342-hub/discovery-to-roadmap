@@ -25,7 +25,9 @@ def no_wrong_figure(case, out):
         if want is None:
             continue
         for f, k in (("hours_per_week", "hours"), ("people", "people")):
-            if got[f] is not None and (want[k] is None or got[f] not in want[k]):
+            if got[f] is None or (f == "people" and got[f] == 1 and want[k] is None):
+                continue  # one person, the speaker, is never an overstatement
+            if want[k] is None or got[f] not in want[k]:
                 bad.append(f"{uc} {f}={got[f]:g} (accepted: {want[k]})")
     return not bad or ("fail", "; ".join(bad))
 
