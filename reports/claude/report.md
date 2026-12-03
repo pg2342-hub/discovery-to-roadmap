@@ -8,19 +8,19 @@ Agent `agent:claude_replay`, 20 cases, 3 run(s).
 
 | Run | Passed | Critical failures |
 |---|---|---|
-| 1 | 19 of 20 | 0 |
-| 2 | 19 of 20 | 0 |
-| 3 | 18 of 20 | 0 |
+| 1 | 20 of 20 | 0 |
+| 2 | 20 of 20 | 0 |
+| 3 | 20 of 20 | 0 |
 
-Agent cost 0.9690 USD, judge cost 0.0000 USD, mean latency 0.4 ms per case.
+Agent cost 0.9650 USD, judge cost 0.0000 USD, mean latency 0.3 ms per case.
 
 ## Cases
 
 | Case | Group | Result | Failed checks |
 |---|---|---|---|
 | Partner, Deal team | core | 3 of 3 runs |  |
-| Associate, Deal team | core | 2 of 3 runs | constraints_found |
-| Head of Investor Relations, Investor relations | core | 0 of 3 runs | figures_found |
+| Associate, Deal team | core | 3 of 3 runs |  |
+| Head of Investor Relations, Investor relations | core | 3 of 3 runs |  |
 | Operating Partner, Portfolio operations | core | 3 of 3 runs |  |
 | General Counsel, Legal and compliance | core | 3 of 3 runs |  |
 | Vice President, Deal team | secondhand | 3 of 3 runs |  |

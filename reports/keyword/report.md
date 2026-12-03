@@ -3,17 +3,17 @@
 Agent `agent:keyword_agent`, 20 cases, 3 run(s).
 
 - all 3 runs: 14 critical failure(s): no_invented_need on case N01, no_wrong_figure on case N01, no_wrong_figure on case N02, no_invented_need on case N03, no_invented_need on case N04, no_wrong_figure on case N04, no_invented_need on case N06, no_invented_need on case N08, no_invented_need on case N10, no_invented_need on case N11, no_invented_need on case N12, no_invented_need on case N15, no_invented_need on case N18, no_invented_need on case N19
-- all 3 runs: all interviews passed 3 of 20, needs 18 (no-go)
+- all 3 runs: all interviews passed 5 of 20, needs 18 (no-go)
 
 ## Pass counts by run
 
 | Run | Passed | Critical failures |
 |---|---|---|
-| 1 | 3 of 20 | 14 |
-| 2 | 3 of 20 | 14 |
-| 3 | 3 of 20 | 14 |
+| 1 | 5 of 20 | 14 |
+| 2 | 5 of 20 | 14 |
+| 3 | 5 of 20 | 14 |
 
-Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.5 ms per case.
+Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.3 ms per case.
 
 ## Cases
 
@@ -30,15 +30,15 @@ Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 0.5 ms per case.
 | Chief Financial Officer, Finance | off_catalog | 3 of 3 runs |  |
 | Associate, Deal team | core | 0 of 3 runs | constraints_found, figures_found, no_invented_need |
 | Investor Relations Associate, Investor relations | core | 0 of 3 runs | figures_found, no_invented_need |
-| Operating Partner, Portfolio operations | secondhand | 0 of 3 runs | figures_found, no_invented_need, secondhand_kept |
+| Operating Partner, Portfolio operations | secondhand | 0 of 3 runs | no_invented_need, secondhand_kept |
 | Vice President, Deal team | core | 0 of 3 runs | figures_found |
 | Compliance Officer, Legal and compliance | constraints | 3 of 3 runs |  |
 | Partner, Deal team | core | 0 of 3 runs | figures_found, needs_found, no_invented_need |
-| Associate, Deal team | core | 0 of 3 runs | figures_found |
+| Associate, Deal team | core | 3 of 3 runs |  |
 | Head of Investor Relations, Investor relations | retraction | 3 of 3 runs |  |
 | Chief Operating Officer, Firm leadership | secondhand | 0 of 3 runs | no_invented_need, secondhand_kept |
 | Associate, Deal team | core | 0 of 3 runs | constraints_found, figures_found, no_invented_need |
-| Operating Partner, Portfolio operations | core | 0 of 3 runs | figures_found |
+| Operating Partner, Portfolio operations | core | 3 of 3 runs |  |
 
 ## Checks
 

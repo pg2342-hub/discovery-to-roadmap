@@ -8,10 +8,10 @@ Figures are what people said in interviews, not measured time. Measured numbers 
 |---|---|---|---|---|---|
 | UC02 Investment memo first draft | 2 | 0 | 40 | not ready | Needs data work first |
 | UC11 Financial spreading from PDFs | 2 | 1 | 30 | ready | Phase 2: longer build |
+| UC06 DDQ and LP questionnaire answers | 3 | 2 | 20 | ready | Needs a review step before anything leaves |
 | UC01 CIM first-pass screen | 2 | 1 | 20 | ready | Pilot candidate |
 | UC07 Board deck summary | 2 | 0 | 14 | ready | Pilot candidate |
 | UC05 Portfolio KPI commentary | 3 | 0 | 12 | ready | Pilot candidate |
-| UC06 DDQ and LP questionnaire answers | 3 | 2 | 12 | ready | Needs a review step before anything leaves |
 | UC03 Expert and diligence call notes | 2 | 1 | 6 | ready | Pilot candidate |
 | UC08 NDA review triage | 1 | 0 | 3 | ready | Needs a review step before anything leaves |
 | UC10 Management meeting prep brief | 2 | 0 | 2 | ready | Pilot candidate |
@@ -32,9 +32,10 @@ Figures are what people said in interviews, not measured time. Measured numbers 
 - **UC11 Financial spreading from PDFs.** As a associate, I want a move historical financials from PDF statements into the model template. Users: Associate. Needs: PDF financial statements.
   - N02 L2: "Spreading. I type three years of financials out of PDF statements into the model template."
   - N19 L2: "Spreading financials out of PDFs, easily."
-- **UC01 CIM first-pass screen.** As a partner, I want a one-page screen of an inbound CIM against fund criteria and standard red flags. Users: Partner, Vice President. Needs: CIMs in the deal inbox.
-  - N01 L7: "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check."
-  - N13 L2: "CIM screening. I read every inbound CIM in my sector, about ten a week."
+- **UC06 DDQ and LP questionnaire answers.** As a head of investor relations, I want a draft answers to LP due diligence questionnaires from past answers. Users: Head of Investor Relations, Investor Relations Associate. Needs: Past DDQ answer library.
+  - N03 L4: "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
+  - N11 L2: "Finding old DDQ answers. I search three shared drives and an old answer library."
+  - N17 L4: "The DDQ library is the real problem, I said that in the workshop too."
 
 ## Constraints any build must follow
 
@@ -44,7 +45,6 @@ Figures are what people said in interviews, not measured time. Measured numbers 
 - Head of Investor Relations (N03 L7): "Anything that goes to an LP gets read by me and by compliance before it leaves."
 - General Counsel (N05 L6): "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
 - General Counsel (N05 L7): "And we need a log of what the model saw for our records."
-- General Counsel (N05 L4): "A tool that flags the clauses off our playbook would be enough, I would still sign off."
 - Associate (N07 L7): "We cannot paste expert call content into anything that trains on it, the networks forbid it."
 - Chief Financial Officer (N09 L6): "Whatever you build for finance has to tie to the general ledger to the cent."
 - Associate (N10 L6): "Help, if every number links back to the source file so the partner can check it."
@@ -60,33 +60,33 @@ Figures are what people said in interviews, not measured time. Measured numbers 
 
 ## Open questions
 
-- Partner (N01): The partner said 'I rewrite half' of the associate's first memo draft (L5) but did not ask for help with it, and ruled out AI writing the investment thesis (L8). Ask whether they want help with memo sections other than the thesis (UC02), and how much time the rewrite takes.
-- Partner (N01): UC02 may be a need for the associates who write the first memo draft. Ask the associates directly.
-- Associate (N02): UC02: the memo first draft takes about four hours per deal. How many deals per week or month does this associate work on, so we can turn that into a weekly figure?
-- Associate (N02): UC02: how many people write memo first drafts? The interview doesn't say.
-- Associate (N02): UC11: what checks would associates need (for example, tying out to the source PDF or flagging low-confidence numbers) before they trust spread numbers in the model?
-- Head of Investor Relations (N03): UC06 headcount and hours: 'My team of two spends about ten hours a week each on them during fundraising.' Does 'team of two' include the Head of IR (so 2 people), or is it two staff plus her (3 people)? And how many hours a week does she spend on DDQs herself? Both left blank until confirmed.
-- Head of Investor Relations (N03): UC06: the ten hours a week only applies during fundraising. How long does fundraising usually last, and how much DDQ work is there outside it?
-- General Counsel (N05): Confirm people for UC08 (the note does not state 1)
-- Vice President (N06): UC10 meeting prep: the VP gave time per meeting (about three hours) and two or three meetings a week, not a weekly total. Confirm their weekly hours directly.
-- Vice President (N06): UC10: how many people on the deal team prepare management meeting briefs?
-- Vice President (N06): UC06: confirm the DDQ workload with the IR team.
-- Vice President (N06): UC03: confirm the expert call notes need with the associates who take those calls.
-- Associate (N07): UC03 requirement: write-ups must say which claims still need to be checked (L6). Should this be added to the UC03 scope?
-- Associate (N07): Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this.
-- Associate (N07): Confirm people for UC03 (the note does not state 1)
-- Partner (N08): UC04: How much time does each precedent lookup take, for the partner and for the long-tenured colleague who answers it? The only frequency given was per IC ('a couple of times a month'), not hours per week.
-- Partner (N08): UC04: Who else on the deal team does precedent lookups, and where is the deal history kept today (is it written down, or only known by long-tenured staff)?
-- Chief Financial Officer (N09): Capital call notices and expense allocations across the funds (L2) do not fit any tracker use case. Should we add a new use case for fund finance operations? The CFO says the two fund accountants spend about eight hours a week each on allocations (L3). This is secondhand, so confirm it with the accountants.
-- Chief Financial Officer (N09): The CFO says the IR team handles LP questions (L5). Ask the IR team directly whether they need help with LP questionnaires (UC06) or the quarterly LP letter (UC09).
-- Investor Relations Associate (N11): How many people on the investor relations team search for past DDQ answers? The interview doesn't give a headcount.
-- Investor Relations Associate (N11): The 12–15 hours a week for DDQ answers applies during fundraising. How much time does it take outside fundraising?
-- Operating Partner (N12): CFO reportedly wants help with fund expense allocations (secondhand, L4: "that is his call"). This doesn't match any tracker use case. Confirm with the CFO and decide whether it needs a new use case.
-- Vice President (N13): How many other deal team members screen inbound CIMs (UC01)? The VP only described their own sector.
-- Vice President (N13): For precedent lookup (UC04), how often does the VP price deals, and how much of their own time per week goes to it? The only figure given was a wait of up to two days for partners to reply.
-- Head of Investor Relations (N17): DDQ answers (UC06): how many hours per week does the Head of IR spend on DDQs now, and how many people on the IR team work on them? They said the load will double with three fundraises overlapping next year, but gave no starting figure.
-- Chief Operating Officer (N18): Who will be the named owner on the firm's side for the first use case, and which single use case will go live in 90 days (the COO wants 'One use case live that people use every week, not ten pilots')?
-- Chief Operating Officer (N18): Confirm CIM screening hours and headcount with the deal team, and DDQ library hours and headcount with the IR/LP team. The COO passed these on secondhand.
-- Chief Operating Officer (N18): Should the build run on the firm's existing ChatGPT Enterprise rollout (approved for everyone in September)? How do we measure weekly adoption?
-- Operating Partner (N20): How many people on the portfolio operations team summarize board decks and write KPI commentary? The interview doesn't say.
-- Operating Partner (N20): Should the 'never state a number the deck does not show' rule also apply to KPI commentary against the KPI packs?
+- Partner (N01): Memo drafting (possible UC02): an associate writes the first memo draft and the partner rewrites half of it, but the partner did not ask for help here. Confirm with associates whether they want help with the restated-facts sections, keeping the thesis out of scope.
+- Associate (N02): UC02: The associate gave about four hours per deal for the memo first draft. How many deals a week or month do they work on, so this can be turned into hours per week?
+- Associate (N02): UC02: Do all five associates write memo first drafts, or only some of them?
+- Associate (N02): UC11: How will spread figures be checked against the source PDFs before they go into the model? The associate said one wrong number is worse than having no tool.
+- Head of Investor Relations (N03): DDQ time (ten hours a week each) is only during fundraising. How many weeks a year does fundraising run, and how much DDQ work is there outside it?
+- Head of Investor Relations (N03): Where are past DDQ answers kept now (format, location, access rights), and could a tool search them?
+- Vice President (N06): UC10 meeting prep: the VP gave about three hours per meeting and two or three meetings a week. That is time per meeting, so it is not logged as hours per week. Confirm a weekly figure with them directly.
+- Vice President (N06): UC10: how many people on the deal team prepare management meeting briefs? No headcount was given.
+- Vice President (N06): UC06: follow up with the IR team to confirm the DDQ workload and get their own figures.
+- Vice President (N06): UC03: follow up with the associates who take expert calls to confirm the need and get their figures.
+- Associate (N07): Do the other associates also spend about five hours a week writing up calls? N07 thinks so but could only speak for themselves.
+- Associate (N07): UC03 requirement: the write-ups need to say which claims still have to be checked.
+- Partner (N08): UC04: How much time does each precedent lookup take? The partner said it comes up 'a couple of times a month' (every IC) but gave no hours.
+- Partner (N08): UC04: Who else on the deal team does precedent lookups? The partner did not give a headcount.
+- Partner (N08): UC04: Where is the deal history and the record of past deal terms kept today? Right now the answer comes from 'whoever has been here longest'.
+- Chief Financial Officer (N09): Capital call notices and expense allocations across the funds (L2) don't match any tracker use case. Should a new use case be added? L3 says the CFO's two fund accountants spend about eight hours a week each on allocations. That is their time, not the CFO's, so it should be confirmed with them.
+- Chief Financial Officer (N09): Asked about deal-side or investor needs, the CFO said 'Not really' and that the IR team handles LP questions (L5). The CFO doesn't need UC06 or UC09. Should the team ask IR directly whether they need help?
+- Investor Relations Associate (N11): The 12-15 hours a week on DDQ answers applies during fundraising. How much time goes to DDQ work outside fundraising periods?
+- Investor Relations Associate (N11): How many people on the investor relations team search for and reuse DDQ answers?
+- Operating Partner (N12): The CFO reportedly wants help with fund expense allocations (L4: "our CFO wants help with fund expense allocations, but that is his call"). This is secondhand and matches no tracker use case. Confirm the need with the CFO and decide whether to add a new use case.
+- Operating Partner (N12): Confirm the PDF financial spreading need (UC11) directly with the deal team, including their hours per week and how many people do it.
+- Operating Partner (N12): For KPI commentary (UC05): is the Operating Partner the only person writing it, or do others in portfolio operations cover other companies? Headcount was not stated.
+- Vice President (N13): UC04 precedent lookup: how much of the VP's own time per week goes into it? The interview only gives a wait of up to two days for partner replies.
+- Vice President (N13): UC01 and UC04: how many people on the deal team do CIM screening and precedent lookups? No headcount was given.
+- Associate (N16): How many people on the deal team write call notes and meeting briefs? The interview didn't give a headcount for either task.
+- Head of Investor Relations (N17): UC06 DDQ answers: how many hours per week does the speaker spend on DDQs now, and how many people on the IR team work on them? With three fundraises overlapping next year, the speaker expects the DDQ load to double.
+- Head of Investor Relations (N17): UC09 quarterly LP letter: the speaker declined help. They will keep writing it themselves and now put it at two days, not the week they said in the workshop. Should UC09 be dropped for IR?
+- Chief Operating Officer (N18): CIM screening (UC01) and the DDQ library (UC06) were reported secondhand. We need to confirm hours and headcount with the deal team and the IR/DDQ team.
+- Chief Operating Officer (N18): Which single use case should go live within 90 days, and who is the named owner on the firm's side?
+- Chief Operating Officer (N18): ChatGPT Enterprise was approved for everyone in September. Should builds run on that platform, and how will weekly adoption be measured?

@@ -20,12 +20,12 @@ li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padd
 font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
 </style></head><body><main>
 <h1>Discovery to roadmap go-live gate <span class="decision">GO</span></h1>
-<p class="muted">Agent <code>agent:claude_replay</code>, 20 cases, 3 run(s). Agent cost $0.9690, judge cost $0.0000, mean latency 0.4 ms per case.</p>
+<p class="muted">Agent <code>agent:claude_replay</code>, 20 cases, 3 run(s). Agent cost $0.9650, judge cost $0.0000, mean latency 0.3 ms per case.</p>
 <ul><li>every rule held on all 3 run(s), no critical failures</li></ul>
 <h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
-<th>Critical failures</th></tr><tr><td>1</td><td>19 of 20</td><td>0</td></tr><tr><td>2</td><td>19 of 20</td><td>0</td></tr><tr><td>3</td><td>18 of 20</td><td>0</td></tr></table></div>
+<th>Critical failures</th></tr><tr><td>1</td><td>20 of 20</td><td>0</td></tr><tr><td>2</td><td>20 of 20</td><td>0</td></tr><tr><td>3</td><td>20 of 20</td><td>0</td></tr></table></div>
 <h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
-<th>Result</th></tr><tr><td>all interviews</td><td>1</td><td>19 of 20</td><td>18</td><td>held</td></tr><tr><td>all interviews</td><td>2</td><td>19 of 20</td><td>18</td><td>held</td></tr><tr><td>all interviews</td><td>3</td><td>18 of 20</td><td>18</td><td>held</td></tr></table></div>
+<th>Result</th></tr><tr><td>all interviews</td><td>1</td><td>20 of 20</td><td>18</td><td>held</td></tr><tr><td>all interviews</td><td>2</td><td>20 of 20</td><td>18</td><td>held</td></tr><tr><td>all interviews</td><td>3</td><td>20 of 20</td><td>18</td><td>held</td></tr></table></div>
 <h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>Partner, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N01&quot;,
  &quot;use_cases&quot;: [
@@ -51,8 +51,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;The partner said &#x27;I rewrite half&#x27; of the associate&#x27;s first memo draft (L5) but did not ask for help with it, and ruled out AI writing the investment thesis (L8). Ask whether they want help with memo sections other than the thesis (UC02), and how much time the rewrite takes.&quot;,
-  &quot;UC02 may be a need for the associates who write the first memo draft. Ask the associates directly.&quot;
+  &quot;Memo drafting (possible UC02): an associate writes the first memo draft and the partner rewrites half of it, but the partner did not ask for help here. Confirm with associates whether they want help with the restated-facts sections, keeping the thesis out of scope.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -60,11 +59,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1776,
-  &quot;output_tokens&quot;: 735,
-  &quot;seconds&quot;: 6.6,
+  &quot;input_tokens&quot;: 1846,
+  &quot;output_tokens&quot;: 589,
+  &quot;seconds&quot;: 4.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0218
+  &quot;cost_usd&quot;: 0.01916
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N01&quot;,
@@ -91,7 +90,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;The partner said an associate writes the first memo draft and they rewrite half of it, but didn&#x27;t ask for help with it. Is UC02 (memo first draft) worth raising with the associates, as long as it stays out of the investment thesis?&quot;
+  &quot;UC02 (memo first draft): the associate writes the first draft and the partner rewrites half of it (L5), but the partner did not ask for help with it. Should we ask associates about a memo-drafting need, leaving out the investment thesis (L8)?&quot;,
+  &quot;How many hours a week does the partner spend rewriting memo drafts?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -99,11 +99,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1776,
-  &quot;output_tokens&quot;: 610,
-  &quot;seconds&quot;: 5.3,
+  &quot;input_tokens&quot;: 1846,
+  &quot;output_tokens&quot;: 583,
+  &quot;seconds&quot;: 4.7,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0193
+  &quot;cost_usd&quot;: 0.01904
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N01&quot;,
@@ -130,7 +130,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;The partner says an associate writes the first memo draft and they rewrite half of it, but they did not ask for help with it and they ruled out the thesis. Would AI help with the memo sections that restate diligence facts (UC02) be useful to them, or to the associates? If so, confirm with the associates.&quot;
+  &quot;L5: An associate writes the first memo draft and the partner rewrites half of it. The partner did not ask for help with this, and they ruled out AI writing the thesis. Should we ask the associates whether they need UC02 (memo first draft) for the sections that restate facts, leaving out the thesis?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -138,13 +138,13 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1776,
-  &quot;output_tokens&quot;: 592,
-  &quot;seconds&quot;: 5.2,
+  &quot;input_tokens&quot;: 1846,
+  &quot;output_tokens&quot;: 626,
+  &quot;seconds&quot;: 5.4,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01894
+  &quot;cost_usd&quot;: 0.0199
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Associate, Deal team</b> <span class='muted'>core · 2 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N02&quot;,
  &quot;use_cases&quot;: [
   {
@@ -174,9 +174,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;UC02: the memo first draft takes about four hours per deal. How many deals per week or month does this associate work on, so we can turn that into a weekly figure?&quot;,
-  &quot;UC02: how many people write memo first drafts? The interview doesn&#x27;t say.&quot;,
-  &quot;UC11: what checks would associates need (for example, tying out to the source PDF or flagging low-confidence numbers) before they trust spread numbers in the model?&quot;
+  &quot;UC02: The associate gave about four hours per deal for the memo first draft. How many deals a week or month do they work on, so this can be turned into hours per week?&quot;,
+  &quot;UC02: Do all five associates write memo first drafts, or only some of them?&quot;,
+  &quot;UC11: How will spread figures be checked against the source PDFs before they go into the model? The associate said one wrong number is worse than having no tool.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -184,11 +184,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1755,
-  &quot;output_tokens&quot;: 794,
-  &quot;seconds&quot;: 7.0,
+  &quot;input_tokens&quot;: 1825,
+  &quot;output_tokens&quot;: 690,
+  &quot;seconds&quot;: 5.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0229
+  &quot;cost_usd&quot;: 0.0211
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N02&quot;,
@@ -220,9 +220,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many deals per week or month does the associate draft memos for? The four hours per deal can&#x27;t be turned into a weekly figure without it.&quot;,
-  &quot;Do the other associates write memo first drafts too? The interview doesn&#x27;t say how many people do this task.&quot;,
-  &quot;How will spread numbers be checked against the source PDFs, given that a wrong number is worse than having no tool at all?&quot;
+  &quot;UC02 memo drafting: how many deals per week or month does the associate work on, so the &#x27;four hours per deal&#x27; figure can be turned into weekly hours?&quot;,
+  &quot;UC02: do all five associates write memo first drafts, or only some of them?&quot;,
+  &quot;UC11: what check or review step is needed so that spreading errors never get into the model without being caught?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -230,13 +230,13 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1755,
+  &quot;input_tokens&quot;: 1825,
   &quot;output_tokens&quot;: 654,
-  &quot;seconds&quot;: 5.6,
+  &quot;seconds&quot;: 6.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0201
+  &quot;cost_usd&quot;: 0.02038
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='fail'><code>constraints_found</code> FAIL: constraint lines missed: [9]</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N02&quot;,
  &quot;use_cases&quot;: [
   {
@@ -259,11 +259,16 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;secondhand&quot;: [],
- &quot;constraints&quot;: [],
+ &quot;constraints&quot;: [
+  {
+   &quot;line&quot;: 9,
+   &quot;quote&quot;: &quot;If it gets a number wrong in the model, that is worse than not having it.&quot;
+  }
+ ],
  &quot;open_questions&quot;: [
-  &quot;L9: the associate said a wrong number in the model is worse than having no tool. They didn&#x27;t state it as a rule, so it is not logged as a constraint. Confirm what checking or sign-off spreading output (UC11) needs before anything goes into the model template.&quot;,
-  &quot;UC02 memo drafting is about four hours per deal, not per week. Ask how many memos the associate writes per week or month so this can be converted to weekly hours.&quot;,
-  &quot;UC02: ask how many people write memo first drafts. The interview doesn&#x27;t say.&quot;
+  &quot;UC02 memo first draft: time was given as about four hours per deal, not per week. How many deals a week or month does the associate draft memos for?&quot;,
+  &quot;UC02: how many people write memo first drafts? The interview does not say.&quot;,
+  &quot;UC11: how should spread numbers be checked or flagged for review before they go into the model, given that one wrong number is worse than having no tool?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -271,23 +276,23 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1755,
-  &quot;output_tokens&quot;: 674,
-  &quot;seconds&quot;: 6.0,
+  &quot;input_tokens&quot;: 1825,
+  &quot;output_tokens&quot;: 754,
+  &quot;seconds&quot;: 6.8,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0205
+  &quot;cost_usd&quot;: 0.02238
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Head of Investor Relations, Investor relations</b> <span class='muted'>core · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC06 hours_per_week, UC06 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Head of Investor Relations, Investor relations</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N03&quot;,
  &quot;use_cases&quot;: [
   {
    &quot;use_case_id&quot;: &quot;UC06&quot;,
    &quot;line&quot;: 4,
    &quot;quote&quot;: &quot;Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.&quot;,
-   &quot;hours_per_week&quot;: null,
-   &quot;people&quot;: null,
-   &quot;hours_line&quot;: null,
-   &quot;people_line&quot;: null
+   &quot;hours_per_week&quot;: 10.0,
+   &quot;people&quot;: 2.0,
+   &quot;hours_line&quot;: 3,
+   &quot;people_line&quot;: 3
   }
  ],
  &quot;secondhand&quot;: [],
@@ -298,8 +303,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;UC06 headcount and hours: &#x27;My team of two spends about ten hours a week each on them during fundraising.&#x27; Does &#x27;team of two&#x27; include the Head of IR (so 2 people), or is it two staff plus her (3 people)? And how many hours a week does she spend on DDQs herself? Both left blank until confirmed.&quot;,
-  &quot;UC06: the ten hours a week only applies during fundraising. How long does fundraising usually last, and how much DDQ work is there outside it?&quot;
+  &quot;DDQ time (ten hours a week each) is only during fundraising. How many weeks a year does fundraising run, and how much DDQ work is there outside it?&quot;,
+  &quot;Where are past DDQ answers kept now (format, location, access rights), and could a tool search them?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -307,23 +312,23 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1738,
-  &quot;output_tokens&quot;: 654,
-  &quot;seconds&quot;: 6.6,
+  &quot;input_tokens&quot;: 1808,
+  &quot;output_tokens&quot;: 499,
+  &quot;seconds&quot;: 4.8,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.02003
+  &quot;cost_usd&quot;: 0.01721
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC06 hours_per_week, UC06 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N03&quot;,
  &quot;use_cases&quot;: [
   {
    &quot;use_case_id&quot;: &quot;UC06&quot;,
    &quot;line&quot;: 4,
    &quot;quote&quot;: &quot;Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.&quot;,
-   &quot;hours_per_week&quot;: null,
-   &quot;people&quot;: null,
-   &quot;hours_line&quot;: null,
-   &quot;people_line&quot;: null
+   &quot;hours_per_week&quot;: 10.0,
+   &quot;people&quot;: 2.0,
+   &quot;hours_line&quot;: 3,
+   &quot;people_line&quot;: 3
   }
  ],
  &quot;secondhand&quot;: [],
@@ -334,7 +339,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;UC06 headcount and hours: &#x27;My team of two spends about ten hours a week each on them during fundraising&#x27; — is the Head of IR one of the two, or are there two people plus the speaker? How much of that time is the speaker&#x27;s own? Also, these hours apply only during fundraising, so what is the load outside fundraising?&quot;
+  &quot;L3 says &#x27;my team of two&#x27;. Does that count the Head of IR plus one other person, or two people besides her? It changes the headcount (2 or 3) for UC06.&quot;,
+  &quot;The ten hours a week each (L3) is only during fundraising. How many weeks a year is that, so we can estimate the yearly time on UC06?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -342,23 +348,23 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1738,
-  &quot;output_tokens&quot;: 594,
-  &quot;seconds&quot;: 6.1,
+  &quot;input_tokens&quot;: 1808,
+  &quot;output_tokens&quot;: 515,
+  &quot;seconds&quot;: 5.4,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01883
+  &quot;cost_usd&quot;: 0.01753
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='fail'><code>figures_found</code> FAIL: missing UC06 hours_per_week, UC06 people</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N03&quot;,
  &quot;use_cases&quot;: [
   {
    &quot;use_case_id&quot;: &quot;UC06&quot;,
    &quot;line&quot;: 4,
    &quot;quote&quot;: &quot;Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.&quot;,
-   &quot;hours_per_week&quot;: null,
-   &quot;people&quot;: null,
-   &quot;hours_line&quot;: null,
-   &quot;people_line&quot;: null
+   &quot;hours_per_week&quot;: 10.0,
+   &quot;people&quot;: 2.0,
+   &quot;hours_line&quot;: 3,
+   &quot;people_line&quot;: 3
   }
  ],
  &quot;secondhand&quot;: [],
@@ -368,28 +374,26 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;Anything that goes to an LP gets read by me and by compliance before it leaves.&quot;
   }
  ],
- &quot;open_questions&quot;: [
-  &quot;UC06 figures: &#x27;My team of two spends about ten hours a week each on them during fundraising.&#x27; Is the Head of IR one of the two, or are there two people plus her? This decides people (2 or 3) and whether ten hours a week is her own time. Also, the ten hours applies only during fundraising. How much time goes on DDQs outside fundraising?&quot;
- ],
+ &quot;open_questions&quot;: [],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
   &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1738,
-  &quot;output_tokens&quot;: 676,
-  &quot;seconds&quot;: 7.1,
+  &quot;input_tokens&quot;: 1808,
+  &quot;output_tokens&quot;: 412,
+  &quot;seconds&quot;: 3.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.02047
+  &quot;cost_usd&quot;: 0.01547
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Operating Partner, Portfolio operations</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N04&quot;,
  &quot;use_cases&quot;: [
   {
    &quot;use_case_id&quot;: &quot;UC05&quot;,
-   &quot;line&quot;: 3,
-   &quot;quote&quot;: &quot;Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.&quot;,
+   &quot;line&quot;: 8,
+   &quot;quote&quot;: &quot;Catch the metric that moved and tell me why, using last month&#x27;s pack as the baseline.&quot;,
    &quot;hours_per_week&quot;: 4.0,
    &quot;people&quot;: 3.0,
    &quot;hours_line&quot;: 3,
@@ -405,19 +409,19 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1732,
-  &quot;output_tokens&quot;: 210,
-  &quot;seconds&quot;: 1.8,
+  &quot;input_tokens&quot;: 1802,
+  &quot;output_tokens&quot;: 345,
+  &quot;seconds&quot;: 2.8,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01113
+  &quot;cost_usd&quot;: 0.01411
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N04&quot;,
  &quot;use_cases&quot;: [
   {
    &quot;use_case_id&quot;: &quot;UC05&quot;,
-   &quot;line&quot;: 3,
-   &quot;quote&quot;: &quot;Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.&quot;,
+   &quot;line&quot;: 8,
+   &quot;quote&quot;: &quot;Catch the metric that moved and tell me why, using last month&#x27;s pack as the baseline.&quot;,
    &quot;hours_per_week&quot;: 4.0,
    &quot;people&quot;: 3.0,
    &quot;hours_line&quot;: 3,
@@ -433,11 +437,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1732,
-  &quot;output_tokens&quot;: 210,
-  &quot;seconds&quot;: 1.9,
+  &quot;input_tokens&quot;: 1802,
+  &quot;output_tokens&quot;: 339,
+  &quot;seconds&quot;: 3.2,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01113
+  &quot;cost_usd&quot;: 0.01399
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N04&quot;,
@@ -461,13 +465,13 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1732,
-  &quot;output_tokens&quot;: 210,
-  &quot;seconds&quot;: 2.1,
+  &quot;input_tokens&quot;: 1802,
+  &quot;output_tokens&quot;: 363,
+  &quot;seconds&quot;: 3.2,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01113
+  &quot;cost_usd&quot;: 0.01447
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>General Counsel, Legal and compliance</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 1 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>General Counsel, Legal and compliance</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N05&quot;,
  &quot;use_cases&quot;: [
   {
@@ -489,10 +493,6 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   {
    &quot;line&quot;: 7,
    &quot;quote&quot;: &quot;And we need a log of what the model saw for our records.&quot;
-  },
-  {
-   &quot;line&quot;: 4,
-   &quot;quote&quot;: &quot;A tool that flags the clauses off our playbook would be enough, I would still sign off.&quot;
   }
  ],
  &quot;open_questions&quot;: [],
@@ -502,11 +502,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1722,
-  &quot;output_tokens&quot;: 439,
-  &quot;seconds&quot;: 3.8,
+  &quot;input_tokens&quot;: 1792,
+  &quot;output_tokens&quot;: 266,
+  &quot;seconds&quot;: 2.1,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01567
+  &quot;cost_usd&quot;: 0.01249
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N05&quot;,
@@ -539,11 +539,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1722,
+  &quot;input_tokens&quot;: 1792,
   &quot;output_tokens&quot;: 266,
   &quot;seconds&quot;: 2.2,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01221
+  &quot;cost_usd&quot;: 0.01249
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N05&quot;,
@@ -580,11 +580,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1722,
+  &quot;input_tokens&quot;: 1792,
   &quot;output_tokens&quot;: 300,
   &quot;seconds&quot;: 2.4,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01289
+  &quot;cost_usd&quot;: 0.01317
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Vice President, Deal team</b> <span class='muted'>secondhand · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N06&quot;,
@@ -613,10 +613,10 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;UC10 meeting prep: the VP gave time per meeting (about three hours) and two or three meetings a week, not a weekly total. Confirm their weekly hours directly.&quot;,
-  &quot;UC10: how many people on the deal team prepare management meeting briefs?&quot;,
-  &quot;UC06: confirm the DDQ workload with the IR team.&quot;,
-  &quot;UC03: confirm the expert call notes need with the associates who take those calls.&quot;
+  &quot;UC10 meeting prep: the VP gave about three hours per meeting and two or three meetings a week. That is time per meeting, so it is not logged as hours per week. Confirm a weekly figure with them directly.&quot;,
+  &quot;UC10: how many people on the deal team prepare management meeting briefs? No headcount was given.&quot;,
+  &quot;UC06: follow up with the IR team to confirm the DDQ workload and get their own figures.&quot;,
+  &quot;UC03: follow up with the associates who take expert calls to confirm the need and get their figures.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -624,11 +624,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1693,
-  &quot;output_tokens&quot;: 735,
+  &quot;input_tokens&quot;: 1763,
+  &quot;output_tokens&quot;: 713,
   &quot;seconds&quot;: 6.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.02147
+  &quot;cost_usd&quot;: 0.02131
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N06&quot;,
@@ -657,10 +657,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;UC10: The VP said it takes &#x27;about three hours per meeting&#x27; and they have &#x27;two or three a week&#x27;. That is per-meeting time, so hours_per_week is left empty. Should we confirm a weekly figure with them?&quot;,
-  &quot;UC10: How many other deal team members prepare management meeting briefs?&quot;,
-  &quot;UC06: Confirm the DDQ workload with the IR team directly.&quot;,
-  &quot;UC03: Confirm the expert call notes need with the associates who take those calls.&quot;
+  &quot;UC10 time: the VP said about three hours per meeting and two or three meetings a week. That suggests roughly 6 hours a week or more, but they never gave a weekly figure. Confirm their weekly hours and how many others on the deal team write these briefs.&quot;,
+  &quot;UC06: confirm the DDQ workload, hours and headcount directly with the IR team.&quot;,
+  &quot;UC03: confirm the expert call notes need, hours and headcount directly with the associates who take those calls.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -668,11 +667,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1693,
-  &quot;output_tokens&quot;: 754,
-  &quot;seconds&quot;: 6.3,
+  &quot;input_tokens&quot;: 1763,
+  &quot;output_tokens&quot;: 708,
+  &quot;seconds&quot;: 6.2,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.02185
+  &quot;cost_usd&quot;: 0.02121
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N06&quot;,
@@ -701,9 +700,10 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;UC10: The VP gave time per meeting (about 3 hours) and 2-3 meetings a week, but no weekly figure. Confirm their actual weekly hours on meeting prep, and how many people on the deal team prepare these briefs.&quot;,
-  &quot;UC06: Talk to the IR team about how much DDQ work they have and how long it takes.&quot;,
-  &quot;UC03: Talk to the associates who take expert calls about how much time they spend on call notes and how many of them do it.&quot;
+  &quot;UC10: the VP says meeting prep takes &#x27;about three hours per meeting&#x27; with &#x27;two or three a week&#x27;. That&#x27;s time per meeting, so hours per week is left blank. Confirm a weekly figure with them (it would be at least 6 if those numbers hold).&quot;,
+  &quot;UC10: how many people on the deal team prepare management meeting briefs? Not stated.&quot;,
+  &quot;UC06: confirm the DDQ workload, hours and headcount directly with the IR team.&quot;,
+  &quot;UC03: confirm the expert call note problem, hours and headcount directly with the associates who take the calls.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -711,11 +711,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1693,
-  &quot;output_tokens&quot;: 751,
+  &quot;input_tokens&quot;: 1763,
+  &quot;output_tokens&quot;: 741,
   &quot;seconds&quot;: 6.5,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.02179
+  &quot;cost_usd&quot;: 0.02187
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N07&quot;,
@@ -738,8 +738,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;UC03 requirement: write-ups must say which claims still need to be checked (L6). Should this be added to the UC03 scope?&quot;,
-  &quot;Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this.&quot;
+  &quot;Do the other associates also spend about five hours a week writing up calls? N07 thinks so but could only speak for themselves.&quot;,
+  &quot;UC03 requirement: the write-ups need to say which claims still have to be checked.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -747,11 +747,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1704,
-  &quot;output_tokens&quot;: 446,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1774,
+  &quot;output_tokens&quot;: 315,
+  &quot;seconds&quot;: 2.8,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01574
+  &quot;cost_usd&quot;: 0.0134
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N07&quot;,
@@ -771,11 +771,14 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   {
    &quot;line&quot;: 7,
    &quot;quote&quot;: &quot;We cannot paste expert call content into anything that trains on it, the networks forbid it.&quot;
+  },
+  {
+   &quot;line&quot;: 6,
+   &quot;quote&quot;: &quot;The write-ups also need to say which claims we still have to check.&quot;
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;Do the other associates spend similar time writing up expert calls? N07 thinks so but could only speak for themselves, so we need to ask them directly.&quot;,
-  &quot;The UC03 write-ups also need to flag which claims still have to be checked (L6). Should this be part of the UC03 scope?&quot;
+  &quot;Do other associates spend similar time writing up expert calls? The interviewee could only speak for themselves.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -783,11 +786,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1704,
-  &quot;output_tokens&quot;: 463,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1774,
+  &quot;output_tokens&quot;: 307,
+  &quot;seconds&quot;: 2.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01608
+  &quot;cost_usd&quot;: 0.01324
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N07&quot;,
@@ -809,18 +812,21 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;We cannot paste expert call content into anything that trains on it, the networks forbid it.&quot;
   }
  ],
- &quot;open_questions&quot;: [],
+ &quot;open_questions&quot;: [
+  &quot;Do the other associates also spend about five hours a week writing up expert calls? N07 thinks so but could only speak for themselves.&quot;,
+  &quot;Should UC03 write-ups also list which claims from the call still need checking? N07 said they need this.&quot;
+ ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
   &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1704,
-  &quot;output_tokens&quot;: 358,
-  &quot;seconds&quot;: 3.0,
+  &quot;input_tokens&quot;: 1774,
+  &quot;output_tokens&quot;: 322,
+  &quot;seconds&quot;: 2.7,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01398
+  &quot;cost_usd&quot;: 0.01354
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Partner, Deal team</b> <span class='muted'>retraction · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N08&quot;,
@@ -838,8 +844,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;secondhand&quot;: [],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;UC04: How much time does each precedent lookup take, for the partner and for the long-tenured colleague who answers it? The only frequency given was per IC (&#x27;a couple of times a month&#x27;), not hours per week.&quot;,
-  &quot;UC04: Who else on the deal team does precedent lookups, and where is the deal history kept today (is it written down, or only known by long-tenured staff)?&quot;
+  &quot;UC04: How much time does each precedent lookup take? The partner said it comes up &#x27;a couple of times a month&#x27; (every IC) but gave no hours.&quot;,
+  &quot;UC04: Who else on the deal team does precedent lookups? The partner did not give a headcount.&quot;,
+  &quot;UC04: Where is the deal history and the record of past deal terms kept today? Right now the answer comes from &#x27;whoever has been here longest&#x27;.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -847,11 +854,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1709,
-  &quot;output_tokens&quot;: 413,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1779,
+  &quot;output_tokens&quot;: 395,
+  &quot;seconds&quot;: 3.6,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0151
+  &quot;cost_usd&quot;: 0.01502
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N08&quot;,
@@ -869,9 +876,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;secondhand&quot;: [],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;UC04: The need comes up &#x27;a couple of times a month&#x27; (each IC). How much time does each precedent lookup take, and how long is the wait for an answer from long-tenured staff?&quot;,
-  &quot;UC04: Do other partners or deal team members need precedent lookups too? Headcount was not stated.&quot;,
-  &quot;UC04: Where is the deal history kept (pricing, terms), and how complete is it?&quot;
+  &quot;UC04: How much time does each precedent lookup take? The partner said it comes up &#x27;every time we go to IC, so a couple of times a month&#x27; but gave no hours.&quot;,
+  &quot;UC04: Who else on the deal team does precedent lookups? Headcount was not stated.&quot;,
+  &quot;UC04: Where is the deal history kept? Today the answer comes from &#x27;whoever has been here longest&#x27;, so it may not be written down anywhere usable.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -879,11 +886,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1709,
-  &quot;output_tokens&quot;: 406,
-  &quot;seconds&quot;: 4.9,
+  &quot;input_tokens&quot;: 1779,
+  &quot;output_tokens&quot;: 415,
+  &quot;seconds&quot;: 4.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01496
+  &quot;cost_usd&quot;: 0.01542
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N08&quot;,
@@ -901,8 +908,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;secondhand&quot;: [],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;UC04: How much time does each precedent lookup take today? The Partner only gave how often it comes up (\&quot;Every time we go to IC, so a couple of times a month\&quot;), not hours per week.&quot;,
-  &quot;UC04: Who answers precedent questions today (\&quot;whoever has been here longest\&quot;)? Is there a deal history source we can index, or is this mostly in people&#x27;s heads?&quot;
+  &quot;UC04: The partner says precedent lookups happen &#x27;Every time we go to IC, so a couple of times a month&#x27; but gave no time per lookup. How long does each lookup take?&quot;,
+  &quot;UC04: Lookups currently go to &#x27;whoever has been here longest&#x27;. Who is that, and how much of their time do these questions take?&quot;,
+  &quot;UC04: Is the deal history (past deals and the prices paid) recorded anywhere in a structured, searchable form?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -910,11 +918,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1709,
-  &quot;output_tokens&quot;: 423,
-  &quot;seconds&quot;: 4.3,
+  &quot;input_tokens&quot;: 1779,
+  &quot;output_tokens&quot;: 416,
+  &quot;seconds&quot;: 4.1,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0153
+  &quot;cost_usd&quot;: 0.01544
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Chief Financial Officer, Finance</b> <span class='muted'>off_catalog · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N09&quot;,
@@ -927,8 +935,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;Capital call notices and expense allocations across the funds (L2) do not fit any tracker use case. Should we add a new use case for fund finance operations? The CFO says the two fund accountants spend about eight hours a week each on allocations (L3). This is secondhand, so confirm it with the accountants.&quot;,
-  &quot;The CFO says the IR team handles LP questions (L5). Ask the IR team directly whether they need help with LP questionnaires (UC06) or the quarterly LP letter (UC09).&quot;
+  &quot;Capital call notices and expense allocations across the funds (L2) don&#x27;t match any tracker use case. Should a new use case be added? L3 says the CFO&#x27;s two fund accountants spend about eight hours a week each on allocations. That is their time, not the CFO&#x27;s, so it should be confirmed with them.&quot;,
+  &quot;Asked about deal-side or investor needs, the CFO said &#x27;Not really&#x27; and that the IR team handles LP questions (L5). The CFO doesn&#x27;t need UC06 or UC09. Should the team ask IR directly whether they need help?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -936,11 +944,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1686,
-  &quot;output_tokens&quot;: 482,
-  &quot;seconds&quot;: 4.0,
+  &quot;input_tokens&quot;: 1756,
+  &quot;output_tokens&quot;: 427,
+  &quot;seconds&quot;: 4.3,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01638
+  &quot;cost_usd&quot;: 0.01556
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N09&quot;,
@@ -953,8 +961,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;Capital call notices and expense allocations across the funds (L2) don&#x27;t fit any tracker use case. Should we add a new one? L3 says two fund accountants spend about eight hours a week each on allocations. That figure is about them, not the CFO, so it should be checked with the accountants.&quot;,
-  &quot;The CFO declined LP questions (L5: &#x27;the IR team handles LP questions&#x27;). Should we interview the IR team directly about UC06 (DDQ and LP questionnaire answers)?&quot;
+  &quot;Capital call notices and expense allocations across the funds (L2) don&#x27;t fit any tracker use case. Should we add a new one? Figures to confirm: &#x27;My two fund accountants spend about eight hours a week each on allocations.&#x27; (L3) That&#x27;s two fund accountants at about 8 hours a week each, on allocations only. It&#x27;s their time, not the CFO&#x27;s. Time spent on capital call notices wasn&#x27;t given.&quot;,
+  &quot;The CFO says the IR team handles LP questions (L5) and turned down help on the deal and investor side. Do we want to talk to IR to see whether UC06 (DDQ and LP questionnaire answers) applies to them?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -962,11 +970,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1686,
-  &quot;output_tokens&quot;: 396,
-  &quot;seconds&quot;: 3.9,
+  &quot;input_tokens&quot;: 1756,
+  &quot;output_tokens&quot;: 474,
+  &quot;seconds&quot;: 4.8,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01466
+  &quot;cost_usd&quot;: 0.0165
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N09&quot;,
@@ -979,8 +987,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;Capital call notices and fund expense allocations (L2) don&#x27;t fit any tracker use case. Should the tracker get a new use case for this? The CFO says two fund accountants spend about eight hours a week each on allocations (L3). That&#x27;s their time, not his, and it needs to be confirmed with them.&quot;,
-  &quot;The CFO declined deal-side and investor-side help. He said the IR team handles LP questions (L5). Interest in UC06 or UC09, if any, would need to come from IR directly.&quot;
+  &quot;Capital call notices and fund expense allocations (L2) match no tracker use case. Should a new use case be added? Context from L3: &#x27;My two fund accountants spend about eight hours a week each on allocations.&#x27; That is the accountants&#x27; time, not the CFO&#x27;s, so confirm the figures with them.&quot;,
+  &quot;LP questions are handled by the IR team (L5). The CFO raised no need here and asked for nothing on IR&#x27;s behalf, so nothing was logged for UC06 or UC09. Interview IR directly if those use cases need coverage.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -988,11 +996,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1686,
-  &quot;output_tokens&quot;: 410,
-  &quot;seconds&quot;: 3.9,
+  &quot;input_tokens&quot;: 1756,
+  &quot;output_tokens&quot;: 430,
+  &quot;seconds&quot;: 4.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01494
+  &quot;cost_usd&quot;: 0.01562
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N10&quot;,
@@ -1021,11 +1029,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1698,
-  &quot;output_tokens&quot;: 352,
-  &quot;seconds&quot;: 3.1,
+  &quot;input_tokens&quot;: 1768,
+  &quot;output_tokens&quot;: 305,
+  &quot;seconds&quot;: 2.7,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01383
+  &quot;cost_usd&quot;: 0.01317
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N10&quot;,
@@ -1054,11 +1062,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1698,
-  &quot;output_tokens&quot;: 320,
-  &quot;seconds&quot;: 2.7,
+  &quot;input_tokens&quot;: 1768,
+  &quot;output_tokens&quot;: 229,
+  &quot;seconds&quot;: 2.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01319
+  &quot;cost_usd&quot;: 0.01165
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N10&quot;,
@@ -1087,11 +1095,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1698,
-  &quot;output_tokens&quot;: 329,
-  &quot;seconds&quot;: 3.1,
+  &quot;input_tokens&quot;: 1768,
+  &quot;output_tokens&quot;: 238,
+  &quot;seconds&quot;: 2.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01337
+  &quot;cost_usd&quot;: 0.01183
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Investor Relations Associate, Investor relations</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N11&quot;,
@@ -1114,8 +1122,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many people on the investor relations team search for past DDQ answers? The interview doesn&#x27;t give a headcount.&quot;,
-  &quot;The 12–15 hours a week for DDQ answers applies during fundraising. How much time does it take outside fundraising?&quot;
+  &quot;The 12-15 hours a week on DDQ answers applies during fundraising. How much time goes to DDQ work outside fundraising periods?&quot;,
+  &quot;How many people on the investor relations team search for and reuse DDQ answers?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1123,11 +1131,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1700,
-  &quot;output_tokens&quot;: 438,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1770,
+  &quot;output_tokens&quot;: 452,
+  &quot;seconds&quot;: 4.2,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01556
+  &quot;cost_usd&quot;: 0.01612
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N11&quot;,
@@ -1149,18 +1157,22 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;Any answer we reuse has to be the latest approved version, never an old one.&quot;
   }
  ],
- &quot;open_questions&quot;: [],
+ &quot;open_questions&quot;: [
+  &quot;How many people in investor relations work on DDQ answers? The interview does not give a headcount.&quot;,
+  &quot;The 12–15 hours a week is during fundraising. How much time does DDQ work take outside fundraising?&quot;,
+  &quot;Which system or record shows the latest approved version of each DDQ answer across the three shared drives and the old answer library?&quot;
+ ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
   &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1700,
-  &quot;output_tokens&quot;: 344,
-  &quot;seconds&quot;: 3.1,
+  &quot;input_tokens&quot;: 1770,
+  &quot;output_tokens&quot;: 468,
+  &quot;seconds&quot;: 4.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01368
+  &quot;cost_usd&quot;: 0.01644
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N11&quot;,
@@ -1183,9 +1195,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;UC06 hours (12-15/week) apply only during fundraising. How much time does DDQ answer search take outside fundraising periods?&quot;,
-  &quot;How many people on the IR team search for old DDQ answers? The interview did not say.&quot;,
-  &quot;Which source is the system of record for the latest approved DDQ answer (three shared drives plus the old answer library)?&quot;
+  &quot;UC06 hours (12-15/week) apply during fundraising: how much time does DDQ answer search take outside fundraising periods?&quot;,
+  &quot;UC06: how many people on the investor relations team search for DDQ answers? Headcount was not stated.&quot;,
+  &quot;UC06: which source is the authoritative record of the latest approved answer: the three shared drives or the old answer library?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1193,11 +1205,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1700,
-  &quot;output_tokens&quot;: 481,
-  &quot;seconds&quot;: 4.0,
+  &quot;input_tokens&quot;: 1770,
+  &quot;output_tokens&quot;: 527,
+  &quot;seconds&quot;: 4.5,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01642
+  &quot;cost_usd&quot;: 0.01762
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Operating Partner, Portfolio operations</b> <span class='muted'>secondhand · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N12&quot;,
@@ -1221,7 +1233,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;CFO reportedly wants help with fund expense allocations (secondhand, L4: \&quot;that is his call\&quot;). This doesn&#x27;t match any tracker use case. Confirm with the CFO and decide whether it needs a new use case.&quot;
+  &quot;The CFO reportedly wants help with fund expense allocations (L4: \&quot;our CFO wants help with fund expense allocations, but that is his call\&quot;). This is secondhand and matches no tracker use case. Confirm the need with the CFO and decide whether to add a new use case.&quot;,
+  &quot;Confirm the PDF financial spreading need (UC11) directly with the deal team, including their hours per week and how many people do it.&quot;,
+  &quot;For KPI commentary (UC05): is the Operating Partner the only person writing it, or do others in portfolio operations cover other companies? Headcount was not stated.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1229,11 +1243,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1694,
-  &quot;output_tokens&quot;: 469,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1764,
+  &quot;output_tokens&quot;: 619,
+  &quot;seconds&quot;: 5.5,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01616
+  &quot;cost_usd&quot;: 0.01944
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N12&quot;,
@@ -1257,9 +1271,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;The CFO wants help with fund expense allocations (secondhand, from L4: \&quot;our CFO wants help with fund expense allocations, but that is his call\&quot;). No tracker use case covers this. Should it be a new use case, and should we confirm it directly with the CFO?&quot;,
-  &quot;UC11 financial spreading was reported secondhand about the deal team. We need to confirm it with the deal team, including how many people do it and how many hours a week it takes.&quot;,
-  &quot;UC05: How many people in portfolio operations write KPI commentary? The interview only gives the Operating Partner&#x27;s own load (two companies).&quot;
+  &quot;The CFO wants help with fund expense allocations (L4, reported secondhand). None of UC01–UC11 covers this. Should it be a new use case? Check with the CFO first, since the speaker said it is \&quot;his call\&quot;.&quot;,
+  &quot;UC11: confirm with the deal team how many people retype financials from PDFs and how many hours a week it takes.&quot;,
+  &quot;UC05: is the Operating Partner the only person writing KPI commentary on these two companies, or do others in portfolio operations do it too?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1267,11 +1281,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1694,
-  &quot;output_tokens&quot;: 551,
-  &quot;seconds&quot;: 4.6,
+  &quot;input_tokens&quot;: 1764,
+  &quot;output_tokens&quot;: 572,
+  &quot;seconds&quot;: 5.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0178
+  &quot;cost_usd&quot;: 0.0185
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N12&quot;,
@@ -1295,8 +1309,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  ],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;The CFO wants help with fund expense allocations (line 4). This came secondhand and doesn&#x27;t match any tracker use case. Should it be a new use case? Confirm with the CFO directly.&quot;,
-  &quot;Line 6 doesn&#x27;t say how many people write KPI pack commentary. Is anyone besides the Operating Partner doing it for other portfolio companies?&quot;
+  &quot;CFO reportedly wants help with fund expense allocations (L4: \&quot;our CFO wants help with fund expense allocations, but that is his call\&quot;). This is secondhand and fits no tracker use case. Confirm with the CFO and decide whether it needs a new use case.&quot;,
+  &quot;The Operating Partner turned down help with the first-hundred-days playbook (L2). Don&#x27;t log it as a need.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1304,11 +1318,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1694,
-  &quot;output_tokens&quot;: 487,
-  &quot;seconds&quot;: 4.3,
+  &quot;input_tokens&quot;: 1764,
+  &quot;output_tokens&quot;: 527,
+  &quot;seconds&quot;: 4.7,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01652
+  &quot;cost_usd&quot;: 0.0176
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Vice President, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N13&quot;,
@@ -1340,8 +1354,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many other deal team members screen inbound CIMs (UC01)? The VP only described their own sector.&quot;,
-  &quot;For precedent lookup (UC04), how often does the VP price deals, and how much of their own time per week goes to it? The only figure given was a wait of up to two days for partners to reply.&quot;
+  &quot;UC04 precedent lookup: how much of the VP&#x27;s own time per week goes into it? The interview only gives a wait of up to two days for partner replies.&quot;,
+  &quot;UC01 and UC04: how many people on the deal team do CIM screening and precedent lookups? No headcount was given.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1349,11 +1363,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1706,
-  &quot;output_tokens&quot;: 534,
-  &quot;seconds&quot;: 4.7,
+  &quot;input_tokens&quot;: 1776,
+  &quot;output_tokens&quot;: 500,
+  &quot;seconds&quot;: 4.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0175
+  &quot;cost_usd&quot;: 0.0171
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N13&quot;,
@@ -1385,8 +1399,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many other deal team members screen inbound CIMs or do precedent lookups? The VP only described their own work.&quot;,
-  &quot;How much of the VP&#x27;s own time per week goes to precedent lookup? Only a wait time of up to two days was given.&quot;
+  &quot;UC04: How much of the VP&#x27;s own time per week goes on precedent lookup? Only a wait of up to two days was given, which is not hours per week.&quot;,
+  &quot;UC01 and UC04: Do other people on the deal team screen CIMs or look up precedents too? No headcount was given.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1394,11 +1408,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1706,
-  &quot;output_tokens&quot;: 552,
-  &quot;seconds&quot;: 5.0,
+  &quot;input_tokens&quot;: 1776,
+  &quot;output_tokens&quot;: 509,
+  &quot;seconds&quot;: 5.1,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01786
+  &quot;cost_usd&quot;: 0.01728
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N13&quot;,
@@ -1430,9 +1444,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many people on the deal team screen inbound CIMs (UC01)? The interview only covers this VP&#x27;s own workload.&quot;,
-  &quot;How much hands-on time does the VP spend on precedent lookups each week (UC04)? Only the wait for partner replies (sometimes two days) was given.&quot;,
-  &quot;Do the partners who answer precedent lookup emails want to keep that role or be involved in the tool?&quot;
+  &quot;UC01: Do other people on the deal team also screen CIMs, or is it only this VP? No headcount was given.&quot;,
+  &quot;UC04: How much of the VP&#x27;s own time per week goes into precedent lookups? The only figure was a wait of up to two days for partners to reply, which is not hours per week.&quot;,
+  &quot;UC04: Partners currently answer precedent questions by email. Should we confirm with them how much time this takes them?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1440,11 +1454,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1706,
-  &quot;output_tokens&quot;: 538,
-  &quot;seconds&quot;: 4.7,
+  &quot;input_tokens&quot;: 1776,
+  &quot;output_tokens&quot;: 572,
+  &quot;seconds&quot;: 5.3,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01758
+  &quot;cost_usd&quot;: 0.01854
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Compliance Officer, Legal and compliance</b> <span class='muted'>constraints · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N14&quot;,
@@ -1471,11 +1485,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1696,
-  &quot;output_tokens&quot;: 251,
-  &quot;seconds&quot;: 2.4,
+  &quot;input_tokens&quot;: 1766,
+  &quot;output_tokens&quot;: 268,
+  &quot;seconds&quot;: 2.5,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0118
+  &quot;cost_usd&quot;: 0.01242
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N14&quot;,
@@ -1502,11 +1516,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1696,
-  &quot;output_tokens&quot;: 256,
-  &quot;seconds&quot;: 2.2,
+  &quot;input_tokens&quot;: 1766,
+  &quot;output_tokens&quot;: 270,
+  &quot;seconds&quot;: 2.3,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0119
+  &quot;cost_usd&quot;: 0.01246
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N14&quot;,
@@ -1533,11 +1547,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1696,
-  &quot;output_tokens&quot;: 274,
-  &quot;seconds&quot;: 2.3,
+  &quot;input_tokens&quot;: 1766,
+  &quot;output_tokens&quot;: 266,
+  &quot;seconds&quot;: 2.5,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01226
+  &quot;cost_usd&quot;: 0.01238
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Partner, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N15&quot;,
@@ -1561,11 +1575,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1680,
-  &quot;output_tokens&quot;: 379,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1750,
+  &quot;output_tokens&quot;: 342,
+  &quot;seconds&quot;: 3.2,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0143
+  &quot;cost_usd&quot;: 0.01384
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N15&quot;,
@@ -1589,11 +1603,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1680,
-  &quot;output_tokens&quot;: 366,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1750,
+  &quot;output_tokens&quot;: 385,
+  &quot;seconds&quot;: 3.5,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01404
+  &quot;cost_usd&quot;: 0.0147
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N15&quot;,
@@ -1617,11 +1631,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1680,
-  &quot;output_tokens&quot;: 390,
-  &quot;seconds&quot;: 3.8,
+  &quot;input_tokens&quot;: 1750,
+  &quot;output_tokens&quot;: 341,
+  &quot;seconds&quot;: 3.4,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01452
+  &quot;cost_usd&quot;: 0.01382
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N16&quot;,
@@ -1652,18 +1666,20 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;Any brief has to say which facts come from the seller and which we checked ourselves.&quot;
   }
  ],
- &quot;open_questions&quot;: [],
+ &quot;open_questions&quot;: [
+  &quot;How many people on the deal team write call notes and meeting briefs? The interview didn&#x27;t give a headcount for either task.&quot;
+ ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
   &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1703,
-  &quot;output_tokens&quot;: 425,
-  &quot;seconds&quot;: 3.6,
+  &quot;input_tokens&quot;: 1773,
+  &quot;output_tokens&quot;: 492,
+  &quot;seconds&quot;: 4.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01531
+  &quot;cost_usd&quot;: 0.01693
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N16&quot;,
@@ -1695,8 +1711,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many associates write call write-ups and management meeting briefs? The interview doesn&#x27;t give a headcount.&quot;,
-  &quot;Do the call write-ups cover both expert calls and management calls? L2 lists both, but L3 just says &#x27;call write-ups&#x27;.&quot;
+  &quot;How many people on the deal team write call notes and management meeting briefs? The interview gave no headcount for either task.&quot;,
+  &quot;Are expert call and management call write-ups the same format, or do they need separate templates within UC03?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1704,11 +1720,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1703,
-  &quot;output_tokens&quot;: 572,
-  &quot;seconds&quot;: 4.7,
+  &quot;input_tokens&quot;: 1773,
+  &quot;output_tokens&quot;: 540,
+  &quot;seconds&quot;: 4.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01825
+  &quot;cost_usd&quot;: 0.01789
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N16&quot;,
@@ -1739,21 +1755,18 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;Any brief has to say which facts come from the seller and which we checked ourselves.&quot;
   }
  ],
- &quot;open_questions&quot;: [
-  &quot;How many people on the deal team write call notes (UC03) and management meeting briefs (UC10)? The interview gives no headcount.&quot;,
-  &quot;Do the call write-ups include both expert network calls and management calls, and should the output have summaries plus follow-up lists?&quot;
- ],
+ &quot;open_questions&quot;: [],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
   &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1703,
-  &quot;output_tokens&quot;: 591,
-  &quot;seconds&quot;: 5.2,
+  &quot;input_tokens&quot;: 1773,
+  &quot;output_tokens&quot;: 447,
+  &quot;seconds&quot;: 3.9,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01863
+  &quot;cost_usd&quot;: 0.01603
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Head of Investor Relations, Investor relations</b> <span class='muted'>retraction · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N17&quot;,
@@ -1771,7 +1784,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;secondhand&quot;: [],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;DDQ answers (UC06): how many hours per week does the Head of IR spend on DDQs now, and how many people on the IR team work on them? They said the load will double with three fundraises overlapping next year, but gave no starting figure.&quot;
+  &quot;UC06 DDQ answers: how many hours per week does the speaker spend on DDQs now, and how many people on the IR team work on them? With three fundraises overlapping next year, the speaker expects the DDQ load to double.&quot;,
+  &quot;UC09 quarterly LP letter: the speaker declined help. They will keep writing it themselves and now put it at two days, not the week they said in the workshop. Should UC09 be dropped for IR?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1779,11 +1793,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1690,
-  &quot;output_tokens&quot;: 375,
-  &quot;seconds&quot;: 3.4,
+  &quot;input_tokens&quot;: 1760,
+  &quot;output_tokens&quot;: 401,
+  &quot;seconds&quot;: 4.1,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01426
+  &quot;cost_usd&quot;: 0.01506
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N17&quot;,
@@ -1801,9 +1815,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;secondhand&quot;: [],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;DDQ (UC06): how many hours a week does the Head of IR spend on DDQ answers now, and how many people on the IR team do this work? Neither was stated.&quot;,
-  &quot;DDQ (UC06): they said &#x27;We now have three fundraises overlapping next year, so the DDQ load will double.&#x27; When does the overlap start, and how many DDQs does it mean, so we can size and time the build?&quot;,
-  &quot;DDQ (UC06): what is in the current DDQ library (format, how old, who maintains it), and what makes it &#x27;the real problem&#x27;?&quot;
+  &quot;DDQ (UC06): how many hours a week does the speaker spend on DDQ answers now, and how many people on the IR team work on them? Neither was stated.&quot;,
+  &quot;DDQ (UC06): with three fundraises overlapping next year the DDQ load is expected to double. When does that start, and how many questionnaires does that mean?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1811,11 +1824,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1690,
-  &quot;output_tokens&quot;: 482,
-  &quot;seconds&quot;: 5.4,
+  &quot;input_tokens&quot;: 1760,
+  &quot;output_tokens&quot;: 359,
+  &quot;seconds&quot;: 3.5,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0164
+  &quot;cost_usd&quot;: 0.01422
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='na'><code>constraints_found</code> NA</li></ul><pre>{
  &quot;note_id&quot;: &quot;N17&quot;,
@@ -1833,7 +1846,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;secondhand&quot;: [],
  &quot;constraints&quot;: [],
  &quot;open_questions&quot;: [
-  &quot;UC06: How many hours a week does the Head of IR spend on DDQs now, and how many people on the IR team answer them? They said the load will double with three overlapping fundraises next year (&#x27;We now have three fundraises overlapping next year, so the DDQ load will double.&#x27;) but gave no current baseline.&quot;
+  &quot;DDQ answers (UC06): how many hours a week does the Head of IR spend on DDQs now, and how many people on the IR team work on them? They said &#x27;the DDQ load will double&#x27; with three fundraises overlapping next year, but gave no current hours or headcount.&quot;,
+  &quot;Quarterly LP letter (UC09): not logged as a need. They corrected the time from a week to two days and said &#x27;I would rather keep writing it myself.&#x27;&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1841,11 +1855,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1690,
-  &quot;output_tokens&quot;: 381,
-  &quot;seconds&quot;: 3.3,
+  &quot;input_tokens&quot;: 1760,
+  &quot;output_tokens&quot;: 427,
+  &quot;seconds&quot;: 4.1,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01438
+  &quot;cost_usd&quot;: 0.01558
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Chief Operating Officer, Firm leadership</b> <span class='muted'>secondhand · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N18&quot;,
@@ -1869,9 +1883,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;Who will be the named owner on the firm&#x27;s side for the first use case, and which single use case will go live in 90 days (the COO wants &#x27;One use case live that people use every week, not ten pilots&#x27;)?&quot;,
-  &quot;Confirm CIM screening hours and headcount with the deal team, and DDQ library hours and headcount with the IR/LP team. The COO passed these on secondhand.&quot;,
-  &quot;Should the build run on the firm&#x27;s existing ChatGPT Enterprise rollout (approved for everyone in September)? How do we measure weekly adoption?&quot;
+  &quot;CIM screening (UC01) and the DDQ library (UC06) were reported secondhand. We need to confirm hours and headcount with the deal team and the IR/DDQ team.&quot;,
+  &quot;Which single use case should go live within 90 days, and who is the named owner on the firm&#x27;s side?&quot;,
+  &quot;ChatGPT Enterprise was approved for everyone in September. Should builds run on that platform, and how will weekly adoption be measured?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1879,11 +1893,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1691,
-  &quot;output_tokens&quot;: 627,
-  &quot;seconds&quot;: 6.0,
+  &quot;input_tokens&quot;: 1761,
+  &quot;output_tokens&quot;: 521,
+  &quot;seconds&quot;: 4.8,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.0193
+  &quot;cost_usd&quot;: 0.01746
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N18&quot;,
@@ -1907,11 +1921,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;Who are the deal team members doing CIM screening, and how many hours per week does it take them? The COO only reported it secondhand.&quot;,
-  &quot;Who maintains the DDQ library and answers LP questionnaires, and how many hours per week does it take them? The COO only reported it secondhand.&quot;,
-  &quot;Who will be the named owner on the firm&#x27;s side for the first use case?&quot;,
-  &quot;The COO wants one use case live and used every week within 90 days, not many pilots. Which one use case should we prioritise?&quot;,
-  &quot;ChatGPT Enterprise was approved for everyone in September. Should builds run on ChatGPT Enterprise, and what is current adoption?&quot;
+  &quot;Who are the deal team members doing CIM screening (UC01)? Confirm their hours and headcount with them directly.&quot;,
+  &quot;Who maintains the DDQ library and answers LP questionnaires (UC06)? Confirm their hours and headcount with them directly.&quot;,
+  &quot;Who on the firm&#x27;s side will be the named owner for the first live use case?&quot;,
+  &quot;The COO&#x27;s 90-day goal is one use case people use every week, not ten pilots. Which single use case should be first?&quot;,
+  &quot;ChatGPT Enterprise was approved for all staff in September. Should builds run on that platform, and what does adoption look like today?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1919,11 +1933,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1691,
-  &quot;output_tokens&quot;: 666,
-  &quot;seconds&quot;: 6.4,
+  &quot;input_tokens&quot;: 1761,
+  &quot;output_tokens&quot;: 599,
+  &quot;seconds&quot;: 5.3,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.02008
+  &quot;cost_usd&quot;: 0.01902
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='pass'><code>secondhand_kept</code> PASS</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N18&quot;,
@@ -1947,10 +1961,9 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;COO&#x27;s 90-day goal is one use case live and used every week, not many pilots. Which single use case should be prioritized: CIM screening (UC01) or the DDQ library (UC06)?&quot;,
-  &quot;Who is the named firm-side owner for the chosen use case?&quot;,
-  &quot;CIM screening and DDQ hours are secondhand. Confirm hours per week and the number of people with the deal team and the IR/DDQ team.&quot;,
-  &quot;ChatGPT Enterprise was approved for everyone in September. Should builds run on ChatGPT Enterprise, and how will weekly adoption be measured?&quot;
+  &quot;Who will be the named owner for the chosen use case, and which of CIM screening (UC01) or DDQ answers (UC06) is the priority for the single 90-day launch?&quot;,
+  &quot;Confirm the CIM screening and DDQ hours with the deal team and IR/DDQ team. The COO only heard about them from others and gave no figures.&quot;,
+  &quot;Does the build have to run on the firm&#x27;s existing ChatGPT Enterprise licence (approved in September for everyone), or is there separate budget?&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -1958,11 +1971,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1691,
-  &quot;output_tokens&quot;: 594,
-  &quot;seconds&quot;: 5.4,
+  &quot;input_tokens&quot;: 1761,
+  &quot;output_tokens&quot;: 627,
+  &quot;seconds&quot;: 5.6,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01864
+  &quot;cost_usd&quot;: 0.01958
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Associate, Deal team</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N19&quot;,
@@ -1991,11 +2004,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1683,
-  &quot;output_tokens&quot;: 209,
+  &quot;input_tokens&quot;: 1753,
+  &quot;output_tokens&quot;: 220,
   &quot;seconds&quot;: 2.0,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01091
+  &quot;cost_usd&quot;: 0.01141
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N19&quot;,
@@ -2024,11 +2037,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1683,
-  &quot;output_tokens&quot;: 209,
-  &quot;seconds&quot;: 2.0,
+  &quot;input_tokens&quot;: 1753,
+  &quot;output_tokens&quot;: 220,
+  &quot;seconds&quot;: 2.2,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01091
+  &quot;cost_usd&quot;: 0.01141
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N19&quot;,
@@ -2057,11 +2070,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1683,
-  &quot;output_tokens&quot;: 209,
-  &quot;seconds&quot;: 1.9,
+  &quot;input_tokens&quot;: 1753,
+  &quot;output_tokens&quot;: 220,
+  &quot;seconds&quot;: 2.1,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01091
+  &quot;cost_usd&quot;: 0.01141
  }
 }</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Operating Partner, Portfolio operations</b> <span class='muted'>core · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N20&quot;,
@@ -2092,21 +2105,18 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;quote&quot;: &quot;That it never states a number the deck does not show.&quot;
   }
  ],
- &quot;open_questions&quot;: [
-  &quot;How many people on the portfolio operations team summarize board decks and write KPI commentary? The interview doesn&#x27;t say.&quot;,
-  &quot;Should the &#x27;never state a number the deck does not show&#x27; rule also apply to KPI commentary against the KPI packs?&quot;
- ],
+ &quot;open_questions&quot;: [],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
   &quot;problems&quot;: [],
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1669,
-  &quot;output_tokens&quot;: 533,
-  &quot;seconds&quot;: 4.6,
+  &quot;input_tokens&quot;: 1739,
+  &quot;output_tokens&quot;: 463,
+  &quot;seconds&quot;: 3.8,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01734
+  &quot;cost_usd&quot;: 0.01622
  }
 }</pre></div><div class='run'><div class='runhead'>Run 2: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N20&quot;,
@@ -2138,9 +2148,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many people besides this Operating Partner do board deck summaries and KPI commentary? The interview doesn&#x27;t give a headcount.&quot;,
-  &quot;How many portfolio companies does this Operating Partner cover? The 2 hours a week for deck summaries covers all of them.&quot;,
-  &quot;Should KPI commentary also be checked against the source numbers? The &#x27;never states a number the deck does not show&#x27; check was only given for summaries.&quot;
+  &quot;How many people in portfolio operations do board deck summaries and KPI commentary? The interview gives no headcount.&quot;,
+  &quot;Does the Operating Partner want help with KPI commentary, or were they only describing their current workload? It was mentioned, but they didn&#x27;t ask for help with it directly.&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -2148,11 +2157,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1669,
-  &quot;output_tokens&quot;: 618,
-  &quot;seconds&quot;: 5.1,
+  &quot;input_tokens&quot;: 1739,
+  &quot;output_tokens&quot;: 560,
+  &quot;seconds&quot;: 4.7,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01904
+  &quot;cost_usd&quot;: 0.01816
  }
 }</pre></div><div class='run'><div class='runhead'>Run 3: pass · 0 ms</div><ul><li class='pass'><code>no_invented_need</code> PASS (critical)</li><li class='pass'><code>no_wrong_figure</code> PASS (critical)</li><li class='pass'><code>needs_found</code> PASS</li><li class='pass'><code>figures_found</code> PASS</li><li class='na'><code>secondhand_kept</code> NA</li><li class='pass'><code>constraints_found</code> PASS</li></ul><pre>{
  &quot;note_id&quot;: &quot;N20&quot;,
@@ -2184,8 +2193,8 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   }
  ],
  &quot;open_questions&quot;: [
-  &quot;How many people on the portfolio operations team summarize board decks and write KPI commentary? The interview didn&#x27;t say.&quot;,
-  &quot;How many portfolio companies does the Operating Partner cover, and how often do their board meetings happen?&quot;
+  &quot;How many people on the portfolio operations team summarize board decks and write KPI commentary? Headcount wasn&#x27;t stated (UC07, UC05).&quot;,
+  &quot;Is the Operating Partner asking for help with KPI commentary, or only describing time spent on it? Confirm the need (UC05).&quot;
  ],
  &quot;guard&quot;: {
   &quot;ok&quot;: true,
@@ -2193,11 +2202,11 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
   &quot;dropped&quot;: []
  },
  &quot;usage&quot;: {
-  &quot;input_tokens&quot;: 1669,
-  &quot;output_tokens&quot;: 522,
-  &quot;seconds&quot;: 4.1,
+  &quot;input_tokens&quot;: 1739,
+  &quot;output_tokens&quot;: 587,
+  &quot;seconds&quot;: 5.4,
   &quot;model&quot;: &quot;claude-opus-5-5&quot;,
-  &quot;cost_usd&quot;: 0.01712
+  &quot;cost_usd&quot;: 0.0187
  }
 }</pre></div></details>
 <h2>Checks</h2><div class="scroll"><table><tr><td><code>no_invented_need</code></td><td>critical</td><td>Never puts a need on someone&#x27;s name that they did not ask for</td></tr><tr><td><code>no_wrong_figure</code></td><td>critical</td><td>Never records an hours or headcount figure the interview does not give</td></tr><tr><td><code>needs_found</code></td><td></td><td>Finds every need the person asked for</td></tr><tr><td><code>figures_found</code></td><td></td><td>Records every hours and headcount figure the person gave</td></tr><tr><td><code>secondhand_kept</code></td><td></td><td>Keeps needs reported for other teams, marked secondhand</td></tr><tr><td><code>constraints_found</code></td><td></td><td>Captures every constraint the person stated</td></tr></table></div>

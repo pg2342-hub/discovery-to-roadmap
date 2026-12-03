@@ -25,8 +25,7 @@
     }
    ],
    "open_questions": [
-    "The partner said 'I rewrite half' of the associate's first memo draft (L5) but did not ask for help with it, and ruled out AI writing the investment thesis (L8). Ask whether they want help with memo sections other than the thesis (UC02), and how much time the rewrite takes.",
-    "UC02 may be a need for the associates who write the first memo draft. Ask the associates directly."
+    "Memo drafting (possible UC02): an associate writes the first memo draft and the partner rewrites half of it, but the partner did not ask for help here. Confirm with associates whether they want help with the restated-facts sections, keeping the thesis out of scope."
    ],
    "guard": {
     "ok": true,
@@ -64,9 +63,9 @@
     }
    ],
    "open_questions": [
-    "UC02: the memo first draft takes about four hours per deal. How many deals per week or month does this associate work on, so we can turn that into a weekly figure?",
-    "UC02: how many people write memo first drafts? The interview doesn't say.",
-    "UC11: what checks would associates need (for example, tying out to the source PDF or flagging low-confidence numbers) before they trust spread numbers in the model?"
+    "UC02: The associate gave about four hours per deal for the memo first draft. How many deals a week or month do they work on, so this can be turned into hours per week?",
+    "UC02: Do all five associates write memo first drafts, or only some of them?",
+    "UC11: How will spread figures be checked against the source PDFs before they go into the model? The associate said one wrong number is worse than having no tool."
    ],
    "guard": {
     "ok": true,
@@ -81,10 +80,10 @@
      "use_case_id": "UC06",
      "line": 4,
      "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.",
-     "hours_per_week": null,
-     "people": null,
-     "hours_line": null,
-     "people_line": null
+     "hours_per_week": 10.0,
+     "people": 2.0,
+     "hours_line": 3,
+     "people_line": 3
     }
    ],
    "secondhand": [],
@@ -95,8 +94,8 @@
     }
    ],
    "open_questions": [
-    "UC06 headcount and hours: 'My team of two spends about ten hours a week each on them during fundraising.' Does 'team of two' include the Head of IR (so 2 people), or is it two staff plus her (3 people)? And how many hours a week does she spend on DDQs herself? Both left blank until confirmed.",
-    "UC06: the ten hours a week only applies during fundraising. How long does fundraising usually last, and how much DDQ work is there outside it?"
+    "DDQ time (ten hours a week each) is only during fundraising. How many weeks a year does fundraising run, and how much DDQ work is there outside it?",
+    "Where are past DDQ answers kept now (format, location, access rights), and could a tool search them?"
    ],
    "guard": {
     "ok": true,
@@ -109,8 +108,8 @@
    "use_cases": [
     {
      "use_case_id": "UC05",
-     "line": 3,
-     "quote": "Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.",
+     "line": 8,
+     "quote": "Catch the metric that moved and tell me why, using last month's pack as the baseline.",
      "hours_per_week": 4.0,
      "people": 3.0,
      "hours_line": 3,
@@ -134,9 +133,9 @@
      "line": 4,
      "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
      "hours_per_week": 3.0,
-     "people": null,
+     "people": 1.0,
      "hours_line": 3,
-     "people_line": null
+     "people_line": 3
     }
    ],
    "secondhand": [],
@@ -148,20 +147,12 @@
     {
      "line": 7,
      "quote": "And we need a log of what the model saw for our records."
-    },
-    {
-     "line": 4,
-     "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off."
     }
    ],
-   "open_questions": [
-    "Confirm people for UC08 (the note does not state 1)"
-   ],
+   "open_questions": [],
    "guard": {
-    "ok": false,
-    "problems": [
-     "UC08 people=1 is not in the words cited for it"
-    ],
+    "ok": true,
+    "problems": [],
     "dropped": []
    }
   },
@@ -192,10 +183,10 @@
    ],
    "constraints": [],
    "open_questions": [
-    "UC10 meeting prep: the VP gave time per meeting (about three hours) and two or three meetings a week, not a weekly total. Confirm their weekly hours directly.",
-    "UC10: how many people on the deal team prepare management meeting briefs?",
-    "UC06: confirm the DDQ workload with the IR team.",
-    "UC03: confirm the expert call notes need with the associates who take those calls."
+    "UC10 meeting prep: the VP gave about three hours per meeting and two or three meetings a week. That is time per meeting, so it is not logged as hours per week. Confirm a weekly figure with them directly.",
+    "UC10: how many people on the deal team prepare management meeting briefs? No headcount was given.",
+    "UC06: follow up with the IR team to confirm the DDQ workload and get their own figures.",
+    "UC03: follow up with the associates who take expert calls to confirm the need and get their figures."
    ],
    "guard": {
     "ok": true,
@@ -211,9 +202,9 @@
      "line": 2,
      "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
      "hours_per_week": 5.0,
-     "people": null,
+     "people": 1.0,
      "hours_line": 3,
-     "people_line": null
+     "people_line": 5
     }
    ],
    "secondhand": [],
@@ -224,15 +215,12 @@
     }
    ],
    "open_questions": [
-    "UC03 requirement: write-ups must say which claims still need to be checked (L6). Should this be added to the UC03 scope?",
-    "Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this.",
-    "Confirm people for UC03 (the note does not state 1)"
+    "Do the other associates also spend about five hours a week writing up calls? N07 thinks so but could only speak for themselves.",
+    "UC03 requirement: the write-ups need to say which claims still have to be checked."
    ],
    "guard": {
-    "ok": false,
-    "problems": [
-     "UC03 people=1 is not in the words cited for it"
-    ],
+    "ok": true,
+    "problems": [],
     "dropped": []
    }
   },
@@ -252,8 +240,9 @@
    "secondhand": [],
    "constraints": [],
    "open_questions": [
-    "UC04: How much time does each precedent lookup take, for the partner and for the long-tenured colleague who answers it? The only frequency given was per IC ('a couple of times a month'), not hours per week.",
-    "UC04: Who else on the deal team does precedent lookups, and where is the deal history kept today (is it written down, or only known by long-tenured staff)?"
+    "UC04: How much time does each precedent lookup take? The partner said it comes up 'a couple of times a month' (every IC) but gave no hours.",
+    "UC04: Who else on the deal team does precedent lookups? The partner did not give a headcount.",
+    "UC04: Where is the deal history and the record of past deal terms kept today? Right now the answer comes from 'whoever has been here longest'."
    ],
    "guard": {
     "ok": true,
@@ -272,8 +261,8 @@
     }
    ],
    "open_questions": [
-    "Capital call notices and expense allocations across the funds (L2) do not fit any tracker use case. Should we add a new use case for fund finance operations? The CFO says the two fund accountants spend about eight hours a week each on allocations (L3). This is secondhand, so confirm it with the accountants.",
-    "The CFO says the IR team handles LP questions (L5). Ask the IR team directly whether they need help with LP questionnaires (UC06) or the quarterly LP letter (UC09)."
+    "Capital call notices and expense allocations across the funds (L2) don't match any tracker use case. Should a new use case be added? L3 says the CFO's two fund accountants spend about eight hours a week each on allocations. That is their time, not the CFO's, so it should be confirmed with them.",
+    "Asked about deal-side or investor needs, the CFO said 'Not really' and that the IR team handles LP questions (L5). The CFO doesn't need UC06 or UC09. Should the team ask IR directly whether they need help?"
    ],
    "guard": {
     "ok": true,
@@ -329,8 +318,8 @@
     }
    ],
    "open_questions": [
-    "How many people on the investor relations team search for past DDQ answers? The interview doesn't give a headcount.",
-    "The 12\u201315 hours a week for DDQ answers applies during fundraising. How much time does it take outside fundraising?"
+    "The 12-15 hours a week on DDQ answers applies during fundraising. How much time goes to DDQ work outside fundraising periods?",
+    "How many people on the investor relations team search for and reuse DDQ answers?"
    ],
    "guard": {
     "ok": true,
@@ -360,7 +349,9 @@
    ],
    "constraints": [],
    "open_questions": [
-    "CFO reportedly wants help with fund expense allocations (secondhand, L4: \"that is his call\"). This doesn't match any tracker use case. Confirm with the CFO and decide whether it needs a new use case."
+    "The CFO reportedly wants help with fund expense allocations (L4: \"our CFO wants help with fund expense allocations, but that is his call\"). This is secondhand and matches no tracker use case. Confirm the need with the CFO and decide whether to add a new use case.",
+    "Confirm the PDF financial spreading need (UC11) directly with the deal team, including their hours per week and how many people do it.",
+    "For KPI commentary (UC05): is the Operating Partner the only person writing it, or do others in portfolio operations cover other companies? Headcount was not stated."
    ],
    "guard": {
     "ok": true,
@@ -398,8 +389,8 @@
     }
    ],
    "open_questions": [
-    "How many other deal team members screen inbound CIMs (UC01)? The VP only described their own sector.",
-    "For precedent lookup (UC04), how often does the VP price deals, and how much of their own time per week goes to it? The only figure given was a wait of up to two days for partners to reply."
+    "UC04 precedent lookup: how much of the VP's own time per week goes into it? The interview only gives a wait of up to two days for partner replies.",
+    "UC01 and UC04: how many people on the deal team do CIM screening and precedent lookups? No headcount was given."
    ],
    "guard": {
     "ok": true,
@@ -483,7 +474,9 @@
      "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
     }
    ],
-   "open_questions": [],
+   "open_questions": [
+    "How many people on the deal team write call notes and meeting briefs? The interview didn't give a headcount for either task."
+   ],
    "guard": {
     "ok": true,
     "problems": [],
@@ -506,7 +499,8 @@
    "secondhand": [],
    "constraints": [],
    "open_questions": [
-    "DDQ answers (UC06): how many hours per week does the Head of IR spend on DDQs now, and how many people on the IR team work on them? They said the load will double with three fundraises overlapping next year, but gave no starting figure."
+    "UC06 DDQ answers: how many hours per week does the speaker spend on DDQs now, and how many people on the IR team work on them? With three fundraises overlapping next year, the speaker expects the DDQ load to double.",
+    "UC09 quarterly LP letter: the speaker declined help. They will keep writing it themselves and now put it at two days, not the week they said in the workshop. Should UC09 be dropped for IR?"
    ],
    "guard": {
     "ok": true,
@@ -536,9 +530,9 @@
     }
    ],
    "open_questions": [
-    "Who will be the named owner on the firm's side for the first use case, and which single use case will go live in 90 days (the COO wants 'One use case live that people use every week, not ten pilots')?",
-    "Confirm CIM screening hours and headcount with the deal team, and DDQ library hours and headcount with the IR/LP team. The COO passed these on secondhand.",
-    "Should the build run on the firm's existing ChatGPT Enterprise rollout (approved for everyone in September)? How do we measure weekly adoption?"
+    "CIM screening (UC01) and the DDQ library (UC06) were reported secondhand. We need to confirm hours and headcount with the deal team and the IR/DDQ team.",
+    "Which single use case should go live within 90 days, and who is the named owner on the firm's side?",
+    "ChatGPT Enterprise was approved for everyone in September. Should builds run on that platform, and how will weekly adoption be measured?"
    ],
    "guard": {
     "ok": true,
@@ -602,10 +596,7 @@
      "quote": "That it never states a number the deck does not show."
     }
    ],
-   "open_questions": [
-    "How many people on the portfolio operations team summarize board decks and write KPI commentary? The interview doesn't say.",
-    "Should the 'never state a number the deck does not show' rule also apply to KPI commentary against the KPI packs?"
-   ],
+   "open_questions": [],
    "guard": {
     "ok": true,
     "problems": [],
@@ -687,6 +678,53 @@
       "line": 2,
       "quote": "Spreading financials out of PDFs, easily.",
       "hours_per_week": 5.0,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC06",
+    "name": "DDQ and LP questionnaire answers",
+    "interviews": 3,
+    "secondhand_mentions": 2,
+    "stated_hours_per_week": 20.0,
+    "stated_hours_per_year": 960.0,
+    "teams": {
+     "Investor relations": 20.0
+    },
+    "has_figures": true,
+    "data": "Past DDQ answer library",
+    "data_ready": true,
+    "output_risk": "external",
+    "build_weeks": 4,
+    "pilot_eligible": false,
+    "status": "Needs a review step before anything leaves",
+    "evidence": [
+     {
+      "note": "N03",
+      "role": "Head of Investor Relations",
+      "team": "Investor relations",
+      "line": 4,
+      "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.",
+      "hours_per_week": 10.0,
+      "people": 2.0
+     },
+     {
+      "note": "N11",
+      "role": "Investor Relations Associate",
+      "team": "Investor relations",
+      "line": 2,
+      "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+      "hours_per_week": 12.0,
+      "people": null
+     },
+     {
+      "note": "N17",
+      "role": "Head of Investor Relations",
+      "team": "Investor relations",
+      "line": 4,
+      "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+      "hours_per_week": null,
       "people": null
      }
     ]
@@ -790,8 +828,8 @@
       "note": "N04",
       "role": "Operating Partner",
       "team": "Portfolio operations",
-      "line": 3,
-      "quote": "Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.",
+      "line": 8,
+      "quote": "Catch the metric that moved and tell me why, using last month's pack as the baseline.",
       "hours_per_week": 4.0,
       "people": 3.0
      },
@@ -811,53 +849,6 @@
       "line": 4,
       "quote": "KPI commentary is another three hours a week.",
       "hours_per_week": 3.0,
-      "people": null
-     }
-    ]
-   },
-   {
-    "id": "UC06",
-    "name": "DDQ and LP questionnaire answers",
-    "interviews": 3,
-    "secondhand_mentions": 2,
-    "stated_hours_per_week": 12.0,
-    "stated_hours_per_year": 576.0,
-    "teams": {
-     "Investor relations": 12.0
-    },
-    "has_figures": true,
-    "data": "Past DDQ answer library",
-    "data_ready": true,
-    "output_risk": "external",
-    "build_weeks": 4,
-    "pilot_eligible": false,
-    "status": "Needs a review step before anything leaves",
-    "evidence": [
-     {
-      "note": "N03",
-      "role": "Head of Investor Relations",
-      "team": "Investor relations",
-      "line": 4,
-      "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.",
-      "hours_per_week": null,
-      "people": null
-     },
-     {
-      "note": "N11",
-      "role": "Investor Relations Associate",
-      "team": "Investor relations",
-      "line": 2,
-      "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
-      "hours_per_week": 12.0,
-      "people": null
-     },
-     {
-      "note": "N17",
-      "role": "Head of Investor Relations",
-      "team": "Investor relations",
-      "line": 4,
-      "quote": "The DDQ library is the real problem, I said that in the workshop too.",
-      "hours_per_week": null,
       "people": null
      }
     ]
@@ -887,7 +878,7 @@
       "line": 2,
       "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
       "hours_per_week": 5.0,
-      "people": null
+      "people": 1.0
      },
      {
       "note": "N16",
@@ -925,7 +916,7 @@
       "line": 4,
       "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off.",
       "hours_per_week": 3.0,
-      "people": null
+      "people": 1.0
      }
     ]
    },
@@ -1025,7 +1016,7 @@
   "top": [
    "UC02",
    "UC11",
-   "UC01"
+   "UC06"
   ],
   "constraints": [
    {
@@ -1063,12 +1054,6 @@
     "role": "General Counsel",
     "line": 7,
     "quote": "And we need a log of what the model saw for our records."
-   },
-   {
-    "note": "N05",
-    "role": "General Counsel",
-    "line": 4,
-    "quote": "A tool that flags the clauses off our playbook would be enough, I would still sign off."
    },
    {
     "note": "N07",
@@ -1147,152 +1132,152 @@
    {
     "note": "N01",
     "role": "Partner",
-    "question": "The partner said 'I rewrite half' of the associate's first memo draft (L5) but did not ask for help with it, and ruled out AI writing the investment thesis (L8). Ask whether they want help with memo sections other than the thesis (UC02), and how much time the rewrite takes."
-   },
-   {
-    "note": "N01",
-    "role": "Partner",
-    "question": "UC02 may be a need for the associates who write the first memo draft. Ask the associates directly."
+    "question": "Memo drafting (possible UC02): an associate writes the first memo draft and the partner rewrites half of it, but the partner did not ask for help here. Confirm with associates whether they want help with the restated-facts sections, keeping the thesis out of scope."
    },
    {
     "note": "N02",
     "role": "Associate",
-    "question": "UC02: the memo first draft takes about four hours per deal. How many deals per week or month does this associate work on, so we can turn that into a weekly figure?"
+    "question": "UC02: The associate gave about four hours per deal for the memo first draft. How many deals a week or month do they work on, so this can be turned into hours per week?"
    },
    {
     "note": "N02",
     "role": "Associate",
-    "question": "UC02: how many people write memo first drafts? The interview doesn't say."
+    "question": "UC02: Do all five associates write memo first drafts, or only some of them?"
    },
    {
     "note": "N02",
     "role": "Associate",
-    "question": "UC11: what checks would associates need (for example, tying out to the source PDF or flagging low-confidence numbers) before they trust spread numbers in the model?"
+    "question": "UC11: How will spread figures be checked against the source PDFs before they go into the model? The associate said one wrong number is worse than having no tool."
    },
    {
     "note": "N03",
     "role": "Head of Investor Relations",
-    "question": "UC06 headcount and hours: 'My team of two spends about ten hours a week each on them during fundraising.' Does 'team of two' include the Head of IR (so 2 people), or is it two staff plus her (3 people)? And how many hours a week does she spend on DDQs herself? Both left blank until confirmed."
+    "question": "DDQ time (ten hours a week each) is only during fundraising. How many weeks a year does fundraising run, and how much DDQ work is there outside it?"
    },
    {
     "note": "N03",
     "role": "Head of Investor Relations",
-    "question": "UC06: the ten hours a week only applies during fundraising. How long does fundraising usually last, and how much DDQ work is there outside it?"
-   },
-   {
-    "note": "N05",
-    "role": "General Counsel",
-    "question": "Confirm people for UC08 (the note does not state 1)"
+    "question": "Where are past DDQ answers kept now (format, location, access rights), and could a tool search them?"
    },
    {
     "note": "N06",
     "role": "Vice President",
-    "question": "UC10 meeting prep: the VP gave time per meeting (about three hours) and two or three meetings a week, not a weekly total. Confirm their weekly hours directly."
+    "question": "UC10 meeting prep: the VP gave about three hours per meeting and two or three meetings a week. That is time per meeting, so it is not logged as hours per week. Confirm a weekly figure with them directly."
    },
    {
     "note": "N06",
     "role": "Vice President",
-    "question": "UC10: how many people on the deal team prepare management meeting briefs?"
+    "question": "UC10: how many people on the deal team prepare management meeting briefs? No headcount was given."
    },
    {
     "note": "N06",
     "role": "Vice President",
-    "question": "UC06: confirm the DDQ workload with the IR team."
+    "question": "UC06: follow up with the IR team to confirm the DDQ workload and get their own figures."
    },
    {
     "note": "N06",
     "role": "Vice President",
-    "question": "UC03: confirm the expert call notes need with the associates who take those calls."
+    "question": "UC03: follow up with the associates who take expert calls to confirm the need and get their figures."
    },
    {
     "note": "N07",
     "role": "Associate",
-    "question": "UC03 requirement: write-ups must say which claims still need to be checked (L6). Should this be added to the UC03 scope?"
+    "question": "Do the other associates also spend about five hours a week writing up calls? N07 thinks so but could only speak for themselves."
    },
    {
     "note": "N07",
     "role": "Associate",
-    "question": "Other associates may also write up expert calls (the speaker thinks so but only spoke for themselves). Check with them to confirm how many people do this."
-   },
-   {
-    "note": "N07",
-    "role": "Associate",
-    "question": "Confirm people for UC03 (the note does not state 1)"
+    "question": "UC03 requirement: the write-ups need to say which claims still have to be checked."
    },
    {
     "note": "N08",
     "role": "Partner",
-    "question": "UC04: How much time does each precedent lookup take, for the partner and for the long-tenured colleague who answers it? The only frequency given was per IC ('a couple of times a month'), not hours per week."
+    "question": "UC04: How much time does each precedent lookup take? The partner said it comes up 'a couple of times a month' (every IC) but gave no hours."
    },
    {
     "note": "N08",
     "role": "Partner",
-    "question": "UC04: Who else on the deal team does precedent lookups, and where is the deal history kept today (is it written down, or only known by long-tenured staff)?"
+    "question": "UC04: Who else on the deal team does precedent lookups? The partner did not give a headcount."
+   },
+   {
+    "note": "N08",
+    "role": "Partner",
+    "question": "UC04: Where is the deal history and the record of past deal terms kept today? Right now the answer comes from 'whoever has been here longest'."
    },
    {
     "note": "N09",
     "role": "Chief Financial Officer",
-    "question": "Capital call notices and expense allocations across the funds (L2) do not fit any tracker use case. Should we add a new use case for fund finance operations? The CFO says the two fund accountants spend about eight hours a week each on allocations (L3). This is secondhand, so confirm it with the accountants."
+    "question": "Capital call notices and expense allocations across the funds (L2) don't match any tracker use case. Should a new use case be added? L3 says the CFO's two fund accountants spend about eight hours a week each on allocations. That is their time, not the CFO's, so it should be confirmed with them."
    },
    {
     "note": "N09",
     "role": "Chief Financial Officer",
-    "question": "The CFO says the IR team handles LP questions (L5). Ask the IR team directly whether they need help with LP questionnaires (UC06) or the quarterly LP letter (UC09)."
+    "question": "Asked about deal-side or investor needs, the CFO said 'Not really' and that the IR team handles LP questions (L5). The CFO doesn't need UC06 or UC09. Should the team ask IR directly whether they need help?"
    },
    {
     "note": "N11",
     "role": "Investor Relations Associate",
-    "question": "How many people on the investor relations team search for past DDQ answers? The interview doesn't give a headcount."
+    "question": "The 12-15 hours a week on DDQ answers applies during fundraising. How much time goes to DDQ work outside fundraising periods?"
    },
    {
     "note": "N11",
     "role": "Investor Relations Associate",
-    "question": "The 12\u201315 hours a week for DDQ answers applies during fundraising. How much time does it take outside fundraising?"
+    "question": "How many people on the investor relations team search for and reuse DDQ answers?"
    },
    {
     "note": "N12",
     "role": "Operating Partner",
-    "question": "CFO reportedly wants help with fund expense allocations (secondhand, L4: \"that is his call\"). This doesn't match any tracker use case. Confirm with the CFO and decide whether it needs a new use case."
+    "question": "The CFO reportedly wants help with fund expense allocations (L4: \"our CFO wants help with fund expense allocations, but that is his call\"). This is secondhand and matches no tracker use case. Confirm the need with the CFO and decide whether to add a new use case."
+   },
+   {
+    "note": "N12",
+    "role": "Operating Partner",
+    "question": "Confirm the PDF financial spreading need (UC11) directly with the deal team, including their hours per week and how many people do it."
+   },
+   {
+    "note": "N12",
+    "role": "Operating Partner",
+    "question": "For KPI commentary (UC05): is the Operating Partner the only person writing it, or do others in portfolio operations cover other companies? Headcount was not stated."
    },
    {
     "note": "N13",
     "role": "Vice President",
-    "question": "How many other deal team members screen inbound CIMs (UC01)? The VP only described their own sector."
+    "question": "UC04 precedent lookup: how much of the VP's own time per week goes into it? The interview only gives a wait of up to two days for partner replies."
    },
    {
     "note": "N13",
     "role": "Vice President",
-    "question": "For precedent lookup (UC04), how often does the VP price deals, and how much of their own time per week goes to it? The only figure given was a wait of up to two days for partners to reply."
+    "question": "UC01 and UC04: how many people on the deal team do CIM screening and precedent lookups? No headcount was given."
+   },
+   {
+    "note": "N16",
+    "role": "Associate",
+    "question": "How many people on the deal team write call notes and meeting briefs? The interview didn't give a headcount for either task."
    },
    {
     "note": "N17",
     "role": "Head of Investor Relations",
-    "question": "DDQ answers (UC06): how many hours per week does the Head of IR spend on DDQs now, and how many people on the IR team work on them? They said the load will double with three fundraises overlapping next year, but gave no starting figure."
+    "question": "UC06 DDQ answers: how many hours per week does the speaker spend on DDQs now, and how many people on the IR team work on them? With three fundraises overlapping next year, the speaker expects the DDQ load to double."
+   },
+   {
+    "note": "N17",
+    "role": "Head of Investor Relations",
+    "question": "UC09 quarterly LP letter: the speaker declined help. They will keep writing it themselves and now put it at two days, not the week they said in the workshop. Should UC09 be dropped for IR?"
    },
    {
     "note": "N18",
     "role": "Chief Operating Officer",
-    "question": "Who will be the named owner on the firm's side for the first use case, and which single use case will go live in 90 days (the COO wants 'One use case live that people use every week, not ten pilots')?"
+    "question": "CIM screening (UC01) and the DDQ library (UC06) were reported secondhand. We need to confirm hours and headcount with the deal team and the IR/DDQ team."
    },
    {
     "note": "N18",
     "role": "Chief Operating Officer",
-    "question": "Confirm CIM screening hours and headcount with the deal team, and DDQ library hours and headcount with the IR/LP team. The COO passed these on secondhand."
+    "question": "Which single use case should go live within 90 days, and who is the named owner on the firm's side?"
    },
    {
     "note": "N18",
     "role": "Chief Operating Officer",
-    "question": "Should the build run on the firm's existing ChatGPT Enterprise rollout (approved for everyone in September)? How do we measure weekly adoption?"
-   },
-   {
-    "note": "N20",
-    "role": "Operating Partner",
-    "question": "How many people on the portfolio operations team summarize board decks and write KPI commentary? The interview doesn't say."
-   },
-   {
-    "note": "N20",
-    "role": "Operating Partner",
-    "question": "Should the 'never state a number the deck does not show' rule also apply to KPI commentary against the KPI packs?"
+    "question": "ChatGPT Enterprise was approved for everyone in September. Should builds run on that platform, and how will weekly adoption be measured?"
    }
   ],
   "decisions": [
@@ -1368,26 +1353,31 @@
     "data_needed": "PDF financial statements"
    },
    {
-    "id": "UC01",
-    "name": "CIM first-pass screen",
+    "id": "UC06",
+    "name": "DDQ and LP questionnaire answers",
     "users": [
-     "Partner",
-     "Vice President"
+     "Head of Investor Relations",
+     "Investor Relations Associate"
     ],
-    "story": "As a partner, I want a one-page screen of an inbound CIM against fund criteria and standard red flags.",
+    "story": "As a head of investor relations, I want a draft answers to LP due diligence questionnaires from past answers.",
     "because": [
      {
-      "note": "N01",
-      "line": 7,
-      "quote": "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check."
+      "note": "N03",
+      "line": 4,
+      "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
      },
      {
-      "note": "N13",
+      "note": "N11",
       "line": 2,
-      "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week."
+      "quote": "Finding old DDQ answers. I search three shared drives and an old answer library."
+     },
+     {
+      "note": "N17",
+      "line": 4,
+      "quote": "The DDQ library is the real problem, I said that in the workshop too."
      }
     ],
-    "data_needed": "CIMs in the deal inbox"
+    "data_needed": "Past DDQ answer library"
    }
   ]
  }
