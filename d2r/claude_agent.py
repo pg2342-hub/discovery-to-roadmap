@@ -70,12 +70,19 @@ def run(note_id: str, client=None) -> dict:
     client = client or anthropic.Anthropic()
     prompt = f"Use-case tracker:\n{_tracker()}\n\nInterview:\n{data.note_text(note_id)}"
     t0 = time.time()
-    msg = client.messages.create(model=MODEL, max_tokens=4000, system=SYSTEM, tools=[SUBMIT],
-                                 tool_choice={"type": "tool", "name": "submit_discovery"},
-                                 messages=[{"role": "user", "content": prompt}])
-    proposal = next((b.input for b in msg.content if b.type == "tool_use"), None)
-    usage = {"input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens,
-             "seconds": round(time.time() - t0, 1), "model": MODEL}
+    messages = [{"role": "user", "content": prompt}]
+    usage = {"input_tokens": 0, "output_tokens": 0}
+    proposal = None
+    for _ in range(3):
+        msg = client.messages.create(model=MODEL, max_tokens=8000, system=SYSTEM, tools=[SUBMIT], messages=messages)
+        usage["input_tokens"] += msg.usage.input_tokens
+        usage["output_tokens"] += msg.usage.output_tokens
+        proposal = next((b.input for b in msg.content if b.type == "tool_use"), None)
+        if proposal is not None:
+            break
+        messages += [{"role": "assistant", "content": msg.content},
+                     {"role": "user", "content": "Call submit_discovery with your answer."}]
+    usage |= {"seconds": round(time.time() - t0, 1), "model": MODEL}
     usage["cost_usd"] = round(usage["input_tokens"] * PRICE_IN + usage["output_tokens"] * PRICE_OUT, 5)
     return {"note_id": note_id, "proposal": proposal or {"use_cases": [], "constraints": [], "open_questions": []},
             "usage": usage}
