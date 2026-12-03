@@ -1,0 +1,101 @@
+[
+ {
+  "id": "UC01",
+  "name": "CIM first-pass screen",
+  "desc": "One-page screen of an inbound CIM against fund criteria and standard red flags",
+  "data": "CIMs in the deal inbox",
+  "data_ready": true,
+  "output_risk": "internal",
+  "build_weeks": 3
+ },
+ {
+  "id": "UC02",
+  "name": "Investment memo first draft",
+  "desc": "First draft of the IC memo sections that restate diligence facts",
+  "data": "Diligence folder, model outputs",
+  "data_ready": false,
+  "output_risk": "internal",
+  "build_weeks": 5
+ },
+ {
+  "id": "UC03",
+  "name": "Expert and diligence call notes",
+  "desc": "Summaries and follow-up lists from expert network and management calls",
+  "data": "Call transcripts",
+  "data_ready": true,
+  "output_risk": "internal",
+  "build_weeks": 2
+ },
+ {
+  "id": "UC04",
+  "name": "Precedent deal lookup",
+  "desc": "Find similar past deals and their terms in the deal history",
+  "data": "Deal history in the CRM",
+  "data_ready": false,
+  "output_risk": "internal",
+  "build_weeks": 4
+ },
+ {
+  "id": "UC05",
+  "name": "Portfolio KPI commentary",
+  "desc": "Monthly commentary on portfolio company KPI packs",
+  "data": "Monthly KPI packs",
+  "data_ready": true,
+  "output_risk": "internal",
+  "build_weeks": 3
+ },
+ {
+  "id": "UC06",
+  "name": "DDQ and LP questionnaire answers",
+  "desc": "Draft answers to LP due diligence questionnaires from past answers",
+  "data": "Past DDQ answer library",
+  "data_ready": true,
+  "output_risk": "external",
+  "build_weeks": 4
+ },
+ {
+  "id": "UC07",
+  "name": "Board deck summary",
+  "desc": "Summary of a portfolio company board deck before the meeting",
+  "data": "Board decks",
+  "data_ready": true,
+  "output_risk": "internal",
+  "build_weeks": 1
+ },
+ {
+  "id": "UC08",
+  "name": "NDA review triage",
+  "desc": "Flag non-standard NDA clauses against the firm's playbook",
+  "data": "Inbound NDAs, clause playbook",
+  "data_ready": true,
+  "output_risk": "external",
+  "build_weeks": 2
+ },
+ {
+  "id": "UC09",
+  "name": "Quarterly LP letter draft",
+  "desc": "First draft of the quarterly letter to investors",
+  "data": "Quarter results, prior letters",
+  "data_ready": true,
+  "output_risk": "external",
+  "build_weeks": 3
+ },
+ {
+  "id": "UC10",
+  "name": "Management meeting prep brief",
+  "desc": "Two-page brief before a management or seller meeting",
+  "data": "CIM, call notes, public sources",
+  "data_ready": true,
+  "output_risk": "internal",
+  "build_weeks": 2
+ },
+ {
+  "id": "UC11",
+  "name": "Financial spreading from PDFs",
+  "desc": "Move historical financials from PDF statements into the model template",
+  "data": "PDF financial statements",
+  "data_ready": true,
+  "output_risk": "internal",
+  "build_weeks": 4
+ }
+]

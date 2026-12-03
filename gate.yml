@@ -1,0 +1,6 @@
+gate:
+  name: Discovery to roadmap go-live gate
+  max_critical_failures: 0
+  rules:
+    - name: all interviews
+      min_pass: 18

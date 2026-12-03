@@ -1,0 +1,10 @@
+Discovery interview N14
+Role: Compliance Officer
+Team: Legal and compliance
+
+L1  Q: What should we know before anything goes live?
+L2  A: Material non-public information cannot leave the deal team that owns it.
+L3  A: Every tool needs an approved vendor review before anyone uses it on deal data.
+L4  A: I personally do not need a tool for anything, my work is mostly judgment.
+L5  Q: What about LP communications?
+L6  A: Marketing rules apply to anything that reaches an investor, so a person approves every one.

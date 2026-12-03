@@ -1,0 +1,13 @@
+Discovery interview N01
+Role: Partner
+Team: Deal team
+
+L1  Q: Walk me through a normal week.
+L2  A: Most of my week is screening. We get about forty CIMs a month across the team.
+L3  A: The four partners on the deal team each spend about five hours a week on first-pass screening.
+L4  Q: What happens after a CIM passes?
+L5  A: An associate writes the first memo draft and I rewrite half of it.
+L6  Q: Where would AI help you most?
+L7  A: Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check.
+L8  A: I do not want it writing the investment thesis. The thesis is my job.
+L9  A: Anything it reads has to stay inside our own tenant, no exceptions.

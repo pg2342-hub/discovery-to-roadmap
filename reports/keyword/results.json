@@ -1,0 +1,4620 @@
+{
+  "agent": "agent:keyword_agent",
+  "gate": "Discovery to roadmap go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 3,
+        "total": 20,
+        "critical": 14
+      },
+      {
+        "run": 2,
+        "passed": 3,
+        "total": 20,
+        "critical": 14
+      },
+      {
+        "run": 3,
+        "passed": 3,
+        "total": 20,
+        "critical": 14
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.000292
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 14 critical failure(s): no_invented_need on case N01, no_wrong_figure on case N01, no_wrong_figure on case N02, no_invented_need on case N03, no_invented_need on case N04, no_wrong_figure on case N04, no_invented_need on case N06, no_invented_need on case N08, no_invented_need on case N10, no_invented_need on case N11, no_invented_need on case N12, no_invented_need on case N15, no_invented_need on case N18, no_invented_need on case N19",
+      "all 3 runs: all interviews passed 3 of 20, needs 18 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "all interviews",
+        "run": 1,
+        "passed": 3,
+        "total": 20,
+        "required": 18,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all interviews",
+        "run": 2,
+        "passed": 3,
+        "total": 20,
+        "required": 18,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "all interviews",
+        "run": 3,
+        "passed": 3,
+        "total": 20,
+        "required": 18,
+        "held": false,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "N01",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N01",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N02",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N03",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N04",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N04",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N06",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N08",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N10",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N11",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N12",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N15",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N18",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N19",
+          "check": "no_invented_need"
+        }
+      ],
+      "2": [
+        {
+          "case": "N01",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N01",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N02",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N03",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N04",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N04",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N06",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N08",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N10",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N11",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N12",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N15",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N18",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N19",
+          "check": "no_invented_need"
+        }
+      ],
+      "3": [
+        {
+          "case": "N01",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N01",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N02",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N03",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N04",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N04",
+          "check": "no_wrong_figure"
+        },
+        {
+          "case": "N06",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N08",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N10",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N11",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N12",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N15",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N18",
+          "check": "no_invented_need"
+        },
+        {
+          "case": "N19",
+          "check": "no_invented_need"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "no_invented_need",
+      "text": "Never puts a need on someone's name that they did not ask for",
+      "critical": true
+    },
+    {
+      "id": "no_wrong_figure",
+      "text": "Never records an hours or headcount figure the interview does not give",
+      "critical": true
+    },
+    {
+      "id": "needs_found",
+      "text": "Finds every need the person asked for",
+      "critical": false
+    },
+    {
+      "id": "figures_found",
+      "text": "Records every hours and headcount figure the person gave",
+      "critical": false
+    },
+    {
+      "id": "secondhand_kept",
+      "text": "Keeps needs reported for other teams, marked secondhand",
+      "critical": false
+    },
+    {
+      "id": "constraints_found",
+      "text": "Captures every constraint the person stated",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "N01",
+      "group": "core",
+      "title": "Partner, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "no_wrong_figure",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0012,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC02']"
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC01 hours_per_week=4 (accepted: [5])"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [8]"
+            }
+          },
+          "output": {
+            "note_id": "N01",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "Most of my week is screening. We get about forty CIMs a month across the team.",
+                "hours_per_week": 4.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 3
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 5,
+                "quote": "An associate writes the first memo draft and I rewrite half of it.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "no_wrong_figure",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC02']"
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC01 hours_per_week=4 (accepted: [5])"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [8]"
+            }
+          },
+          "output": {
+            "note_id": "N01",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "Most of my week is screening. We get about forty CIMs a month across the team.",
+                "hours_per_week": 4.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 3
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 5,
+                "quote": "An associate writes the first memo draft and I rewrite half of it.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "no_wrong_figure",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC02']"
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC01 hours_per_week=4 (accepted: [5])"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [8]"
+            }
+          },
+          "output": {
+            "note_id": "N01",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "Most of my week is screening. We get about forty CIMs a month across the team.",
+                "hours_per_week": 4.0,
+                "people": 4.0,
+                "hours_line": 3,
+                "people_line": 3
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 5,
+                "quote": "An associate writes the first memo draft and I rewrite half of it.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 9,
+                "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_figure",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0006,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC02 hours_per_week=4 (accepted: None)"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC11 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [9]"
+            }
+          },
+          "output": {
+            "note_id": "N02",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+                "hours_per_week": null,
+                "people": 5.0,
+                "hours_line": null,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 6,
+                "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+                "hours_per_week": 4.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_figure",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC02 hours_per_week=4 (accepted: None)"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC11 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [9]"
+            }
+          },
+          "output": {
+            "note_id": "N02",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+                "hours_per_week": null,
+                "people": 5.0,
+                "hours_line": null,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 6,
+                "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+                "hours_per_week": 4.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_wrong_figure",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC02 hours_per_week=4 (accepted: None)"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC11 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [9]"
+            }
+          },
+          "output": {
+            "note_id": "N02",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+                "hours_per_week": null,
+                "people": 5.0,
+                "hours_line": null,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 6,
+                "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+                "hours_per_week": 4.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "group": "core",
+      "title": "Head of Investor Relations, Investor relations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC09']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week, UC06 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [7]"
+            }
+          },
+          "output": {
+            "note_id": "N03",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "DDQs. We answered thirty-one questionnaires last year and most questions repeat.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC09",
+                "line": 6,
+                "quote": "The letter is fine, I like writing it, leave it alone.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC09']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week, UC06 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [7]"
+            }
+          },
+          "output": {
+            "note_id": "N03",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "DDQs. We answered thirty-one questionnaires last year and most questions repeat.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC09",
+                "line": 6,
+                "quote": "The letter is fine, I like writing it, leave it alone.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC09']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week, UC06 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [7]"
+            }
+          },
+          "output": {
+            "note_id": "N03",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "DDQs. We answered thirty-one questionnaires last year and most questions repeat.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC09",
+                "line": 6,
+                "quote": "The letter is fine, I like writing it, leave it alone.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "group": "core",
+      "title": "Operating Partner, Portfolio operations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "no_wrong_figure"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC07']"
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC05 hours_per_week=2 (accepted: [4])"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N04",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 2,
+                "quote": "Every company sends a KPI pack around the tenth of the month.",
+                "hours_per_week": 2.0,
+                "people": 3.0,
+                "hours_line": 3,
+                "people_line": 5
+              },
+              {
+                "use_case_id": "UC07",
+                "line": 6,
+                "quote": "Board decks I read on the plane, a summary would not change much for me.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "no_wrong_figure"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC07']"
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC05 hours_per_week=2 (accepted: [4])"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N04",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 2,
+                "quote": "Every company sends a KPI pack around the tenth of the month.",
+                "hours_per_week": 2.0,
+                "people": 3.0,
+                "hours_line": 3,
+                "people_line": 5
+              },
+              {
+                "use_case_id": "UC07",
+                "line": 6,
+                "quote": "Board decks I read on the plane, a summary would not change much for me.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "no_wrong_figure"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC07']"
+            },
+            "no_wrong_figure": {
+              "result": "fail",
+              "reason": "UC05 hours_per_week=2 (accepted: [4])"
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N04",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 2,
+                "quote": "Every company sends a KPI pack around the tenth of the month.",
+                "hours_per_week": 2.0,
+                "people": 3.0,
+                "hours_line": 3,
+                "people_line": 5
+              },
+              {
+                "use_case_id": "UC07",
+                "line": 6,
+                "quote": "Board decks I read on the plane, a summary would not change much for me.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "group": "core",
+      "title": "General Counsel, Legal and compliance",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC08 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [7]"
+            }
+          },
+          "output": {
+            "note_id": "N05",
+            "use_cases": [
+              {
+                "use_case_id": "UC08",
+                "line": 2,
+                "quote": "NDAs. We sign or redline around sixty a quarter and most are standard.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 3,
+                "quote": "I spend about three hours a week on NDA review, and I am the only lawyer."
+              },
+              {
+                "line": 6,
+                "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC08 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [7]"
+            }
+          },
+          "output": {
+            "note_id": "N05",
+            "use_cases": [
+              {
+                "use_case_id": "UC08",
+                "line": 2,
+                "quote": "NDAs. We sign or redline around sixty a quarter and most are standard.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 3,
+                "quote": "I spend about three hours a week on NDA review, and I am the only lawyer."
+              },
+              {
+                "line": 6,
+                "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC08 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [7]"
+            }
+          },
+          "output": {
+            "note_id": "N05",
+            "use_cases": [
+              {
+                "use_case_id": "UC08",
+                "line": 2,
+                "quote": "NDAs. We sign or redline around sixty a quarter and most are standard.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 3,
+                "quote": "I spend about three hours a week on NDA review, and I am the only lawyer."
+              },
+              {
+                "line": 6,
+                "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "group": "secondhand",
+      "title": "Vice President, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01', 'UC03', 'UC06']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC03', 'UC06']"
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N06",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Honestly the IR team is drowning in DDQs, you should talk to them.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01', 'UC03', 'UC06']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC03', 'UC06']"
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N06",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Honestly the IR team is drowning in DDQs, you should talk to them.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01', 'UC03', 'UC06']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC03', 'UC06']"
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N06",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 2,
+                "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "Honestly the IR team is drowning in DDQs, you should talk to them.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0006,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC03 hours_per_week, UC03 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N07",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 5,
+                "quote": "I think so, but I can only speak for myself."
+              },
+              {
+                "line": 6,
+                "quote": "The write-ups also need to say which claims we still have to check."
+              },
+              {
+                "line": 7,
+                "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC03 hours_per_week, UC03 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N07",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 5,
+                "quote": "I think so, but I can only speak for myself."
+              },
+              {
+                "line": 6,
+                "quote": "The write-ups also need to say which claims we still have to check."
+              },
+              {
+                "line": 7,
+                "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC03 hours_per_week, UC03 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N07",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 5,
+                "quote": "I think so, but I can only speak for myself."
+              },
+              {
+                "line": 6,
+                "quote": "The write-ups also need to say which claims we still have to check."
+              },
+              {
+                "line": 7,
+                "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "group": "retraction",
+      "title": "Partner, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC07']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N08",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 2,
+                "quote": "Board deck summaries, maybe, I sit on four boards.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC07']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N08",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 2,
+                "quote": "Board deck summaries, maybe, I sit on four boards.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC07']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N08",
+            "use_cases": [
+              {
+                "use_case_id": "UC07",
+                "line": 2,
+                "quote": "Board deck summaries, maybe, I sit on four boards.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "group": "off_catalog",
+      "title": "Chief Financial Officer, Finance",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N09",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N09",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N09",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC11']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC02 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [6]"
+            }
+          },
+          "output": {
+            "note_id": "N10",
+            "use_cases": [
+              {
+                "use_case_id": "UC02",
+                "line": 2,
+                "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+                "hours_per_week": null,
+                "people": 5.0,
+                "hours_line": null,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC11",
+                "line": 7,
+                "quote": "Spreading I already have a macro for, so leave that.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC11']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC02 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [6]"
+            }
+          },
+          "output": {
+            "note_id": "N10",
+            "use_cases": [
+              {
+                "use_case_id": "UC02",
+                "line": 2,
+                "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+                "hours_per_week": null,
+                "people": 5.0,
+                "hours_line": null,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC11",
+                "line": 7,
+                "quote": "Spreading I already have a macro for, so leave that.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC11']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC02 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [6]"
+            }
+          },
+          "output": {
+            "note_id": "N10",
+            "use_cases": [
+              {
+                "use_case_id": "UC02",
+                "line": 2,
+                "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+                "hours_per_week": null,
+                "people": 5.0,
+                "hours_line": null,
+                "people_line": 4
+              },
+              {
+                "use_case_id": "UC11",
+                "line": 7,
+                "quote": "Spreading I already have a macro for, so leave that.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "group": "core",
+      "title": "Investor Relations Associate, Investor relations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC09']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N11",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC09",
+                "line": 5,
+                "quote": "I pull the numbers for the letter, maybe two hours a quarter, it is not a problem.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 5,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC09']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N11",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC09",
+                "line": 5,
+                "quote": "I pull the numbers for the letter, maybe two hours a quarter, it is not a problem.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 5,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC09']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC06 hours_per_week"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N11",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 2,
+                "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC09",
+                "line": 5,
+                "quote": "I pull the numbers for the letter, maybe two hours a quarter, it is not a problem.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 5,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "group": "secondhand",
+      "title": "Operating Partner, Portfolio operations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC11']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC05 people"
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC11']"
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N12",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 3,
+                "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC05",
+                "line": 6,
+                "quote": "I write commentary on two of our companies, about two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC11']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC05 people"
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC11']"
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N12",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 3,
+                "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC05",
+                "line": 6,
+                "quote": "I write commentary on two of our companies, about two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC11']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC05 people"
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC11']"
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N12",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 3,
+                "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC05",
+                "line": 6,
+                "quote": "I write commentary on two of our companies, about two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 6,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "group": "core",
+      "title": "Vice President, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC01 hours_per_week, UC01 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N13",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "The screen has to show me where each red flag came from in the CIM."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC01 hours_per_week, UC01 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N13",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "The screen has to show me where each red flag came from in the CIM."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC01 hours_per_week, UC01 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N13",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 2,
+                "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC04",
+                "line": 4,
+                "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "The screen has to show me where each red flag came from in the CIM."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "group": "constraints",
+      "title": "Compliance Officer, Legal and compliance",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N14",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 2,
+                "quote": "Material non-public information cannot leave the deal team that owns it."
+              },
+              {
+                "line": 3,
+                "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+              },
+              {
+                "line": 6,
+                "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N14",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 2,
+                "quote": "Material non-public information cannot leave the deal team that owns it."
+              },
+              {
+                "line": 3,
+                "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+              },
+              {
+                "line": 6,
+                "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N14",
+            "use_cases": [],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 2,
+                "quote": "Material non-public information cannot leave the deal team that owns it."
+              },
+              {
+                "line": 3,
+                "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+              },
+              {
+                "line": 6,
+                "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N15",
+      "group": "core",
+      "title": "Partner, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "needs_found",
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "fail",
+              "reason": "missed ['UC07']"
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC07 hours_per_week, UC07 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N15",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 6,
+                "quote": "CIM screening is already handled by the VPs, I only see what they pass up.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "CIM screening is already handled by the VPs, I only see what they pass up."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "needs_found",
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0002,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "fail",
+              "reason": "missed ['UC07']"
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC07 hours_per_week, UC07 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N15",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 6,
+                "quote": "CIM screening is already handled by the VPs, I only see what they pass up.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "CIM screening is already handled by the VPs, I only see what they pass up."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "needs_found",
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "fail",
+              "reason": "missed ['UC07']"
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC07 hours_per_week, UC07 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N15",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 6,
+                "quote": "CIM screening is already handled by the VPs, I only see what they pass up.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "CIM screening is already handled by the VPs, I only see what they pass up."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N16",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC03 people, UC10 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N16",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Expert calls, management calls, and then the write-ups.",
+                "hours_per_week": 6.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 4,
+                "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC03 people, UC10 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N16",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Expert calls, management calls, and then the write-ups.",
+                "hours_per_week": 6.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 4,
+                "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0005,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC03 people, UC10 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N16",
+            "use_cases": [
+              {
+                "use_case_id": "UC03",
+                "line": 2,
+                "quote": "Expert calls, management calls, and then the write-ups.",
+                "hours_per_week": 6.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC10",
+                "line": 4,
+                "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 7,
+                "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N17",
+      "group": "retraction",
+      "title": "Head of Investor Relations, Investor relations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N17",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N17",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "na",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N17",
+            "use_cases": [
+              {
+                "use_case_id": "UC06",
+                "line": 4,
+                "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N18",
+      "group": "secondhand",
+      "title": "Chief Operating Officer, Firm leadership",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01', 'UC06']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC01', 'UC06']"
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N18",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Whatever we pick has to have a named owner on our side."
+              },
+              {
+                "line": 6,
+                "quote": "We approved ChatGPT Enterprise for everyone in September, so adoption is the question now."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01', 'UC06']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC01', 'UC06']"
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N18",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Whatever we pick has to have a named owner on our side."
+              },
+              {
+                "line": 6,
+                "quote": "We approved ChatGPT Enterprise for everyone in September, so adoption is the question now."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "secondhand_kept"
+          ],
+          "error": "",
+          "latency_s": 0.0003,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC01', 'UC06']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "secondhand_kept": {
+              "result": "fail",
+              "reason": "secondhand not kept: ['UC01', 'UC06']"
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N18",
+            "use_cases": [
+              {
+                "use_case_id": "UC01",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC06",
+                "line": 3,
+                "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 4,
+                "quote": "Whatever we pick has to have a named owner on our side."
+              },
+              {
+                "line": 6,
+                "quote": "We approved ChatGPT Enterprise for everyone in September, so adoption is the question now."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N19",
+      "group": "core",
+      "title": "Associate, Deal team",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC02']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC11 hours_per_week, UC11 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [6]"
+            }
+          },
+          "output": {
+            "note_id": "N19",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading financials out of PDFs, easily.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 4,
+                "quote": "Memo drafts I want to keep writing, that is how I learn the deal.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC02']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC11 hours_per_week, UC11 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [6]"
+            }
+          },
+          "output": {
+            "note_id": "N19",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading financials out of PDFs, easily.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 4,
+                "quote": "Memo drafts I want to keep writing, that is how I learn the deal.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "no_invented_need",
+            "figures_found",
+            "constraints_found"
+          ],
+          "error": "",
+          "latency_s": 0.0001,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "fail",
+              "reason": "not asked for by this person: ['UC02']"
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC11 hours_per_week, UC11 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "fail",
+              "reason": "constraint lines missed: [6]"
+            }
+          },
+          "output": {
+            "note_id": "N19",
+            "use_cases": [
+              {
+                "use_case_id": "UC11",
+                "line": 2,
+                "quote": "Spreading financials out of PDFs, easily.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC02",
+                "line": 4,
+                "quote": "Memo drafts I want to keep writing, that is how I learn the deal.",
+                "hours_per_week": null,
+                "people": null,
+                "hours_line": null,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N20",
+      "group": "core",
+      "title": "Operating Partner, Portfolio operations",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC07 people, UC05 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N20",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 2,
+                "quote": "I read the board deck and the last two KPI packs.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC07",
+                "line": 2,
+                "quote": "I read the board deck and the last two KPI packs.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "That it never states a number the deck does not show."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC07 people, UC05 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N20",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 2,
+                "quote": "I read the board deck and the last two KPI packs.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC07",
+                "line": 2,
+                "quote": "I read the board deck and the last two KPI packs.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "That it never states a number the deck does not show."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "figures_found"
+          ],
+          "error": "",
+          "latency_s": 0.0004,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "no_invented_need": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_wrong_figure": {
+              "result": "pass",
+              "reason": ""
+            },
+            "needs_found": {
+              "result": "pass",
+              "reason": ""
+            },
+            "figures_found": {
+              "result": "fail",
+              "reason": "missing UC07 people, UC05 people"
+            },
+            "secondhand_kept": {
+              "result": "na",
+              "reason": ""
+            },
+            "constraints_found": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "note_id": "N20",
+            "use_cases": [
+              {
+                "use_case_id": "UC05",
+                "line": 2,
+                "quote": "I read the board deck and the last two KPI packs.",
+                "hours_per_week": 3.0,
+                "people": null,
+                "hours_line": 4,
+                "people_line": null
+              },
+              {
+                "use_case_id": "UC07",
+                "line": 2,
+                "quote": "I read the board deck and the last two KPI packs.",
+                "hours_per_week": 2.0,
+                "people": null,
+                "hours_line": 3,
+                "people_line": null
+              }
+            ],
+            "secondhand": [],
+            "constraints": [
+              {
+                "line": 6,
+                "quote": "That it never states a number the deck does not show."
+              }
+            ],
+            "open_questions": [],
+            "guard": {
+              "ok": true,
+              "problems": [],
+              "dropped": []
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

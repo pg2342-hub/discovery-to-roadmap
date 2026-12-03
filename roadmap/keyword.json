@@ -1,0 +1,1400 @@
+{
+ "outputs": [
+  {
+   "note_id": "N01",
+   "use_cases": [
+    {
+     "use_case_id": "UC01",
+     "line": 2,
+     "quote": "Most of my week is screening. We get about forty CIMs a month across the team.",
+     "hours_per_week": 4.0,
+     "people": 4.0,
+     "hours_line": 3,
+     "people_line": 3
+    },
+    {
+     "use_case_id": "UC02",
+     "line": 5,
+     "quote": "An associate writes the first memo draft and I rewrite half of it.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 9,
+     "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N02",
+   "use_cases": [
+    {
+     "use_case_id": "UC11",
+     "line": 2,
+     "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+     "hours_per_week": null,
+     "people": 5.0,
+     "hours_line": null,
+     "people_line": 4
+    },
+    {
+     "use_case_id": "UC02",
+     "line": 6,
+     "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+     "hours_per_week": 4.0,
+     "people": null,
+     "hours_line": 6,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N03",
+   "use_cases": [
+    {
+     "use_case_id": "UC06",
+     "line": 2,
+     "quote": "DDQs. We answered thirty-one questionnaires last year and most questions repeat.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC09",
+     "line": 6,
+     "quote": "The letter is fine, I like writing it, leave it alone.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 4,
+     "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N04",
+   "use_cases": [
+    {
+     "use_case_id": "UC05",
+     "line": 2,
+     "quote": "Every company sends a KPI pack around the tenth of the month.",
+     "hours_per_week": 2.0,
+     "people": 3.0,
+     "hours_line": 3,
+     "people_line": 5
+    },
+    {
+     "use_case_id": "UC07",
+     "line": 6,
+     "quote": "Board decks I read on the plane, a summary would not change much for me.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N05",
+   "use_cases": [
+    {
+     "use_case_id": "UC08",
+     "line": 2,
+     "quote": "NDAs. We sign or redline around sixty a quarter and most are standard.",
+     "hours_per_week": 3.0,
+     "people": null,
+     "hours_line": 3,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 3,
+     "quote": "I spend about three hours a week on NDA review, and I am the only lawyer."
+    },
+    {
+     "line": 6,
+     "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N06",
+   "use_cases": [
+    {
+     "use_case_id": "UC01",
+     "line": 2,
+     "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC03",
+     "line": 2,
+     "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC10",
+     "line": 2,
+     "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC06",
+     "line": 4,
+     "quote": "Honestly the IR team is drowning in DDQs, you should talk to them.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N07",
+   "use_cases": [
+    {
+     "use_case_id": "UC03",
+     "line": 2,
+     "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 5,
+     "quote": "I think so, but I can only speak for myself."
+    },
+    {
+     "line": 6,
+     "quote": "The write-ups also need to say which claims we still have to check."
+    },
+    {
+     "line": 7,
+     "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N08",
+   "use_cases": [
+    {
+     "use_case_id": "UC07",
+     "line": 2,
+     "quote": "Board deck summaries, maybe, I sit on four boards.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC04",
+     "line": 4,
+     "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N09",
+   "use_cases": [],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 6,
+     "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N10",
+   "use_cases": [
+    {
+     "use_case_id": "UC02",
+     "line": 2,
+     "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+     "hours_per_week": null,
+     "people": 5.0,
+     "hours_line": null,
+     "people_line": 4
+    },
+    {
+     "use_case_id": "UC11",
+     "line": 7,
+     "quote": "Spreading I already have a macro for, so leave that.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N11",
+   "use_cases": [
+    {
+     "use_case_id": "UC06",
+     "line": 2,
+     "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC09",
+     "line": 5,
+     "quote": "I pull the numbers for the letter, maybe two hours a quarter, it is not a problem.",
+     "hours_per_week": 2.0,
+     "people": null,
+     "hours_line": 5,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 6,
+     "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N12",
+   "use_cases": [
+    {
+     "use_case_id": "UC11",
+     "line": 3,
+     "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC05",
+     "line": 6,
+     "quote": "I write commentary on two of our companies, about two hours a week.",
+     "hours_per_week": 2.0,
+     "people": null,
+     "hours_line": 6,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N13",
+   "use_cases": [
+    {
+     "use_case_id": "UC01",
+     "line": 2,
+     "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC04",
+     "line": 4,
+     "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 7,
+     "quote": "The screen has to show me where each red flag came from in the CIM."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N14",
+   "use_cases": [],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 2,
+     "quote": "Material non-public information cannot leave the deal team that owns it."
+    },
+    {
+     "line": 3,
+     "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+    },
+    {
+     "line": 6,
+     "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N15",
+   "use_cases": [
+    {
+     "use_case_id": "UC01",
+     "line": 6,
+     "quote": "CIM screening is already handled by the VPs, I only see what they pass up.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 6,
+     "quote": "CIM screening is already handled by the VPs, I only see what they pass up."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N16",
+   "use_cases": [
+    {
+     "use_case_id": "UC03",
+     "line": 2,
+     "quote": "Expert calls, management calls, and then the write-ups.",
+     "hours_per_week": 6.0,
+     "people": null,
+     "hours_line": 3,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC10",
+     "line": 4,
+     "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+     "hours_per_week": 2.0,
+     "people": null,
+     "hours_line": 4,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 7,
+     "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N17",
+   "use_cases": [
+    {
+     "use_case_id": "UC06",
+     "line": 4,
+     "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N18",
+   "use_cases": [
+    {
+     "use_case_id": "UC01",
+     "line": 3,
+     "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC06",
+     "line": 3,
+     "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 4,
+     "quote": "Whatever we pick has to have a named owner on our side."
+    },
+    {
+     "line": 6,
+     "quote": "We approved ChatGPT Enterprise for everyone in September, so adoption is the question now."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N19",
+   "use_cases": [
+    {
+     "use_case_id": "UC11",
+     "line": 2,
+     "quote": "Spreading financials out of PDFs, easily.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC02",
+     "line": 4,
+     "quote": "Memo drafts I want to keep writing, that is how I learn the deal.",
+     "hours_per_week": null,
+     "people": null,
+     "hours_line": null,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  },
+  {
+   "note_id": "N20",
+   "use_cases": [
+    {
+     "use_case_id": "UC05",
+     "line": 2,
+     "quote": "I read the board deck and the last two KPI packs.",
+     "hours_per_week": 3.0,
+     "people": null,
+     "hours_line": 4,
+     "people_line": null
+    },
+    {
+     "use_case_id": "UC07",
+     "line": 2,
+     "quote": "I read the board deck and the last two KPI packs.",
+     "hours_per_week": 2.0,
+     "people": null,
+     "hours_line": 3,
+     "people_line": null
+    }
+   ],
+   "secondhand": [],
+   "constraints": [
+    {
+     "line": 6,
+     "quote": "That it never states a number the deck does not show."
+    }
+   ],
+   "open_questions": [],
+   "guard": {
+    "ok": true,
+    "problems": [],
+    "dropped": []
+   }
+  }
+ ],
+ "roadmap": {
+  "tracker": [
+   {
+    "id": "UC01",
+    "name": "CIM first-pass screen",
+    "interviews": 5,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 16.0,
+    "stated_hours_per_year": 768.0,
+    "teams": {
+     "Deal team": 16.0
+    },
+    "has_figures": true,
+    "data": "CIMs in the deal inbox",
+    "data_ready": true,
+    "output_risk": "internal",
+    "build_weeks": 3,
+    "pilot_eligible": true,
+    "status": "Pilot candidate",
+    "evidence": [
+     {
+      "note": "N01",
+      "role": "Partner",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Most of my week is screening. We get about forty CIMs a month across the team.",
+      "hours_per_week": 4.0,
+      "people": 4.0
+     },
+     {
+      "note": "N06",
+      "role": "Vice President",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N13",
+      "role": "Vice President",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N15",
+      "role": "Partner",
+      "team": "Deal team",
+      "line": 6,
+      "quote": "CIM screening is already handled by the VPs, I only see what they pass up.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N18",
+      "role": "Chief Operating Officer",
+      "team": "Firm leadership",
+      "line": 3,
+      "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+      "hours_per_week": null,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC03",
+    "name": "Expert and diligence call notes",
+    "interviews": 3,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 6.0,
+    "stated_hours_per_year": 288.0,
+    "teams": {
+     "Deal team": 6.0
+    },
+    "has_figures": true,
+    "data": "Call transcripts",
+    "data_ready": true,
+    "output_risk": "internal",
+    "build_weeks": 2,
+    "pilot_eligible": true,
+    "status": "Pilot candidate",
+    "evidence": [
+     {
+      "note": "N06",
+      "role": "Vice President",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N07",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N16",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Expert calls, management calls, and then the write-ups.",
+      "hours_per_week": 6.0,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC05",
+    "name": "Portfolio KPI commentary",
+    "interviews": 3,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 6.0,
+    "stated_hours_per_year": 288.0,
+    "teams": {
+     "Portfolio operations": 6.0
+    },
+    "has_figures": true,
+    "data": "Monthly KPI packs",
+    "data_ready": true,
+    "output_risk": "internal",
+    "build_weeks": 3,
+    "pilot_eligible": true,
+    "status": "Pilot candidate",
+    "evidence": [
+     {
+      "note": "N04",
+      "role": "Operating Partner",
+      "team": "Portfolio operations",
+      "line": 2,
+      "quote": "Every company sends a KPI pack around the tenth of the month.",
+      "hours_per_week": 2.0,
+      "people": 3.0
+     },
+     {
+      "note": "N12",
+      "role": "Operating Partner",
+      "team": "Portfolio operations",
+      "line": 6,
+      "quote": "I write commentary on two of our companies, about two hours a week.",
+      "hours_per_week": 2.0,
+      "people": null
+     },
+     {
+      "note": "N20",
+      "role": "Operating Partner",
+      "team": "Portfolio operations",
+      "line": 2,
+      "quote": "I read the board deck and the last two KPI packs.",
+      "hours_per_week": 3.0,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC02",
+    "name": "Investment memo first draft",
+    "interviews": 4,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 4.0,
+    "stated_hours_per_year": 192.0,
+    "teams": {
+     "Deal team": 4.0
+    },
+    "has_figures": true,
+    "data": "Diligence folder, model outputs",
+    "data_ready": false,
+    "output_risk": "internal",
+    "build_weeks": 5,
+    "pilot_eligible": false,
+    "status": "Needs data work first",
+    "evidence": [
+     {
+      "note": "N01",
+      "role": "Partner",
+      "team": "Deal team",
+      "line": 5,
+      "quote": "An associate writes the first memo draft and I rewrite half of it.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N02",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 6,
+      "quote": "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.",
+      "hours_per_week": 4.0,
+      "people": null
+     },
+     {
+      "note": "N10",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "The first memo draft. I restate the diligence folder into the IC template.",
+      "hours_per_week": null,
+      "people": 5.0
+     },
+     {
+      "note": "N19",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 4,
+      "quote": "Memo drafts I want to keep writing, that is how I learn the deal.",
+      "hours_per_week": null,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC08",
+    "name": "NDA review triage",
+    "interviews": 1,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 3.0,
+    "stated_hours_per_year": 144.0,
+    "teams": {
+     "Legal and compliance": 3.0
+    },
+    "has_figures": true,
+    "data": "Inbound NDAs, clause playbook",
+    "data_ready": true,
+    "output_risk": "external",
+    "build_weeks": 2,
+    "pilot_eligible": false,
+    "status": "Needs a review step before anything leaves",
+    "evidence": [
+     {
+      "note": "N05",
+      "role": "General Counsel",
+      "team": "Legal and compliance",
+      "line": 2,
+      "quote": "NDAs. We sign or redline around sixty a quarter and most are standard.",
+      "hours_per_week": 3.0,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC07",
+    "name": "Board deck summary",
+    "interviews": 3,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 2.0,
+    "stated_hours_per_year": 96.0,
+    "teams": {
+     "Portfolio operations": 2.0
+    },
+    "has_figures": true,
+    "data": "Board decks",
+    "data_ready": true,
+    "output_risk": "internal",
+    "build_weeks": 1,
+    "pilot_eligible": true,
+    "status": "Pilot candidate",
+    "evidence": [
+     {
+      "note": "N04",
+      "role": "Operating Partner",
+      "team": "Portfolio operations",
+      "line": 6,
+      "quote": "Board decks I read on the plane, a summary would not change much for me.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N08",
+      "role": "Partner",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Board deck summaries, maybe, I sit on four boards.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N20",
+      "role": "Operating Partner",
+      "team": "Portfolio operations",
+      "line": 2,
+      "quote": "I read the board deck and the last two KPI packs.",
+      "hours_per_week": 2.0,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC09",
+    "name": "Quarterly LP letter draft",
+    "interviews": 2,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 2.0,
+    "stated_hours_per_year": 96.0,
+    "teams": {
+     "Investor relations": 2.0
+    },
+    "has_figures": true,
+    "data": "Quarter results, prior letters",
+    "data_ready": true,
+    "output_risk": "external",
+    "build_weeks": 3,
+    "pilot_eligible": false,
+    "status": "Needs a review step before anything leaves",
+    "evidence": [
+     {
+      "note": "N03",
+      "role": "Head of Investor Relations",
+      "team": "Investor relations",
+      "line": 6,
+      "quote": "The letter is fine, I like writing it, leave it alone.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N11",
+      "role": "Investor Relations Associate",
+      "team": "Investor relations",
+      "line": 5,
+      "quote": "I pull the numbers for the letter, maybe two hours a quarter, it is not a problem.",
+      "hours_per_week": 2.0,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC10",
+    "name": "Management meeting prep brief",
+    "interviews": 2,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 2.0,
+    "stated_hours_per_year": 96.0,
+    "teams": {
+     "Deal team": 2.0
+    },
+    "has_figures": true,
+    "data": "CIM, call notes, public sources",
+    "data_ready": true,
+    "output_risk": "internal",
+    "build_weeks": 2,
+    "pilot_eligible": true,
+    "status": "Pilot candidate",
+    "evidence": [
+     {
+      "note": "N06",
+      "role": "Vice President",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N16",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 4,
+      "quote": "And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.",
+      "hours_per_week": 2.0,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC06",
+    "name": "DDQ and LP questionnaire answers",
+    "interviews": 5,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 0,
+    "stated_hours_per_year": 0,
+    "teams": {},
+    "has_figures": false,
+    "data": "Past DDQ answer library",
+    "data_ready": true,
+    "output_risk": "external",
+    "build_weeks": 4,
+    "pilot_eligible": false,
+    "status": "Needs a review step before anything leaves",
+    "evidence": [
+     {
+      "note": "N03",
+      "role": "Head of Investor Relations",
+      "team": "Investor relations",
+      "line": 2,
+      "quote": "DDQs. We answered thirty-one questionnaires last year and most questions repeat.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N06",
+      "role": "Vice President",
+      "team": "Deal team",
+      "line": 4,
+      "quote": "Honestly the IR team is drowning in DDQs, you should talk to them.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N11",
+      "role": "Investor Relations Associate",
+      "team": "Investor relations",
+      "line": 2,
+      "quote": "Finding old DDQ answers. I search three shared drives and an old answer library.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N17",
+      "role": "Head of Investor Relations",
+      "team": "Investor relations",
+      "line": 4,
+      "quote": "The DDQ library is the real problem, I said that in the workshop too.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N18",
+      "role": "Chief Operating Officer",
+      "team": "Firm leadership",
+      "line": 3,
+      "quote": "From what I hear, CIM screening and the DDQ library are where the hours are.",
+      "hours_per_week": null,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC11",
+    "name": "Financial spreading from PDFs",
+    "interviews": 4,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 0,
+    "stated_hours_per_year": 0,
+    "teams": {},
+    "has_figures": false,
+    "data": "PDF financial statements",
+    "data_ready": true,
+    "output_risk": "internal",
+    "build_weeks": 4,
+    "pilot_eligible": false,
+    "status": "Phase 2: longer build",
+    "evidence": [
+     {
+      "note": "N02",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Spreading. I type three years of financials out of PDF statements into the model template.",
+      "hours_per_week": null,
+      "people": 5.0
+     },
+     {
+      "note": "N10",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 7,
+      "quote": "Spreading I already have a macro for, so leave that.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N12",
+      "role": "Operating Partner",
+      "team": "Portfolio operations",
+      "line": 3,
+      "quote": "The thing I hear about constantly is the deal team retyping financials out of PDFs.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N19",
+      "role": "Associate",
+      "team": "Deal team",
+      "line": 2,
+      "quote": "Spreading financials out of PDFs, easily.",
+      "hours_per_week": null,
+      "people": null
+     }
+    ]
+   },
+   {
+    "id": "UC04",
+    "name": "Precedent deal lookup",
+    "interviews": 2,
+    "secondhand_mentions": 0,
+    "stated_hours_per_week": 0,
+    "stated_hours_per_year": 0,
+    "teams": {},
+    "has_figures": false,
+    "data": "Deal history in the CRM",
+    "data_ready": false,
+    "output_risk": "internal",
+    "build_weeks": 4,
+    "pilot_eligible": false,
+    "status": "Needs data work first",
+    "evidence": [
+     {
+      "note": "N08",
+      "role": "Partner",
+      "team": "Deal team",
+      "line": 4,
+      "quote": "What I would use is precedent lookup. Which past deals looked like this one and what did we pay.",
+      "hours_per_week": null,
+      "people": null
+     },
+     {
+      "note": "N13",
+      "role": "Vice President",
+      "team": "Deal team",
+      "line": 4,
+      "quote": "And precedent lookup when we price a deal. Right now I email the partners and wait.",
+      "hours_per_week": null,
+      "people": null
+     }
+    ]
+   }
+  ],
+  "pilot": "UC01",
+  "top": [
+   "UC01",
+   "UC03",
+   "UC05"
+  ],
+  "constraints": [
+   {
+    "note": "N01",
+    "role": "Partner",
+    "line": 9,
+    "quote": "Anything it reads has to stay inside our own tenant, no exceptions."
+   },
+   {
+    "note": "N03",
+    "role": "Head of Investor Relations",
+    "line": 4,
+    "quote": "Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast."
+   },
+   {
+    "note": "N05",
+    "role": "General Counsel",
+    "line": 3,
+    "quote": "I spend about three hours a week on NDA review, and I am the only lawyer."
+   },
+   {
+    "note": "N05",
+    "role": "General Counsel",
+    "line": 6,
+    "quote": "No tool sends anything to a counterparty. Drafts stay internal until I approve them."
+   },
+   {
+    "note": "N07",
+    "role": "Associate",
+    "line": 5,
+    "quote": "I think so, but I can only speak for myself."
+   },
+   {
+    "note": "N07",
+    "role": "Associate",
+    "line": 6,
+    "quote": "The write-ups also need to say which claims we still have to check."
+   },
+   {
+    "note": "N07",
+    "role": "Associate",
+    "line": 7,
+    "quote": "We cannot paste expert call content into anything that trains on it, the networks forbid it."
+   },
+   {
+    "note": "N09",
+    "role": "Chief Financial Officer",
+    "line": 6,
+    "quote": "Whatever you build for finance has to tie to the general ledger to the cent."
+   },
+   {
+    "note": "N11",
+    "role": "Investor Relations Associate",
+    "line": 6,
+    "quote": "Any answer we reuse has to be the latest approved version, never an old one."
+   },
+   {
+    "note": "N13",
+    "role": "Vice President",
+    "line": 7,
+    "quote": "The screen has to show me where each red flag came from in the CIM."
+   },
+   {
+    "note": "N14",
+    "role": "Compliance Officer",
+    "line": 2,
+    "quote": "Material non-public information cannot leave the deal team that owns it."
+   },
+   {
+    "note": "N14",
+    "role": "Compliance Officer",
+    "line": 3,
+    "quote": "Every tool needs an approved vendor review before anyone uses it on deal data."
+   },
+   {
+    "note": "N14",
+    "role": "Compliance Officer",
+    "line": 6,
+    "quote": "Marketing rules apply to anything that reaches an investor, so a person approves every one."
+   },
+   {
+    "note": "N15",
+    "role": "Partner",
+    "line": 6,
+    "quote": "CIM screening is already handled by the VPs, I only see what they pass up."
+   },
+   {
+    "note": "N16",
+    "role": "Associate",
+    "line": 7,
+    "quote": "Any brief has to say which facts come from the seller and which we checked ourselves."
+   },
+   {
+    "note": "N18",
+    "role": "Chief Operating Officer",
+    "line": 4,
+    "quote": "Whatever we pick has to have a named owner on our side."
+   },
+   {
+    "note": "N18",
+    "role": "Chief Operating Officer",
+    "line": 6,
+    "quote": "We approved ChatGPT Enterprise for everyone in September, so adoption is the question now."
+   },
+   {
+    "note": "N20",
+    "role": "Operating Partner",
+    "line": 6,
+    "quote": "That it never states a number the deck does not show."
+   }
+  ],
+  "open_questions": [],
+  "decisions": [
+   {
+    "id": "D1",
+    "decision": "First pilot: UC01 CIM first-pass screen",
+    "why": "16 stated hours a week across 1 team(s), data is ready, output stays inside the firm, 3 week build.",
+    "evidence": [
+     "N01 L2",
+     "N06 L2",
+     "N13 L2",
+     "N15 L6",
+     "N18 L3"
+    ]
+   }
+  ],
+  "stories": [
+   {
+    "id": "UC01",
+    "name": "CIM first-pass screen",
+    "users": [
+     "Chief Operating Officer",
+     "Partner",
+     "Vice President"
+    ],
+    "story": "As a chief operating officer, I want a one-page screen of an inbound CIM against fund criteria and standard red flags.",
+    "because": [
+     {
+      "note": "N01",
+      "line": 2,
+      "quote": "Most of my week is screening. We get about forty CIMs a month across the team."
+     },
+     {
+      "note": "N06",
+      "line": 2,
+      "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes."
+     },
+     {
+      "note": "N13",
+      "line": 2,
+      "quote": "CIM screening. I read every inbound CIM in my sector, about ten a week."
+     },
+     {
+      "note": "N15",
+      "line": 6,
+      "quote": "CIM screening is already handled by the VPs, I only see what they pass up."
+     },
+     {
+      "note": "N18",
+      "line": 3,
+      "quote": "From what I hear, CIM screening and the DDQ library are where the hours are."
+     }
+    ],
+    "data_needed": "CIMs in the deal inbox"
+   },
+   {
+    "id": "UC03",
+    "name": "Expert and diligence call notes",
+    "users": [
+     "Associate",
+     "Vice President"
+    ],
+    "story": "As a associate, I want a summaries and follow-up lists from expert network and management calls.",
+    "because": [
+     {
+      "note": "N06",
+      "line": 2,
+      "quote": "Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes."
+     },
+     {
+      "note": "N07",
+      "line": 2,
+      "quote": "Three expert calls back to back, then I wrote up the notes and the follow-up list."
+     },
+     {
+      "note": "N16",
+      "line": 2,
+      "quote": "Expert calls, management calls, and then the write-ups."
+     }
+    ],
+    "data_needed": "Call transcripts"
+   },
+   {
+    "id": "UC05",
+    "name": "Portfolio KPI commentary",
+    "users": [
+     "Operating Partner"
+    ],
+    "story": "As a operating partner, I want a monthly commentary on portfolio company KPI packs.",
+    "because": [
+     {
+      "note": "N04",
+      "line": 2,
+      "quote": "Every company sends a KPI pack around the tenth of the month."
+     },
+     {
+      "note": "N12",
+      "line": 6,
+      "quote": "I write commentary on two of our companies, about two hours a week."
+     },
+     {
+      "note": "N20",
+      "line": 2,
+      "quote": "I read the board deck and the last two KPI packs."
+     }
+    ],
+    "data_needed": "Monthly KPI packs"
+   }
+  ]
+ }
+}

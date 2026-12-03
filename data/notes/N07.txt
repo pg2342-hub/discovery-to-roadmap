@@ -1,0 +1,11 @@
+Discovery interview N07
+Role: Associate
+Team: Deal team
+
+L1  Q: What did you do yesterday?
+L2  A: Three expert calls back to back, then I wrote up the notes and the follow-up list.
+L3  A: Writing up calls is around five hours a week for me.
+L4  Q: Is that the same for the other associates?
+L5  A: I think so, but I can only speak for myself.
+L6  A: The write-ups also need to say which claims we still have to check.
+L7  A: We cannot paste expert call content into anything that trains on it, the networks forbid it.

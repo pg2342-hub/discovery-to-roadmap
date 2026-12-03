@@ -1,0 +1,10 @@
+Discovery interview N18
+Role: Chief Operating Officer
+Team: Firm leadership
+
+L1  Q: What does success look like to you in ninety days?
+L2  A: One use case live that people use every week, not ten pilots.
+L3  A: From what I hear, CIM screening and the DDQ library are where the hours are.
+L4  A: Whatever we pick has to have a named owner on our side.
+L5  Q: Budget?
+L6  A: We approved ChatGPT Enterprise for everyone in September, so adoption is the question now.

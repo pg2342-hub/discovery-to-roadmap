@@ -1,0 +1,10 @@
+Discovery interview N17
+Role: Head of Investor Relations
+Team: Investor relations
+
+L1  Q: You mentioned the quarterly letter in the workshop.
+L2  A: I did, I said it took a week.
+L3  A: Thinking about it more, it is two days and I would rather keep writing it myself.
+L4  A: The DDQ library is the real problem, I said that in the workshop too.
+L5  Q: Anything new since then?
+L6  A: We now have three fundraises overlapping next year, so the DDQ load will double.

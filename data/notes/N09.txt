@@ -1,0 +1,10 @@
+Discovery interview N09
+Role: Chief Financial Officer
+Team: Finance
+
+L1  Q: What is the biggest drag on your team?
+L2  A: Capital call notices and expense allocations across the funds.
+L3  A: My two fund accountants spend about eight hours a week each on allocations.
+L4  Q: Anything on the deal side or with investors you need?
+L5  A: Not really, the IR team handles LP questions.
+L6  A: Whatever you build for finance has to tie to the general ledger to the cent.

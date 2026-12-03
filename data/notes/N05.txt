@@ -1,0 +1,11 @@
+Discovery interview N05
+Role: General Counsel
+Team: Legal and compliance
+
+L1  Q: Where does legal time go?
+L2  A: NDAs. We sign or redline around sixty a quarter and most are standard.
+L3  A: I spend about three hours a week on NDA review, and I am the only lawyer.
+L4  A: A tool that flags the clauses off our playbook would be enough, I would still sign off.
+L5  Q: Anything you would block?
+L6  A: No tool sends anything to a counterparty. Drafts stay internal until I approve them.
+L7  A: And we need a log of what the model saw for our records.
