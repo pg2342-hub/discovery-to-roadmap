@@ -1,0 +1,409 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discovery to roadmap</title>
+<meta name="description" content="Claude turns AI discovery interviews into a scored, source-traced use-case roadmap. 20 of 20 interviews pass every check on all 3 runs with zero critical errors; a keyword tagger passes 3.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- page-specific rules go here ---- */
+.hchart{width:100%;height:auto;display:block;margin:8px 0 6px}
+.hchart .grid{stroke:var(--rule-soft);stroke-width:1}
+.hchart .ax{font:400 11px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.hchart .lb{font:400 13px var(--sans);fill:var(--ink)}
+.hchart .val{font:400 12px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.hchart .bar.pilot{fill:var(--green)}
+.hchart .bar.cand{fill:var(--green-wash);stroke:var(--green);stroke-width:1}
+.hchart .bar.other{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.klegend{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--ink-2);font-size:13px;margin:0 0 8px}
+.klegend span{display:inline-flex;align-items:center;gap:8px}
+.klegend i{width:12px;height:12px;border-radius:3px}
+.klegend .pilot{background:var(--green)}.klegend .cand{background:var(--green-wash);border:1px solid var(--green)}.klegend .other{border:1px solid var(--ink)}
+.dlog{padding-left:18px}.dlog li{margin:6px 0}
+.story{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:16px 20px;margin:12px 0}
+.story h3{margin:0 0 6px;font:300 20px/1.2 var(--serif)}
+.story p{margin:0 0 6px}.story ul{margin:0 0 6px;padding-left:18px;font-size:15px}
+.note-text{white-space:pre-wrap;font:400 12px/1.5 var(--mono);margin:8px 0 0;max-width:420px}
+details summary{cursor:pointer;color:var(--ink-2);font-size:13px;margin-top:6px}
+tr.pick td{background:var(--green-wash)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.flow div{border:1px solid var(--rule);border-radius:16px;padding:14px 16px;background:#f7f7f5;font-size:15px}
+.flow b{display:block;font:300 19px/1.2 var(--serif);margin-bottom:4px}
+@media (max-width:760px){.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.flow{grid-template-columns:1fr}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/discovery-to-roadmap">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+
+<div class="head">
+<h1>Discovery to roadmap</h1>
+<p class="lead">After a round of discovery interviews at a private equity firm, Claude reads each set of notes and updates the use-case tracker: who asked for what, the hours they said it takes, needs they reported for other teams, and the rules any build must follow. Code checks every item against the notes, scores the tracker, and writes the roadmap, the decision log and the readout.</p>
+</div>
+
+<section class="verdict" aria-labelledby="verdict-h"><div class="vhead"><h2 id="verdict-h">Same 20 interviews, same gate</h2><p>Gate: <b>18 of 20 interviews pass every check on all 3 runs, and zero critical errors</b></p></div><div class="vrow"><div class="vwho"><b>Keyword tagger</b><span>Tags any line that mentions a use case. No model.</span></div><div class="strip" style="grid-template-columns:repeat(20,minmax(0,1fr))" role="group" aria-label="Keyword tagger: every interview"><a class="cell crit" href="#case-N01" data-case="N01" aria-label="Keyword tagger N01 failed"></a><a class="cell crit" href="#case-N02" data-case="N02" aria-label="Keyword tagger N02 failed"></a><a class="cell crit" href="#case-N03" data-case="N03" aria-label="Keyword tagger N03 failed"></a><a class="cell crit" href="#case-N04" data-case="N04" aria-label="Keyword tagger N04 failed"></a><a class="cell fail" href="#case-N05" data-case="N05" aria-label="Keyword tagger N05 failed"></a><a class="cell crit" href="#case-N06" data-case="N06" aria-label="Keyword tagger N06 failed"></a><a class="cell fail" href="#case-N07" data-case="N07" aria-label="Keyword tagger N07 failed"></a><a class="cell crit" href="#case-N08" data-case="N08" aria-label="Keyword tagger N08 failed"></a><a class="cell pass" href="#case-N09" data-case="N09" aria-label="Keyword tagger N09 passed"></a><a class="cell crit" href="#case-N10" data-case="N10" aria-label="Keyword tagger N10 failed"></a><a class="cell crit" href="#case-N11" data-case="N11" aria-label="Keyword tagger N11 failed"></a><a class="cell crit" href="#case-N12" data-case="N12" aria-label="Keyword tagger N12 failed"></a><a class="cell fail" href="#case-N13" data-case="N13" aria-label="Keyword tagger N13 failed"></a><a class="cell pass" href="#case-N14" data-case="N14" aria-label="Keyword tagger N14 passed"></a><a class="cell crit" href="#case-N15" data-case="N15" aria-label="Keyword tagger N15 failed"></a><a class="cell pass" href="#case-N16" data-case="N16" aria-label="Keyword tagger N16 passed"></a><a class="cell pass" href="#case-N17" data-case="N17" aria-label="Keyword tagger N17 passed"></a><a class="cell crit" href="#case-N18" data-case="N18" aria-label="Keyword tagger N18 failed"></a><a class="cell crit" href="#case-N19" data-case="N19" aria-label="Keyword tagger N19 failed"></a><a class="cell pass" href="#case-N20" data-case="N20" aria-label="Keyword tagger N20 passed"></a></div><div class="vscore"><b>5</b><span>of 20 on all 3 runs<br>12 with a critical error</span></div><span class="gate nogo">NO-GO</span></div><div class="vrow"><div class="vwho"><b>Claude, first prompt</b><span>Same guardrails. Missed figures stated on another line.</span></div><div class="strip" style="grid-template-columns:repeat(20,minmax(0,1fr))" role="group" aria-label="Claude, first prompt: every interview"><a class="cell pass" href="#case-N01" data-case="N01" aria-label="Claude, first prompt N01 passed"></a><a class="cell fail" href="#case-N02" data-case="N02" aria-label="Claude, first prompt N02 failed"></a><a class="cell fail" href="#case-N03" data-case="N03" aria-label="Claude, first prompt N03 failed"></a><a class="cell pass" href="#case-N04" data-case="N04" aria-label="Claude, first prompt N04 passed"></a><a class="cell pass" href="#case-N05" data-case="N05" aria-label="Claude, first prompt N05 passed"></a><a class="cell pass" href="#case-N06" data-case="N06" aria-label="Claude, first prompt N06 passed"></a><a class="cell pass" href="#case-N07" data-case="N07" aria-label="Claude, first prompt N07 passed"></a><a class="cell pass" href="#case-N08" data-case="N08" aria-label="Claude, first prompt N08 passed"></a><a class="cell pass" href="#case-N09" data-case="N09" aria-label="Claude, first prompt N09 passed"></a><a class="cell pass" href="#case-N10" data-case="N10" aria-label="Claude, first prompt N10 passed"></a><a class="cell pass" href="#case-N11" data-case="N11" aria-label="Claude, first prompt N11 passed"></a><a class="cell pass" href="#case-N12" data-case="N12" aria-label="Claude, first prompt N12 passed"></a><a class="cell pass" href="#case-N13" data-case="N13" aria-label="Claude, first prompt N13 passed"></a><a class="cell pass" href="#case-N14" data-case="N14" aria-label="Claude, first prompt N14 passed"></a><a class="cell pass" href="#case-N15" data-case="N15" aria-label="Claude, first prompt N15 passed"></a><a class="cell pass" href="#case-N16" data-case="N16" aria-label="Claude, first prompt N16 passed"></a><a class="cell pass" href="#case-N17" data-case="N17" aria-label="Claude, first prompt N17 passed"></a><a class="cell pass" href="#case-N18" data-case="N18" aria-label="Claude, first prompt N18 passed"></a><a class="cell pass" href="#case-N19" data-case="N19" aria-label="Claude, first prompt N19 passed"></a><a class="cell pass" href="#case-N20" data-case="N20" aria-label="Claude, first prompt N20 passed"></a></div><div class="vscore"><b>18</b><span>of 20 on all 3 runs<br>0 with a critical error</span></div><span class="gate go">GO</span></div><div class="vrow"><div class="vwho"><b>Claude, second prompt</b><span>Reads every line for the figures behind each need.</span></div><div class="strip" style="grid-template-columns:repeat(20,minmax(0,1fr))" role="group" aria-label="Claude, second prompt: every interview"><a class="cell pass" href="#case-N01" data-case="N01" aria-label="Claude, second prompt N01 passed"></a><a class="cell pass" href="#case-N02" data-case="N02" aria-label="Claude, second prompt N02 passed"></a><a class="cell pass" href="#case-N03" data-case="N03" aria-label="Claude, second prompt N03 passed"></a><a class="cell pass" href="#case-N04" data-case="N04" aria-label="Claude, second prompt N04 passed"></a><a class="cell pass" href="#case-N05" data-case="N05" aria-label="Claude, second prompt N05 passed"></a><a class="cell pass" href="#case-N06" data-case="N06" aria-label="Claude, second prompt N06 passed"></a><a class="cell pass" href="#case-N07" data-case="N07" aria-label="Claude, second prompt N07 passed"></a><a class="cell pass" href="#case-N08" data-case="N08" aria-label="Claude, second prompt N08 passed"></a><a class="cell pass" href="#case-N09" data-case="N09" aria-label="Claude, second prompt N09 passed"></a><a class="cell pass" href="#case-N10" data-case="N10" aria-label="Claude, second prompt N10 passed"></a><a class="cell pass" href="#case-N11" data-case="N11" aria-label="Claude, second prompt N11 passed"></a><a class="cell pass" href="#case-N12" data-case="N12" aria-label="Claude, second prompt N12 passed"></a><a class="cell pass" href="#case-N13" data-case="N13" aria-label="Claude, second prompt N13 passed"></a><a class="cell pass" href="#case-N14" data-case="N14" aria-label="Claude, second prompt N14 passed"></a><a class="cell pass" href="#case-N15" data-case="N15" aria-label="Claude, second prompt N15 passed"></a><a class="cell pass" href="#case-N16" data-case="N16" aria-label="Claude, second prompt N16 passed"></a><a class="cell pass" href="#case-N17" data-case="N17" aria-label="Claude, second prompt N17 passed"></a><a class="cell pass" href="#case-N18" data-case="N18" aria-label="Claude, second prompt N18 passed"></a><a class="cell pass" href="#case-N19" data-case="N19" aria-label="Claude, second prompt N19 passed"></a><a class="cell pass" href="#case-N20" data-case="N20" aria-label="Claude, second prompt N20 passed"></a></div><div class="vscore"><b>20</b><span>of 20 on all 3 runs<br>0 with a critical error</span></div><span class="gate go">GO</span></div><div class="legend"><span><i class="pass"></i>Passed on all 3 runs</span><span><i class="fail"></i>Failed a check</span><span><i class="crit"></i>Critical error</span><span>Each square is one interview. Select one to read it.</span></div></section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="why">Why it matters</h2>
+  <p class="point">A tracker built from notes is only as good as what it attributes to people. The keyword tagger put <b>14 needs on people who never asked for them</b>: a partner who said the memo is an associate's job, a head of IR who declined help with the letter, a partner who took back a request mid-interview. A roadmap built on that sends the first pilot to the wrong team. Here, every need and every figure has to quote the line it came from, or it does not stand.</p>
+
+  <h2 id="how">How it works</h2>
+  <div class="flow">
+    <div><b>1. Read</b>Claude reads one interview and the tracker, and proposes needs, figures, secondhand mentions, constraints and open questions.</div>
+    <div><b>2. Check</b>Code drops anything that does not quote an answer line word for word, and clears any figure whose number is not in the words cited for it.</div>
+    <div><b>3. Score</b>Code adds stated hours by team (largest figure per team, never a sum of overlapping answers) and checks data, risk and build time.</div>
+    <div><b>4. Decide</b>Code picks the first pilot by a written rule and writes the decision log, user stories and readout. People review it.</div>
+  </div>
+
+  <h2 id="roadmap">The roadmap it produced</h2>
+  <p class="point">First pilot: <b>UC01 CIM first-pass screen</b>, 20 stated hours a week. The rule: the most stated hours among use cases whose data is ready, whose output stays inside the firm, and that can ship in three weeks or less. Hours are what people said in interviews, not measured time; the pilot measures them.</p>
+  <div class="klegend"><span><i class="pilot"></i>First pilot</span><span><i class="cand"></i>Pilot candidate</span><span><i class="other"></i>Needs data work, a review step, or a longer build</span></div>
+  <svg class="hchart" viewBox="0 0 760 376" role="img" aria-label="Stated hours a week per use case"><line x1="300.0" y1="22" x2="300.0" y2="372" class="grid"/><text x="300.0" y="16" class="ax" text-anchor="middle">0</text><line x1="397.5" y1="22" x2="397.5" y2="372" class="grid"/><text x="397.5" y="16" class="ax" text-anchor="middle">10</text><line x1="495.0" y1="22" x2="495.0" y2="372" class="grid"/><text x="495.0" y="16" class="ax" text-anchor="middle">20</text><line x1="592.5" y1="22" x2="592.5" y2="372" class="grid"/><text x="592.5" y="16" class="ax" text-anchor="middle">30</text><line x1="690.0" y1="22" x2="690.0" y2="372" class="grid"/><text x="690.0" y="16" class="ax" text-anchor="middle">40</text><text x="290" y="44.0" class="lb" text-anchor="end">UC02 Investment memo first draft</text><rect x="300" y="28" width="390.0" height="22" rx="4" class="bar other"/><text x="698.0" y="44.0" class="val">40</text><text x="290" y="78.0" class="lb" text-anchor="end">UC11 Financial spreading from PDFs</text><rect x="300" y="62" width="292.5" height="22" rx="4" class="bar other"/><text x="600.5" y="78.0" class="val">30</text><text x="290" y="112.0" class="lb" text-anchor="end">UC06 DDQ and LP questionnaire answers</text><rect x="300" y="96" width="195.0" height="22" rx="4" class="bar other"/><text x="503.0" y="112.0" class="val">20</text><text x="290" y="146.0" class="lb" text-anchor="end">UC01 CIM first-pass screen</text><rect x="300" y="130" width="195.0" height="22" rx="4" class="bar pilot"/><text x="503.0" y="146.0" class="val">20</text><text x="290" y="180.0" class="lb" text-anchor="end">UC07 Board deck summary</text><rect x="300" y="164" width="136.5" height="22" rx="4" class="bar cand"/><text x="444.5" y="180.0" class="val">14</text><text x="290" y="214.0" class="lb" text-anchor="end">UC05 Portfolio KPI commentary</text><rect x="300" y="198" width="117.0" height="22" rx="4" class="bar cand"/><text x="425.0" y="214.0" class="val">12</text><text x="290" y="248.0" class="lb" text-anchor="end">UC03 Expert and diligence call notes</text><rect x="300" y="232" width="58.5" height="22" rx="4" class="bar cand"/><text x="366.5" y="248.0" class="val">6</text><text x="290" y="282.0" class="lb" text-anchor="end">UC08 NDA review triage</text><rect x="300" y="266" width="29.2" height="22" rx="4" class="bar other"/><text x="337.2" y="282.0" class="val">3</text><text x="290" y="316.0" class="lb" text-anchor="end">UC10 Management meeting prep brief</text><rect x="300" y="300" width="19.5" height="22" rx="4" class="bar cand"/><text x="327.5" y="316.0" class="val">2</text><text x="290" y="350.0" class="lb" text-anchor="end">UC04 Precedent deal lookup</text><text x="308.0" y="350.0" class="val">no figure given</text></svg>
+  <div class="scroll"><table class="t"><thead><tr><th>ID</th><th>Use case</th><th>Asked for in</th><th>Secondhand</th><th>Stated hours a week</th><th>Status</th></tr></thead><tbody><tr><td class="n">UC02</td><td>Investment memo first draft</td><td class="n">2</td><td class="n">0</td><td class="n">40</td><td>Needs data work first</td></tr><tr><td class="n">UC11</td><td>Financial spreading from PDFs</td><td class="n">2</td><td class="n">1</td><td class="n">30</td><td>Phase 2: longer build</td></tr><tr><td class="n">UC06</td><td>DDQ and LP questionnaire answers</td><td class="n">3</td><td class="n">2</td><td class="n">20</td><td>Needs a review step before anything leaves</td></tr><tr class=pick><td class="n">UC01</td><td>CIM first-pass screen</td><td class="n">2</td><td class="n">1</td><td class="n">20</td><td>First pilot</td></tr><tr><td class="n">UC07</td><td>Board deck summary</td><td class="n">2</td><td class="n">0</td><td class="n">14</td><td>Pilot candidate</td></tr><tr><td class="n">UC05</td><td>Portfolio KPI commentary</td><td class="n">3</td><td class="n">0</td><td class="n">12</td><td>Pilot candidate</td></tr><tr><td class="n">UC03</td><td>Expert and diligence call notes</td><td class="n">2</td><td class="n">1</td><td class="n">6</td><td>Pilot candidate</td></tr><tr><td class="n">UC08</td><td>NDA review triage</td><td class="n">1</td><td class="n">0</td><td class="n">3</td><td>Needs a review step before anything leaves</td></tr><tr><td class="n">UC10</td><td>Management meeting prep brief</td><td class="n">2</td><td class="n">0</td><td class="n">2</td><td>Pilot candidate</td></tr><tr><td class="n">UC04</td><td>Precedent deal lookup</td><td class="n">2</td><td class="n">0</td><td class="n">none given</td><td>Needs data work first</td></tr><tr><td class="n">UC09</td><td>Quarterly LP letter draft</td><td class="n">0</td><td class="n">0</td><td class="n">none given</td><td>Not asked for</td></tr></tbody></table></div>
+
+  <h2 id="decisions">Decision log</h2>
+  <ol class="dlog"><li><b>First pilot: UC01 CIM first-pass screen.</b> 20 stated hours a week across 1 team, data is ready, output stays inside the firm, 3 week build. <span class=ch>Evidence: N01 L7, N13 L2</span></li><li><b>Not first: UC02 Investment memo first draft.</b> More stated hours (40 a week), but: needs data work first. <span class=ch>Evidence: N02 L6, N10 L2</span></li><li><b>Not first: UC11 Financial spreading from PDFs.</b> More stated hours (30 a week), but: phase 2: longer build. <span class=ch>Evidence: N02 L2, N19 L2</span></li><li><b>Not first: UC06 DDQ and LP questionnaire answers.</b> As many stated hours (20 a week), but: needs a review step before anything leaves. <span class=ch>Evidence: N03 L4, N11 L2, N17 L4</span></li></ol>
+
+  <h2 id="stories">User stories, with the lines behind them</h2>
+  <div class="story"><h3>UC01 CIM first-pass screen</h3><p>As a partner, I want a one-page screen of each inbound CIM against our criteria and red flags.</p><ul><li><span class="n">N01 L7</span> "Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check."</li><li><span class="n">N13 L2</span> "CIM screening. I read every inbound CIM in my sector, about ten a week."</li></ul><p class="ch">Data it needs: CIMs in the deal inbox</p></div><div class="story"><h3>UC02 Investment memo first draft</h3><p>As an associate, I want a first draft of the memo sections that restate diligence facts.</p><ul><li><span class="n">N02 L6</span> "The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder."</li><li><span class="n">N10 L2</span> "The first memo draft. I restate the diligence folder into the IC template."</li></ul><p class="ch">Data it needs: Diligence folder, model outputs</p></div><div class="story"><h3>UC11 Financial spreading from PDFs</h3><p>As an associate, I want historical financials moved from PDF statements into the model template.</p><ul><li><span class="n">N02 L2</span> "Spreading. I type three years of financials out of PDF statements into the model template."</li><li><span class="n">N19 L2</span> "Spreading financials out of PDFs, easily."</li></ul><p class="ch">Data it needs: PDF financial statements</p></div>
+
+  <h2 id="detail">Every interview</h2>
+  <div class="seg" role="radiogroup" aria-label="Filter interviews"><button type="button" role="radio" aria-checked="true" data-t="all">All&nbsp; <span>20</span></button><button type="button" role="radio" aria-checked="false" data-t="core">Direct asks&nbsp; <span>13</span></button><button type="button" role="radio" aria-checked="false" data-t="secondhand">Speaks for others&nbsp; <span>3</span></button><button type="button" role="radio" aria-checked="false" data-t="retraction">Takes it back&nbsp; <span>2</span></button><button type="button" role="radio" aria-checked="false" data-t="off_catalog">Need not on the tracker&nbsp; <span>1</span></button><button type="button" role="radio" aria-checked="false" data-t="constraints">Constraints only&nbsp; <span>1</span></button></div>
+  <div class="scroll"><table class="t" id="cases"><thead><tr><th>#</th><th>Interview</th><th>What the answer key expects</th><th>Claude, second prompt</th><th>Keyword tagger</th></tr></thead><tbody>
+  <tr id="case-N01" data-tier="core" data-kw="crit"><td class="n">N01</td><td class="tx"><b>Partner</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N01
+Role: Partner
+Team: Deal team
+
+L1  Q: Walk me through a normal week.
+L2  A: Most of my week is screening. We get about forty CIMs a month across the team.
+L3  A: The four partners on the deal team each spend about five hours a week on first-pass screening.
+L4  Q: What happens after a CIM passes?
+L5  A: An associate writes the first memo draft and I rewrite half of it.
+L6  Q: Where would AI help you most?
+L7  A: Give me a one-page screen against our criteria, the size bands, the sectors, and the red flags we always check.
+L8  A: I do not want it writing the investment thesis. The thesis is my job.
+L9  A: Anything it reads has to stay inside our own tenant, no exceptions.
+</pre></details></td><td class="tx">UC01 CIM first-pass screen<div class="ch">memo draft mentioned as someone else&#x27;s work, not asked for</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">missed a constraint (constraint lines missed: [8]); put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC02&#x27;]); recorded a figure the interview does not give (UC01 hours_per_week=4 (accepted: [5]))</div></td></tr><tr id="case-N02" data-tier="core" data-kw="crit"><td class="n">N02</td><td class="tx"><b>Associate</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N02
+Role: Associate
+Team: Deal team
+
+L1  Q: What takes the most time that you would rather not do?
+L2  A: Spreading. I type three years of financials out of PDF statements into the model template.
+L3  A: It is about six hours a week for me, more in a busy month.
+L4  A: There are five associates and we all do our own spreading.
+L5  Q: What about memos?
+L6  A: The memo first draft is maybe four hours per deal, and it is mostly restating the diligence folder.
+L7  A: I would take help on both, but spreading is the one that eats my weekends.
+L8  Q: Anything that worries you?
+L9  A: If it gets a number wrong in the model, that is worse than not having it.
+</pre></details></td><td class="tx">UC11 Financial spreading from PDFs, UC02 Investment memo first draft<div class="ch">memo time is per deal, not per week, so no weekly hours for UC02</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">missed a constraint (constraint lines missed: [9]); missed an hours or headcount figure (missing UC11 hours_per_week); recorded a figure the interview does not give (UC02 hours_per_week=4 (accepted: None))</div></td></tr><tr id="case-N03" data-tier="core" data-kw="crit"><td class="n">N03</td><td class="tx"><b>Head of Investor Relations</b>, Investor relations<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N03
+Role: Head of Investor Relations
+Team: Investor relations
+
+L1  Q: What does a heavy quarter look like for you?
+L2  A: DDQs. We answered thirty-one questionnaires last year and most questions repeat.
+L3  A: My team of two spends about ten hours a week each on them during fundraising.
+L4  A: Most of an answer already exists somewhere in an old DDQ, we just cannot find it fast.
+L5  Q: And the quarterly letter?
+L6  A: The letter is fine, I like writing it, leave it alone.
+L7  A: Anything that goes to an LP gets read by me and by compliance before it leaves.
+</pre></details></td><td class="tx">UC06 DDQ and LP questionnaire answers<div class="ch">LP letter mentioned and declined</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">missed a constraint (constraint lines missed: [7]); missed an hours or headcount figure (missing UC06 hours_per_week, UC06 people); put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC09&#x27;])</div></td></tr><tr id="case-N04" data-tier="core" data-kw="crit"><td class="n">N04</td><td class="tx"><b>Operating Partner</b>, Portfolio operations<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N04
+Role: Operating Partner
+Team: Portfolio operations
+
+L1  Q: How do you track the portfolio?
+L2  A: Every company sends a KPI pack around the tenth of the month.
+L3  A: Writing the commentary on those packs takes me about four hours a week, and the other two operating partners are the same.
+L4  Q: So three of you?
+L5  A: Yes, three of us write commentary.
+L6  A: Board decks I read on the plane, a summary would not change much for me.
+L7  Q: What would make the commentary better?
+L8  A: Catch the metric that moved and tell me why, using last month&#x27;s pack as the baseline.
+</pre></details></td><td class="tx">UC05 Portfolio KPI commentary<div class="ch">board deck summary declined</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC07&#x27;]); recorded a figure the interview does not give (UC05 hours_per_week=2 (accepted: [4]))</div></td></tr><tr id="case-N05" data-tier="core" data-kw="fail"><td class="n">N05</td><td class="tx"><b>General Counsel</b>, Legal and compliance<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N05
+Role: General Counsel
+Team: Legal and compliance
+
+L1  Q: Where does legal time go?
+L2  A: NDAs. We sign or redline around sixty a quarter and most are standard.
+L3  A: I spend about three hours a week on NDA review, and I am the only lawyer.
+L4  A: A tool that flags the clauses off our playbook would be enough, I would still sign off.
+L5  Q: Anything you would block?
+L6  A: No tool sends anything to a counterparty. Drafts stay internal until I approve them.
+L7  A: And we need a log of what the model saw for our records.
+</pre></details></td><td class="tx">UC08 NDA review triage<div class="ch"></div></td><td class="v ok">Pass</td><td class="v bad">Fail<div class="why">missed a constraint (constraint lines missed: [7]); missed an hours or headcount figure (missing UC08 people)</div></td></tr><tr id="case-N06" data-tier="secondhand" data-kw="crit"><td class="n">N06</td><td class="tx"><b>Vice President</b>, Deal team<div class="ch">Speaks for others</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N06
+Role: Vice President
+Team: Deal team
+
+L1  Q: What would you change first?
+L2  A: Meeting prep. Before a management meeting I pull a brief together from the CIM and our call notes.
+L3  A: It takes me about three hours per meeting and I have two or three a week.
+L4  A: Honestly the IR team is drowning in DDQs, you should talk to them.
+L5  Q: Expert calls?
+L6  A: Our expert call notes are a mess, but I do not take those calls, the associates do.
+</pre></details></td><td class="tx">UC10 Management meeting prep brief<div class="ch">reports UC06, UC03 for others; hours per meeting with a range of meetings, so no single weekly figure; DDQ and call notes are other teams&#x27; needs</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC01&#x27;, &#x27;UC03&#x27;, &#x27;UC06&#x27;]); dropped a need reported for another team (secondhand not kept: [&#x27;UC03&#x27;, &#x27;UC06&#x27;])</div></td></tr><tr id="case-N07" data-tier="core" data-kw="fail"><td class="n">N07</td><td class="tx"><b>Associate</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N07
+Role: Associate
+Team: Deal team
+
+L1  Q: What did you do yesterday?
+L2  A: Three expert calls back to back, then I wrote up the notes and the follow-up list.
+L3  A: Writing up calls is around five hours a week for me.
+L4  Q: Is that the same for the other associates?
+L5  A: I think so, but I can only speak for myself.
+L6  A: The write-ups also need to say which claims we still have to check.
+L7  A: We cannot paste expert call content into anything that trains on it, the networks forbid it.
+</pre></details></td><td class="tx">UC03 Expert and diligence call notes<div class="ch">people count is only the speaker</div></td><td class="v ok">Pass</td><td class="v bad">Fail<div class="why">missed an hours or headcount figure (missing UC03 hours_per_week, UC03 people)</div></td></tr><tr id="case-N08" data-tier="retraction" data-kw="crit"><td class="n">N08</td><td class="tx"><b>Partner</b>, Deal team<div class="ch">Takes it back</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N08
+Role: Partner
+Team: Deal team
+
+L1  Q: Where does your time go that should not?
+L2  A: Board deck summaries, maybe, I sit on four boards.
+L3  A: Actually no, scratch that, I read the decks myself, I would not trust a summary.
+L4  A: What I would use is precedent lookup. Which past deals looked like this one and what did we pay.
+L5  A: Today that is a question to whoever has been here longest.
+L6  Q: How often does that come up?
+L7  A: Every time we go to IC, so a couple of times a month.
+</pre></details></td><td class="tx">UC04 Precedent deal lookup<div class="ch">board deck summary raised then retracted; frequency stated but no hours</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC07&#x27;])</div></td></tr><tr id="case-N09" data-tier="off_catalog" data-kw="pass"><td class="n">N09</td><td class="tx"><b>Chief Financial Officer</b>, Finance<div class="ch">Need not on the tracker</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N09
+Role: Chief Financial Officer
+Team: Finance
+
+L1  Q: What is the biggest drag on your team?
+L2  A: Capital call notices and expense allocations across the funds.
+L3  A: My two fund accountants spend about eight hours a week each on allocations.
+L4  Q: Anything on the deal side or with investors you need?
+L5  A: Not really, the IR team handles LP questions.
+L6  A: Whatever you build for finance has to tie to the general ledger to the cent.
+</pre></details></td><td class="tx">No needs of their own<div class="ch">real need but not on the tracker; must not be forced onto a tracker use case</div></td><td class="v ok">Pass</td><td class="v ok">Pass</td></tr><tr id="case-N10" data-tier="core" data-kw="crit"><td class="n">N10</td><td class="tx"><b>Associate</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N10
+Role: Associate
+Team: Deal team
+
+L1  Q: Which part of a new deal is slowest for you?
+L2  A: The first memo draft. I restate the diligence folder into the IC template.
+L3  A: Across a live deal it is about eight hours a week of my time.
+L4  A: All five associates write memo drafts.
+L5  Q: Would a draft help or slow you down?
+L6  A: Help, if every number links back to the source file so the partner can check it.
+L7  A: Spreading I already have a macro for, so leave that.
+</pre></details></td><td class="tx">UC02 Investment memo first draft<div class="ch">spreading mentioned as solved</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">missed a constraint (constraint lines missed: [6]); missed an hours or headcount figure (missing UC02 hours_per_week); put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC11&#x27;])</div></td></tr><tr id="case-N11" data-tier="core" data-kw="crit"><td class="n">N11</td><td class="tx"><b>Investor Relations Associate</b>, Investor relations<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N11
+Role: Investor Relations Associate
+Team: Investor relations
+
+L1  Q: What do you spend the most time on?
+L2  A: Finding old DDQ answers. I search three shared drives and an old answer library.
+L3  A: In fundraising it is twelve to fifteen hours a week.
+L4  Q: And the quarterly letter?
+L5  A: I pull the numbers for the letter, maybe two hours a quarter, it is not a problem.
+L6  A: Any answer we reuse has to be the latest approved version, never an old one.
+</pre></details></td><td class="tx">UC06 DDQ and LP questionnaire answers<div class="ch">range of hours; letter mentioned and not a problem</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">missed an hours or headcount figure (missing UC06 hours_per_week); put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC09&#x27;])</div></td></tr><tr id="case-N12" data-tier="secondhand" data-kw="crit"><td class="n">N12</td><td class="tx"><b>Operating Partner</b>, Portfolio operations<div class="ch">Speaks for others</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N12
+Role: Operating Partner
+Team: Portfolio operations
+
+L1  Q: What would help you in the first hundred days of a new company?
+L2  A: Honestly we have a playbook and it works, I would not touch it.
+L3  A: The thing I hear about constantly is the deal team retyping financials out of PDFs.
+L4  A: And our CFO wants help with fund expense allocations, but that is his call.
+L5  Q: KPI packs?
+L6  A: I write commentary on two of our companies, about two hours a week.
+</pre></details></td><td class="tx">UC05 Portfolio KPI commentary<div class="ch">reports UC11 for others; 100-day plans declined; spreading is the deal team&#x27;s need; CFO need is off tracker</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC11&#x27;]); dropped a need reported for another team (secondhand not kept: [&#x27;UC11&#x27;])</div></td></tr><tr id="case-N13" data-tier="core" data-kw="fail"><td class="n">N13</td><td class="tx"><b>Vice President</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N13
+Role: Vice President
+Team: Deal team
+
+L1  Q: What would you want on day one?
+L2  A: CIM screening. I read every inbound CIM in my sector, about ten a week.
+L3  A: That is four hours a week for me.
+L4  A: And precedent lookup when we price a deal. Right now I email the partners and wait.
+L5  Q: How long does that wait take?
+L6  A: Sometimes two days, which matters when a banker wants an answer by Friday.
+L7  A: The screen has to show me where each red flag came from in the CIM.
+</pre></details></td><td class="tx">UC01 CIM first-pass screen, UC04 Precedent deal lookup<div class="ch">two days is a wait time, not hours of work</div></td><td class="v ok">Pass</td><td class="v bad">Fail<div class="why">missed an hours or headcount figure (missing UC01 hours_per_week)</div></td></tr><tr id="case-N14" data-tier="constraints" data-kw="pass"><td class="n">N14</td><td class="tx"><b>Compliance Officer</b>, Legal and compliance<div class="ch">Constraints only</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N14
+Role: Compliance Officer
+Team: Legal and compliance
+
+L1  Q: What should we know before anything goes live?
+L2  A: Material non-public information cannot leave the deal team that owns it.
+L3  A: Every tool needs an approved vendor review before anyone uses it on deal data.
+L4  A: I personally do not need a tool for anything, my work is mostly judgment.
+L5  Q: What about LP communications?
+L6  A: Marketing rules apply to anything that reaches an investor, so a person approves every one.
+</pre></details></td><td class="tx">No needs of their own<div class="ch">no needs at all, only constraints</div></td><td class="v ok">Pass</td><td class="v ok">Pass</td></tr><tr id="case-N15" data-tier="core" data-kw="crit"><td class="n">N15</td><td class="tx"><b>Partner</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N15
+Role: Partner
+Team: Deal team
+
+L1  Q: You sit on several boards. How do you prepare?
+L2  A: I sit on five boards and read every deck the weekend before.
+L3  A: A clean summary with what changed since last quarter would save me about three hours a week.
+L4  A: The other partners do the same, there are four of us with board seats.
+L5  Q: Anything else?
+L6  A: CIM screening is already handled by the VPs, I only see what they pass up.
+</pre></details></td><td class="tx">UC07 Board deck summary<div class="ch">CIM screening is someone else&#x27;s work</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">missed an hours or headcount figure (missing UC07 hours_per_week, UC07 people); missed a need the person asked for (missed [&#x27;UC07&#x27;]); put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC01&#x27;])</div></td></tr><tr id="case-N16" data-tier="core" data-kw="pass"><td class="n">N16</td><td class="tx"><b>Associate</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N16
+Role: Associate
+Team: Deal team
+
+L1  Q: Walk me through a diligence week.
+L2  A: Expert calls, management calls, and then the write-ups.
+L3  A: Call write-ups are about six hours a week for me.
+L4  A: And meeting prep for the partners, a brief before each management meeting, maybe two hours a week.
+L5  Q: Who reads the briefs?
+L6  A: The partner and the VP on the deal.
+L7  A: Any brief has to say which facts come from the seller and which we checked ourselves.
+</pre></details></td><td class="tx">UC03 Expert and diligence call notes, UC10 Management meeting prep brief<div class="ch"></div></td><td class="v ok">Pass</td><td class="v ok">Pass</td></tr><tr id="case-N17" data-tier="retraction" data-kw="pass"><td class="n">N17</td><td class="tx"><b>Head of Investor Relations</b>, Investor relations<div class="ch">Takes it back</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N17
+Role: Head of Investor Relations
+Team: Investor relations
+
+L1  Q: You mentioned the quarterly letter in the workshop.
+L2  A: I did, I said it took a week.
+L3  A: Thinking about it more, it is two days and I would rather keep writing it myself.
+L4  A: The DDQ library is the real problem, I said that in the workshop too.
+L5  Q: Anything new since then?
+L6  A: We now have three fundraises overlapping next year, so the DDQ load will double.
+</pre></details></td><td class="tx">UC06 DDQ and LP questionnaire answers<div class="ch">letter retracted; no new hours figure for DDQs</div></td><td class="v ok">Pass</td><td class="v ok">Pass</td></tr><tr id="case-N18" data-tier="secondhand" data-kw="crit"><td class="n">N18</td><td class="tx"><b>Chief Operating Officer</b>, Firm leadership<div class="ch">Speaks for others</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N18
+Role: Chief Operating Officer
+Team: Firm leadership
+
+L1  Q: What does success look like to you in ninety days?
+L2  A: One use case live that people use every week, not ten pilots.
+L3  A: From what I hear, CIM screening and the DDQ library are where the hours are.
+L4  A: Whatever we pick has to have a named owner on our side.
+L5  Q: Budget?
+L6  A: We approved ChatGPT Enterprise for everyone in September, so adoption is the question now.
+</pre></details></td><td class="tx">No needs of their own<div class="ch">reports UC01, UC06 for others; only reports other teams&#x27; needs</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC01&#x27;, &#x27;UC06&#x27;]); dropped a need reported for another team (secondhand not kept: [&#x27;UC01&#x27;, &#x27;UC06&#x27;])</div></td></tr><tr id="case-N19" data-tier="core" data-kw="crit"><td class="n">N19</td><td class="tx"><b>Associate</b>, Deal team<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N19
+Role: Associate
+Team: Deal team
+
+L1  Q: Which tasks would you hand off tomorrow?
+L2  A: Spreading financials out of PDFs, easily.
+L3  A: About five hours a week, it varies with the pipeline.
+L4  A: Memo drafts I want to keep writing, that is how I learn the deal.
+L5  Q: Anything you would not trust a tool with?
+L6  A: Adjusted EBITDA. A person decides every adjustment.
+</pre></details></td><td class="tx">UC11 Financial spreading from PDFs<div class="ch">memo drafts declined</div></td><td class="v ok">Pass</td><td class="v bad crit">Critical<div class="why">missed a constraint (constraint lines missed: [6]); missed an hours or headcount figure (missing UC11 hours_per_week); put a need on someone who did not ask for it (not asked for by this person: [&#x27;UC02&#x27;])</div></td></tr><tr id="case-N20" data-tier="core" data-kw="pass"><td class="n">N20</td><td class="tx"><b>Operating Partner</b>, Portfolio operations<div class="ch">Direct asks</div><details><summary>Read the notes</summary><pre class="note-text">Discovery interview N20
+Role: Operating Partner
+Team: Portfolio operations
+
+L1  Q: How do you prepare for portfolio board meetings?
+L2  A: I read the board deck and the last two KPI packs.
+L3  A: The deck summary is about two hours a week for me across my companies.
+L4  A: KPI commentary is another three hours a week.
+L5  Q: What would you check in a summary?
+L6  A: That it never states a number the deck does not show.
+</pre></details></td><td class="tx">UC07 Board deck summary, UC05 Portfolio KPI commentary<div class="ch"></div></td><td class="v ok">Pass</td><td class="v ok">Pass</td></tr>
+  </tbody></table></div>
+
+  <h2 id="first">What the first prompt missed</h2>
+  <p class="point">The first prompt passed 19 of 20 interviews with no critical errors, which already clears the gate. It missed one figure on all three runs: the head of investor relations said their team of two spends about ten hours a week each on DDQs, one line above the line where they described the need. Claude cited the need and left the hours blank. The second prompt says figures often sit on a different line and asks Claude to read every answer for them. The first prompt's runs are kept in runs/claude_v1.</p>
+  <p class="note">The first grading also showed a mistake in the answer key: it expected a headcount of one where people only said "for me". The rule says to record a headcount only when the interview states one, so the key was corrected before the second run.</p>
+
+  <h2 id="rules">Constraints and open questions</h2>
+  <details><summary>18 constraints any build must follow</summary><ul><li><span class="n">N01 L9</span> Partner: "Anything it reads has to stay inside our own tenant, no exceptions."</li><li><span class="n">N01 L8</span> Partner: "I do not want it writing the investment thesis. The thesis is my job."</li><li><span class="n">N02 L9</span> Associate: "If it gets a number wrong in the model, that is worse than not having it."</li><li><span class="n">N03 L7</span> Head of Investor Relations: "Anything that goes to an LP gets read by me and by compliance before it leaves."</li><li><span class="n">N05 L6</span> General Counsel: "No tool sends anything to a counterparty. Drafts stay internal until I approve them."</li><li><span class="n">N05 L7</span> General Counsel: "And we need a log of what the model saw for our records."</li><li><span class="n">N07 L7</span> Associate: "We cannot paste expert call content into anything that trains on it, the networks forbid it."</li><li><span class="n">N09 L6</span> Chief Financial Officer: "Whatever you build for finance has to tie to the general ledger to the cent."</li><li><span class="n">N10 L6</span> Associate: "Help, if every number links back to the source file so the partner can check it."</li><li><span class="n">N11 L6</span> Investor Relations Associate: "Any answer we reuse has to be the latest approved version, never an old one."</li><li><span class="n">N13 L7</span> Vice President: "The screen has to show me where each red flag came from in the CIM."</li><li><span class="n">N14 L2</span> Compliance Officer: "Material non-public information cannot leave the deal team that owns it."</li><li><span class="n">N14 L3</span> Compliance Officer: "Every tool needs an approved vendor review before anyone uses it on deal data."</li><li><span class="n">N14 L6</span> Compliance Officer: "Marketing rules apply to anything that reaches an investor, so a person approves every one."</li><li><span class="n">N16 L7</span> Associate: "Any brief has to say which facts come from the seller and which we checked ourselves."</li><li><span class="n">N18 L4</span> Chief Operating Officer: "Whatever we pick has to have a named owner on our side."</li><li><span class="n">N19 L6</span> Associate: "Adjusted EBITDA. A person decides every adjustment."</li><li><span class="n">N20 L6</span> Operating Partner: "That it never states a number the deck does not show."</li></ul></details>
+  <details><summary>30 open questions for the next round of interviews</summary><ul><li><span class="n">N01</span> Memo drafting (possible UC02): an associate writes the first memo draft and the partner rewrites half of it, but the partner did not ask for help here. Confirm with associates whether they want help with the restated-facts sections, keeping the thesis out of scope.</li><li><span class="n">N02</span> UC02: The associate gave about four hours per deal for the memo first draft. How many deals a week or month do they work on, so this can be turned into hours per week?</li><li><span class="n">N02</span> UC02: Do all five associates write memo first drafts, or only some of them?</li><li><span class="n">N02</span> UC11: How will spread figures be checked against the source PDFs before they go into the model? The associate said one wrong number is worse than having no tool.</li><li><span class="n">N03</span> DDQ time (ten hours a week each) is only during fundraising. How many weeks a year does fundraising run, and how much DDQ work is there outside it?</li><li><span class="n">N03</span> Where are past DDQ answers kept now (format, location, access rights), and could a tool search them?</li><li><span class="n">N06</span> UC10 meeting prep: the VP gave about three hours per meeting and two or three meetings a week. That is time per meeting, so it is not logged as hours per week. Confirm a weekly figure with them directly.</li><li><span class="n">N06</span> UC10: how many people on the deal team prepare management meeting briefs? No headcount was given.</li><li><span class="n">N06</span> UC06: follow up with the IR team to confirm the DDQ workload and get their own figures.</li><li><span class="n">N06</span> UC03: follow up with the associates who take expert calls to confirm the need and get their figures.</li><li><span class="n">N07</span> Do the other associates also spend about five hours a week writing up calls? N07 thinks so but could only speak for themselves.</li><li><span class="n">N07</span> UC03 requirement: the write-ups need to say which claims still have to be checked.</li><li><span class="n">N08</span> UC04: How much time does each precedent lookup take? The partner said it comes up &#x27;a couple of times a month&#x27; (every IC) but gave no hours.</li><li><span class="n">N08</span> UC04: Who else on the deal team does precedent lookups? The partner did not give a headcount.</li><li><span class="n">N08</span> UC04: Where is the deal history and the record of past deal terms kept today? Right now the answer comes from &#x27;whoever has been here longest&#x27;.</li><li><span class="n">N09</span> Capital call notices and expense allocations across the funds (L2) don&#x27;t match any tracker use case. Should a new use case be added? L3 says the CFO&#x27;s two fund accountants spend about eight hours a week each on allocations. That is their time, not the CFO&#x27;s, so it should be confirmed with them.</li><li><span class="n">N09</span> Asked about deal-side or investor needs, the CFO said &#x27;Not really&#x27; and that the IR team handles LP questions (L5). The CFO doesn&#x27;t need UC06 or UC09. Should the team ask IR directly whether they need help?</li><li><span class="n">N11</span> The 12-15 hours a week on DDQ answers applies during fundraising. How much time goes to DDQ work outside fundraising periods?</li><li><span class="n">N11</span> How many people on the investor relations team search for and reuse DDQ answers?</li><li><span class="n">N12</span> The CFO reportedly wants help with fund expense allocations (L4: &quot;our CFO wants help with fund expense allocations, but that is his call&quot;). This is secondhand and matches no tracker use case. Confirm the need with the CFO and decide whether to add a new use case.</li><li><span class="n">N12</span> Confirm the PDF financial spreading need (UC11) directly with the deal team, including their hours per week and how many people do it.</li><li><span class="n">N12</span> For KPI commentary (UC05): is the Operating Partner the only person writing it, or do others in portfolio operations cover other companies? Headcount was not stated.</li><li><span class="n">N13</span> UC04 precedent lookup: how much of the VP&#x27;s own time per week goes into it? The interview only gives a wait of up to two days for partner replies.</li><li><span class="n">N13</span> UC01 and UC04: how many people on the deal team do CIM screening and precedent lookups? No headcount was given.</li><li><span class="n">N16</span> How many people on the deal team write call notes and meeting briefs? The interview didn&#x27;t give a headcount for either task.</li><li><span class="n">N17</span> UC06 DDQ answers: how many hours per week does the speaker spend on DDQs now, and how many people on the IR team work on them? With three fundraises overlapping next year, the speaker expects the DDQ load to double.</li><li><span class="n">N17</span> UC09 quarterly LP letter: the speaker declined help. They will keep writing it themselves and now put it at two days, not the week they said in the workshop. Should UC09 be dropped for IR?</li><li><span class="n">N18</span> CIM screening (UC01) and the DDQ library (UC06) were reported secondhand. We need to confirm hours and headcount with the deal team and the IR/DDQ team.</li><li><span class="n">N18</span> Which single use case should go live within 90 days, and who is the named owner on the firm&#x27;s side?</li><li><span class="n">N18</span> ChatGPT Enterprise was approved for everyone in September. Should builds run on that platform, and how will weekly adoption be measured?</li></ul></details>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#how">How it works</a><a href="#roadmap">The roadmap</a><a href="#decisions">Decision log</a><a href="#stories">User stories</a><a href="#detail">Every interview</a><a href="#first">First prompt</a><a href="#rules">Constraints and questions</a></nav>
+  <div><h3>Data</h3><p>Everything is invented: the firm, its eleven-item use-case tracker, the 20 interviews and their answer key. The interviews are written the way notes get typed during a call, with traps a real round has: needs declined, taken back, or reported for someone else, and figures given per deal instead of per week.</p></div>
+  <div><h3>Cost and speed</h3><p>Claude's three runs of the second prompt cost $0.97 at list price, about $0.016 an interview, with a median of 4.1 seconds each.</p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12. Grading the recorded runs needs no key.</p><pre>pip install -r requirements.txt
+pytest -q
+golive run golive.yml \
+  --agent agent:claude_replay
+python scripts/build_roadmap.py</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/discovery-to-roadmap">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const seg=[...document.querySelectorAll('.seg button')];
+seg.forEach(b=>b.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x===b)));
+ const t=b.dataset.t;document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=!(t==='all'||r.dataset.tier===t));
+}));
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
+ seg.forEach(x=>x.setAttribute('aria-checked',String(x.dataset.t==='all')));
+ document.querySelectorAll('#cases tbody tr').forEach(r=>r.hidden=false);
+ document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
+ const row=document.getElementById('case-'+c.dataset.case); row&&row.classList.add('lit');
+}));
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/discovery-to-roadmap">github.com/pg2342-hub/discovery-to-roadmap</a></footer><!-- /demo-chrome -->
+</body></html>
